@@ -27,6 +27,7 @@ entity "listes_de_mots" as l {
 }
 
 entity "mots" as m {
+  * id_mot: integer <<PK>>
   * mot_francais: varchar(50) <<PK>>
   * type_mot: varchar(10) <<PK>>
   * traduction: varchar(255)
@@ -35,9 +36,16 @@ entity "mots" as m {
   * exemple: varchar(255)
 }
 
+entity "mots_liste" as ml {
+  * id_mot: integer <<PK>> <<FK>>
+  * id_liste: integer <<PK>> <<FK>>
+}
 
-u --o{ lu: possède
-l --|{ lu: appartient
-m --o{ l: contient
-u --|| p : dispose
+
+u ||--o{ lu: possède
+l ||--|{ lu: appartient
+m ||--o{ ml
+ml }o--|| l
+u ||--|| p : dispose
+
 @enduml
