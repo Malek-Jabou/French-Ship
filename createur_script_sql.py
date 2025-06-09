@@ -28,6 +28,13 @@ def obtenir_mots():
     return ensemble_mots
 
 
+def creer_script_sql():
+    with open('script.sql', 'w') as fichier_sql:
+        fichier_sql.write(creer_table())
+        fichier_sql.write(creer_insert())
+        fichier_sql.write(creer_vues())
+
+
 def main():
     ensemble_mots = obtenir_mots()
     creer_script_sql()
