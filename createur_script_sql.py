@@ -1,3 +1,14 @@
+"""createur_script_sql
+
+    Script générant le script sql nécessaire à la création
+    de la base de données.
+
+    TODO: Actuellement, elle ne permet pas de créer les liste de mots
+          par défaut que le système devrait avoir.
+
+    Auteur: Nicolas Roy
+    Dernière modification: 10 Juin 2025
+"""
 import sys
 
 
@@ -87,27 +98,26 @@ def creer_table():
     return creation_table
 
 
-def creer_insert(ensemble_mots):
-    creation_insert = ""
+def creer_insertion(ensemble_mots):
+    creation_insertion = ""
     for mot in ensemble_mots.values():
-        creation_insert += f'INSERT INTO mots (mot_francais, type_mot,' \
-                             'traduction, synonymes, antonymes, exemple) ' \
-                             'VALUES ({mot.mot}, {mot.type}, ' \
-                             '{mot.traduction}, {mot.synonymes}, )' \
-                             '{mot.antonymes}, {mot.exemples}'
-    return creation_insert
-
-# INSERT INTO tablename (id, username, password, level, email) 
-#                VALUES (1, 'John', 'qwerty', 5, 'john@mail.com') 
-# ON CONFLICT (id) DO UPDATE SET 
-#  id=EXCLUDED.id, username=EXCLUDED.username,
-# password=EXCLUDED.password, level=EXCLUDED.level,email=EXCLUDED.email
+        creation_insertion += f'INSERT INTO mots (mot_francais, type_mot,' \
+                             'traduction, synonymes, antonymes, exemples)\n ' \
+                             '         VALUES ({mot.mot}, {mot.type}, ' \
+                             '{mot.traduction}, {mot.synonymes}, ' \
+                             '{mot.antonymes}, {mot.exemples})\n' \
+                             'ON CONFLICT (mot_francais, type_mot) DO UPDATE' \
+                             ' SET\n traduction=EXCLUDED.traduction, ' \
+                             'synonymes=EXCLUDED.synonymes, ' \
+                             'antonymes=EXCLUDED.antonymes, ' \
+                             'exemples=EXCLUDED.exemples'
+    return creation_insertion
 
 
 def creer_script_sql():
     with open('script_bd_french-ship.sql', 'w') as fichier_sql:
         fichier_sql.write(creer_table())
-        fichier_sql.write(creer_insert())
+        fichier_sql.write(creer_insertion(ensemble_mots))
         fichier_sql.write(creer_vues())
 
 
@@ -115,7 +125,7 @@ def main():
     print(creer_table())
     # ensemble_mots = obtenir_mots()
     # ajouter_exemple(ensemble_mots)
-    # creer_script_sql()
+    # creer_script_sql(ensemble_mots)
 
 
 main()
