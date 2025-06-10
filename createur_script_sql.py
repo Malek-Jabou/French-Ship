@@ -3,12 +3,13 @@ import sys
 
 class Mot:
     # mot | type | traduction | synonymes | antonymes
-    def __init__(self, mot, type, traduction, synonymes, antonymes):
+    def __init__(self, mot, type, traduction, synonymes, antonymes, exemple):
         self.mot = mot
         self.type = type
         self.traduction = traduction
         self.synonymes = synonymes
         self.antonymes = antonymes
+        self.exemple = exemple
 
 
 def obtenir_mots():
@@ -16,7 +17,7 @@ def obtenir_mots():
     for ligne in sys.stdin:
         ligne = ligne.strip()
         mot_l = ligne.split('|')
-        mot = Mot(mot_l[0], mot_l[1], mot_l[2], mot_l[3], mot_l[4])
+        mot = Mot(mot_l[0], mot_l[1], mot_l[2], mot_l[3], mot_l[4], "")
         cle = mot.mot
         if cle in ensemble_mots:
             mot_actuel = ensemble_mots[cle]
@@ -61,7 +62,7 @@ def creer_table():
             traduction varchar(255) not null,
             synonymes varchar(255),
             antonymes varchar(255),
-            exemple varchar(255),
+            exemples varchar(255),
             PRIMARY KEY (mot_francais, type_mot)
         );
 
@@ -88,8 +89,12 @@ def creer_table():
 
 def creer_insert(ensemble_mots):
     creation_insert = ""
-    for mots in ensemble_mots:
-        creation_insert += "INSERT INTO mots ()"
+    for mot in ensemble_mots.values():
+        creation_insert += f'INSERT INTO mots (mot_francais, type_mot,' \
+                             'traduction, synonymes, antonymes, exemple) ' \
+                             'VALUES ({mot.mot}, {mot.type}, ' \
+                             '{mot.traduction}, {mot.synonymes}, )' \
+                             '{mot.antonymes}, {mot.exemples}'
     return creation_insert
 
 # INSERT INTO tablename (id, username, password, level, email) 
@@ -109,6 +114,7 @@ def creer_script_sql():
 def main():
     print(creer_table())
     # ensemble_mots = obtenir_mots()
+    # ajouter_exemple(ensemble_mots)
     # creer_script_sql()
 
 
