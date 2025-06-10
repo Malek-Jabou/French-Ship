@@ -8,7 +8,7 @@ entity "utilisateurs" as u {
 }
 
 entity "profil" as p {
-  * id_utilisateur: integer <<FK>>
+  * id_utilisateur: integer <<PK>> <<FK>>
   * nom : varchar(50)
   * prenom : varchar(50)
   * pays : varchar(50)
@@ -27,7 +27,6 @@ entity "listes_de_mots" as l {
 }
 
 entity "mots" as m {
-  * id_mot: integer <<PK>>
   * mot_francais: varchar(50) <<PK>>
   * type_mot: varchar(10) <<PK>>
   * traduction: varchar(255)
@@ -37,7 +36,8 @@ entity "mots" as m {
 }
 
 entity "mots_liste" as ml {
-  * id_mot: integer <<PK>> <<FK>>
+  * mot_francais: varchar(50) <<PK>> <<FK>>
+  * type_mot: varchar(10) <<PK>> <<FK>>
   * id_liste: integer <<PK>> <<FK>>
 }
 

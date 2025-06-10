@@ -56,21 +56,22 @@ def creer_table():
         );
 
         CREATE TABLE mots (
-            id_mot integer not null unique,
             mot_francais varchar(50) not null,
             type_mot varchar(10) not null,
             traduction varchar(255) not null,
             synonymes varchar(255),
             antonymes varchar(255),
             exemple varchar(255),
-            PRIMARY KEY (id_mot, id_client, id_projet)
+            PRIMARY KEY (mot_francais, type_mot)
         );
 
         CREATE TABLE mots_listes (
-            id_mot integer not null,
+            mot_francais varchar(50) not null,
+            type_mot varchar(10) not null,
             id_liste integer not null,
-            PRIMARY KEY (id_mot, id_liste),
-            FOREIGN KEY (id_mot) references mot(id_mot) ON DELETE CASCADE,
+            PRIMARY KEY (mot_francais, type_mot, id_liste),
+            FOREIGN KEY (mot_francais) references mots(id_mot) ON DELETE CASCADE,
+            FOREIGN KEY (type_mot) references mots(id_mot) ON DELETE CASCADE,
             FOREIGN KEY (id_liste) references listes_de_mots(id_liste) ON DELETE CASCADE
         );
 
@@ -83,6 +84,19 @@ def creer_table():
         );
     """
     return creation_table
+
+
+def creer_insert(ensemble_mots):
+    creation_insert = ""
+    for mots in ensemble_mots:
+        creation_insert += "INSERT INTO mots ()"
+    return creation_insert
+
+# INSERT INTO tablename (id, username, password, level, email) 
+#                VALUES (1, 'John', 'qwerty', 5, 'john@mail.com') 
+# ON CONFLICT (id) DO UPDATE SET 
+#  id=EXCLUDED.id, username=EXCLUDED.username,
+# password=EXCLUDED.password, level=EXCLUDED.level,email=EXCLUDED.email
 
 
 def creer_script_sql():
