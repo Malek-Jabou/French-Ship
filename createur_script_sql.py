@@ -28,16 +28,74 @@ def obtenir_mots():
     return ensemble_mots
 
 
+def creer_table():
+    creation_table = """
+        CREATE TABLE utilisateurs (
+            id_utilisateur integer not null,
+            nom_utilisateur varchar(50) not null unique,
+            email varchar(50) not null unique,
+            mot_passe varchar(50) not null,
+            PRIMARY KEY (id_utilisateur)
+        );
+
+        CREATE TABLE profil (
+            id_utilisateur integer not null,
+            nom varchar(50) not null,
+            prenom varchar(50) not null,
+            pays varchar(50),
+            photo varchar(255),
+            biographie varchar(255),
+            PRIMARY KEY (id_utilisateur),
+            FOREIGN KEY (id_utilisateur) references utilisateurs(id_utilisateur) ON DELETE CASCADE
+        );
+
+        CREATE TABLE listes_de_mots (
+            id_liste integer not null,
+            titre varchar(50),
+            PRIMARY KEY (id_liste)
+        );
+
+        CREATE TABLE mots (
+            id_mot integer not null unique,
+            mot_francais varchar(50) not null,
+            type_mot varchar(10) not null,
+            traduction varchar(255) not null,
+            synonymes varchar(255),
+            antonymes varchar(255),
+            exemple varchar(255),
+            PRIMARY KEY (id_mot, id_client, id_projet)
+        );
+
+        CREATE TABLE mots_listes (
+            id_mot integer not null,
+            id_liste integer not null,
+            PRIMARY KEY (id_mot, id_liste),
+            FOREIGN KEY (id_mot) references mot(id_mot) ON DELETE CASCADE,
+            FOREIGN KEY (id_liste) references listes_de_mots(id_liste) ON DELETE CASCADE
+        );
+
+        CREATE TABLE listes_utilisateur (
+            id_utilisateur integer not null,
+            id_liste integer not null,
+            PRIMARY KEY (id_utilisateur, id_liste),
+            FOREIGN KEY (id_utilisateur) references utilisateurs(id_utilisateur) ON DELETE CASCADE,
+            FOREIGN KEY (id_liste) references listes_de_mots(id_liste) ON DELETE CASCADE
+        );
+    """
+    return creation_table
+
+
 def creer_script_sql():
-    with open('script.sql', 'w') as fichier_sql:
+    with open('script_bd_french-ship.sql', 'w') as fichier_sql:
         fichier_sql.write(creer_table())
         fichier_sql.write(creer_insert())
         fichier_sql.write(creer_vues())
 
 
 def main():
-    ensemble_mots = obtenir_mots()
-    creer_script_sql()
+    print(creer_table())
+    # ensemble_mots = obtenir_mots()
+    # creer_script_sql()
 
 
 main()
