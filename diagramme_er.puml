@@ -30,9 +30,9 @@ entity "mots" as m {
   * mot_francais: varchar(50) <<PK>>
   * type_mot: varchar(10) <<PK>>
   * traduction: varchar(255)
-  * synonymes: varchar(255)
-  * antonymes: varchar(255)
-  * exemples: varchar(255)
+  * synonymes: varchar(255)[]
+  * antonymes: varchar(255)[]
+  * exemples: varchar(255)[]
 }
 
 entity "mots_liste" as ml {

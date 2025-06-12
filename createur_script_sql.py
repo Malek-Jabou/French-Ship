@@ -40,6 +40,11 @@ def obtenir_mots():
     return ensemble_mots
 
 
+def ajouter_exemple(ensemble_mots):
+    return "ok"
+    # Get les phrases
+
+
 def creer_table():
     creation_table = """
         CREATE TABLE utilisateurs (
@@ -71,9 +76,9 @@ def creer_table():
             mot_francais varchar(50) not null,
             type_mot varchar(10) not null,
             traduction varchar(255) not null,
-            synonymes varchar(255),
-            antonymes varchar(255),
-            exemples varchar(255),
+            synonymes varchar(255)[],
+            antonymes varchar(255)[],
+            exemples varchar(255)[],
             PRIMARY KEY (mot_francais, type_mot)
         );
 
