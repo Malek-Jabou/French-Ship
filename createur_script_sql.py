@@ -150,70 +150,43 @@ def ajouter_attribut_mot(attribut, valeur, mot, table_attribut, table_liaison):
 
 
 def ajouter_traduction(traduction, mot):
-    return f"""
-            WITH insertion_traduction AS (
-                INSERT INTO traductions (traduction)
-                VALUES ('{traduction}')
-                ON CONFLICT (traduction) DO NOTHING
-                RETURNING id_traduction
-            )
-
-            INSERT INTO mots_traductions (id_traduction, mot_francais, type_mot)
-            SELECT id_traduction, '{mot.mot}', '{mot.type_mot}'
-            FROM insertion_traduction
-            UNION
-            SELECT id_traduction, '{mot.mot}', '{mot.type_mot}'
-            FROM traductions WHERE traduction = '{traduction}'
-            ON CONFLICT DO NOTHING
-            """
+    return ajouter_attribut_mot(
+        "traduction",
+        traduction,
+        mot,
+        "traductions",
+        "mots_traductions"
+    )
 
 
 def ajouter_synonyme(synonyme, mot):
-    return f'WITH insertion_synonyme AS ( \n' \
-            'INSERT INTO synonymes (synonyme) \n' \
-            'VALUES ({synonyme}) \n' \
-            'ON CONFLICT (synonyme) DO NOTHING \n' \
-            'RETURNING id_synonyme \n\n' \
-            'INSERT INTO mots_synonymes (id_synonyme,' \
-            'mot_francais, type_mot) \n' \
-            'SELECT id_synonyme, {mot.mot}, {mot.type_mot}' \
-            ' FROM insertion_synonyme \n' \
-            'UNION \n' \
-            'SELECT id_synonyme, {mot.mot}, {mot.type_mot}' \
-            ' FROM synonymes \n WHERE synonyme = {synonyme} \n' \
-            'ON CONFLICT DO NOTHING \n '
+    return ajouter_attribut_mot(
+        "synonyme",
+        synonyme,
+        mot,
+        "synonymes",
+        "mots_synonymes"
+    )
 
 
 def ajouter_antonyme(antonyme, mot):
-    return f'WITH insertion_antonyme AS ( \n' \
-            'INSERT INTO antonymes (antonyme) \n' \
-            'VALUES ({antonyme}) \n' \
-            'ON CONFLICT (antonyme) DO NOTHING \n' \
-            'RETURNING id_antonyme \n\n' \
-            'INSERT INTO mots_antonymes (id_antonyme,' \
-            'mot_francais, type_mot) \n' \
-            'SELECT id_antonyme, {mot.mot}, {mot.type_mot}' \
-            ' FROM insertion_antonyme \n' \
-            'UNION \n' \
-            'SELECT id_antonyme, {mot.mot}, {mot.type_mot}' \
-            ' FROM antonymes \n WHERE antonyme = {antonyme} \n' \
-            'ON CONFLICT DO NOTHING \n '
+    return ajouter_attribut_mot(
+        "antonyme",
+        antonyme,
+        mot,
+        "antonymes",
+        "mots_antonymes"
+    )
 
 
 def ajouter_exemple(exemple, mot):
-    return f'WITH insertion_exemple AS ( \n' \
-            'INSERT INTO exemples (exemple) \n' \
-            'VALUES ({exemple}) \n' \
-            'ON CONFLICT (exemple) DO NOTHING \n' \
-            'RETURNING id_exemple \n\n' \
-            'INSERT INTO mots_exemples (id_exemple,' \
-            'mot_francais, type_mot) \n' \
-            'SELECT id_exemple, {mot.mot}, {mot.type_mot}' \
-            ' FROM insertion_exemple \n' \
-            'UNION \n' \
-            'SELECT id_exemple, {mot.mot}, {mot.type_mot}' \
-            ' FROM exemples \n WHERE exemple = {exemple} \n' \
-            'ON CONFLICT DO NOTHING \n '
+    return ajouter_attribut_mot(
+        "exemple",
+        exemple,
+        mot,
+        "exemples",
+        "mots_exemples"
+    )
 
 
 def inserer_mots(ensemble_mots):
