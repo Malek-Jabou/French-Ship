@@ -226,12 +226,6 @@ def creer_script_sql(ensemble_mots):
 def main():
     ensemble_mots = obtenir_ensemble_mots("kaikki.org-dictionary-French.json")
     creer_script_sql(ensemble_mots)
-    # creer_script_sql(ensemble_mots)
-
-    # print(set(ensemble_mots))
-    # print(creer_table())
-    # ensemble_mots = obtenir_mots()
-    # ajouter_exemple(ensemble_mots)
 
 
 main()
