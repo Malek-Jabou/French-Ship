@@ -42,11 +42,71 @@ def creer_table():
         CREATE TABLE mots (
             mot_francais varchar(50) not null,
             type_mot varchar(10) not null,
-            traduction varchar(255) not null,
-            synonymes varchar(255)[],
-            antonymes varchar(255)[],
-            exemples varchar(255)[],
             PRIMARY KEY (mot_francais, type_mot)
+        );
+
+        CREATE TABLE traductions (
+            id_traduction integer not null,
+            traduction text,
+            PRIMARY KEY (id_traduction)
+        );
+
+        CREATE TABLE mots_traductions (
+            id_traduction integer not null,
+            mot_francais varchar(50) not null,
+            type_mot varchar(10) not null,
+            PRIMARY KEY (id_traduction, mot_francais, type_mot),
+            FOREIGN KEY (id_traduction) references traductions(id_traduction) ON DELETE CASCADE
+            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE
+            FOREIGN KEY (type_mot) references mots(type_mot) ON DELETE CASCADE
+        );
+
+        CREATE TABLE synonymes (
+            id_synonyme integer not null,
+            synonyme text,
+            PRIMARY KEY (id_synonyme)
+        );
+
+        CREATE TABLE mots_synonymes (
+            id_synonyme integer not null,
+            mot_francais varchar(50) not null,
+            type_mot varchar(10) not null,
+            PRIMARY KEY (id_synonyme, mot_francais, type_mot),
+            FOREIGN KEY (id_synonyme) references synonymes(id_synonyme) ON DELETE CASCADE
+            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE
+            FOREIGN KEY (type_mot) references mots(type_mot) ON DELETE CASCADE
+        );
+
+        CREATE TABLE antonymes (
+            id_antonyme integer not null,
+            antonyme text,
+            PRIMARY KEY (id_antonyme)
+        );
+
+        CREATE TABLE mots_antonymes (
+            id_antonyme integer not null,
+            mot_francais varchar(50) not null,
+            type_mot varchar(10) not null,
+            PRIMARY KEY (id_antonyme, mot_francais, type_mot),
+            FOREIGN KEY (id_antonyme) references antonymes(id_antonyme) ON DELETE CASCADE
+            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE
+            FOREIGN KEY (type_mot) references mots(type_mot) ON DELETE CASCADE
+        );
+
+        CREATE TABLE exemples (
+            id_exemple integer not null,
+            exemple text,
+            PRIMARY KEY (id_exemple)
+        );
+
+        CREATE TABLE mots_exemples (
+            id_exemple integer not null,
+            mot_francais varchar(50) not null,
+            type_mot varchar(10) not null,
+            PRIMARY KEY (id_exemple, mot_francais, type_mot),
+            FOREIGN KEY (id_exemple) references exemples(id_exemple) ON DELETE CASCADE
+            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE
+            FOREIGN KEY (type_mot) references mots(type_mot) ON DELETE CASCADE
         );
 
         CREATE TABLE mots_listes (
@@ -90,11 +150,11 @@ def creer_script_sql(ensemble_mots):
     with open('script_bd_french-ship.sql', 'w') as fichier_sql:
         fichier_sql.write(creer_table())
         fichier_sql.write(creer_insertion(ensemble_mots))
-        fichier_sql.write(creer_vues())
 
 
 def main():
     ensemble_mots = obtenir_ensemble_mots("kaikki.org-dictionary-French.json")
+    creer_script_sql(ensemble_mots)
     # creer_script_sql(ensemble_mots)
 
     # print(set(ensemble_mots))
