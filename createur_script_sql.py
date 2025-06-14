@@ -56,8 +56,8 @@ def creer_table():
             mot_francais varchar(50) not null,
             type_mot varchar(10) not null,
             PRIMARY KEY (id_traduction, mot_francais, type_mot),
-            FOREIGN KEY (id_traduction) references traductions(id_traduction) ON DELETE CASCADE
-            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE
+            FOREIGN KEY (id_traduction) references traductions(id_traduction) ON DELETE CASCADE,
+            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE,
             FOREIGN KEY (type_mot) references mots(type_mot) ON DELETE CASCADE
         );
 
@@ -72,8 +72,8 @@ def creer_table():
             mot_francais varchar(50) not null,
             type_mot varchar(10) not null,
             PRIMARY KEY (id_synonyme, mot_francais, type_mot),
-            FOREIGN KEY (id_synonyme) references synonymes(id_synonyme) ON DELETE CASCADE
-            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE
+            FOREIGN KEY (id_synonyme) references synonymes(id_synonyme) ON DELETE CASCADE,
+            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE,
             FOREIGN KEY (type_mot) references mots(type_mot) ON DELETE CASCADE
         );
 
@@ -88,8 +88,8 @@ def creer_table():
             mot_francais varchar(50) not null,
             type_mot varchar(10) not null,
             PRIMARY KEY (id_antonyme, mot_francais, type_mot),
-            FOREIGN KEY (id_antonyme) references antonymes(id_antonyme) ON DELETE CASCADE
-            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE
+            FOREIGN KEY (id_antonyme) references antonymes(id_antonyme) ON DELETE CASCADE,
+            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE,
             FOREIGN KEY (type_mot) references mots(type_mot) ON DELETE CASCADE
         );
 
@@ -104,8 +104,8 @@ def creer_table():
             mot_francais varchar(50) not null,
             type_mot varchar(10) not null,
             PRIMARY KEY (id_exemple, mot_francais, type_mot),
-            FOREIGN KEY (id_exemple) references exemples(id_exemple) ON DELETE CASCADE
-            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE
+            FOREIGN KEY (id_exemple) references exemples(id_exemple) ON DELETE CASCADE,
+            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE,
             FOREIGN KEY (type_mot) references mots(type_mot) ON DELETE CASCADE
         );
 
