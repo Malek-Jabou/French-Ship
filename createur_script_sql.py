@@ -9,7 +9,7 @@
     Auteur: Nicolas Roy
     Dernière modification: 10 Juin 2025
 """
-import sys
+from extracteur_mots import obtenir_ensemble_mots
 
 
 class Mot:
@@ -119,7 +119,7 @@ def creer_insertion(ensemble_mots):
     return creation_insertion
 
 
-def creer_script_sql():
+def creer_script_sql(ensemble_mots):
     with open('script_bd_french-ship.sql', 'w') as fichier_sql:
         fichier_sql.write(creer_table())
         fichier_sql.write(creer_insertion(ensemble_mots))
@@ -127,7 +127,9 @@ def creer_script_sql():
 
 
 def main():
-    print(creer_table())
+    ensemble_mots = obtenir_ensemble_mots("kaikki.org-dictionary-French.json")
+    print(set(ensemble_mots))
+    # print(creer_table())
     # ensemble_mots = obtenir_mots()
     # ajouter_exemple(ensemble_mots)
     # creer_script_sql(ensemble_mots)
