@@ -132,21 +132,21 @@ def creer_table():
 
 def ajouter_attribut_mot(attribut, valeur, mot, table_attribut, table_liaison):
     return f"""
-            WITH insertion_{attribut} AS (
-                INSERT INTO {table_attribut} ({attribut})
-                VALUES ('{valeur}')
-                ON CONFLICT ({attribut}) DO NOTHING
-                RETURNING id_{attribut}
-            )
+        WITH insertion_{attribut} AS (
+            INSERT INTO {table_attribut} ({attribut})
+            VALUES ('{valeur}')
+            ON CONFLICT ({attribut}) DO NOTHING
+            RETURNING id_{attribut}
+        )
 
-            INSERT INTO {table_liaison} (id_{attribut}, mot_francais, type_mot)
-            SELECT id_{attribut}, '{mot.mot}', '{mot.type_mot}'
-            FROM insertion_{attribut}
-            UNION
-            SELECT id_{attribut}, '{mot.mot}', '{mot.type_mot}'
-            FROM {table_attribut} WHERE {attribut} = '{valeur}'
-            ON CONFLICT DO NOTHING
-            """
+        INSERT INTO {table_liaison} (id_{attribut}, mot_francais, type_mot)
+        SELECT id_{attribut}, '{mot.mot}', '{mot.type_mot}'
+        FROM insertion_{attribut}
+        UNION
+        SELECT id_{attribut}, '{mot.mot}', '{mot.type_mot}'
+        FROM {table_attribut} WHERE {attribut} = '{valeur}'
+        ON CONFLICT DO NOTHING
+        """
 
 
 def ajouter_traduction(traduction, mot):
@@ -190,23 +190,26 @@ def ajouter_exemple(exemple, mot):
 
 
 def inserer_mots(ensemble_mots):
-    insertions_mot = ""
-    for mot in ensemble_mots.values():
-        creation_insertion += f'INSERT INTO mots (mot_francais, type_mot) \n' \
-                             '         VALUES ({mot.mot}, {mot.type}) \n' \
-                             'ON CONFLICT DO NOTHING; \n'
-
+    insertions_mots = ""
+    for mot in ensemble_mots:
+        insertions_mots += f"""
+        INSERT INTO mots (mot_francais, type_mot)
+        VALUES ({mot.mot}, {mot.type_mot})
+        ON CONFLICT DO NOTHING;
+        """
         for traduction in mot.traductions:
-            creation_insertion += ajouter_traduction(traduction, mot)
+            insertions_mots += ajouter_traduction(traduction, mot)
 
         for synonyme in mot.synonymes:
-            creation_insertion += ajouter_synonyme(synonyme, mot)
+            insertions_mots += ajouter_synonyme(synonyme, mot)
 
         for antonyme in mot.antonymes:
-            creation_insertion += ajouter_antonyme(antonyme, mot)
+            insertions_mots += ajouter_antonyme(antonyme, mot)
 
         # for exemple in mot.exemples:
         #    creation_insertion += ajouter_exemple(exemple, mot)
+    return insertions_mots
+
 
 def creer_insertion(ensemble_mots):
     creation_insertion = ""
