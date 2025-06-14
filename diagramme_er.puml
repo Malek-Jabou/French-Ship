@@ -32,7 +32,7 @@ entity "mots" as m {
 }
 
 entity "traductions" as t {
-  * id_traduction: integer <<PK>>
+  * id_traduction: SERIAL <<PK>>
   * traduction: text
 }
 
@@ -43,7 +43,7 @@ entity "mots_traduction" as mt {
 }
 
 entity "synonymes" as s {
-  * id_synonyme: integer <<PK>>
+  * id_synonyme: SERIAL <<PK>>
   * synonyme: text
 }
 
@@ -54,7 +54,7 @@ entity "mots_synonymes" as ms {
 }
 
 entity "antonymes" as a {
-  * id_antonyme: integer <<PK>>
+  * id_antonyme: SERIAL <<PK>>
   * antonyme: text
 }
 
@@ -65,7 +65,7 @@ entity "mots_antonymes" as ma {
 }
 
 entity "exemples" as e {
-  * id_exemple: integer <<PK>>
+  * id_exemple: SERIAL <<PK>>
   * exemple: text
 }
 
