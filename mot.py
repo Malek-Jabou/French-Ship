@@ -6,6 +6,7 @@ class Mot:
         self.traductions = traductions
         self.synonymes = synonymes
         self.antonymes = antonymes
+        self.exemples_phrase = set()
 
     def __eq__(self, autre):
         return isinstance(autre, Mot) and (self.mot == autre.mot and self.type_mot == autre.type_mot)
