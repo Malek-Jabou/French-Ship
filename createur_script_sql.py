@@ -194,7 +194,7 @@ def inserer_mots(ensemble_mots):
     for mot in ensemble_mots:
         insertions_mots += f"""
         INSERT INTO mots (mot_francais, type_mot)
-        VALUES ({mot.mot}, {mot.type_mot})
+        VALUES ('{mot.mot}', '{mot.type_mot}')
         ON CONFLICT DO NOTHING;
         """
         for traduction in mot.traductions:
