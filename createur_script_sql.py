@@ -57,8 +57,7 @@ def creer_table():
             type_mot varchar(10) not null,
             PRIMARY KEY (id_traduction, mot_francais, type_mot),
             FOREIGN KEY (id_traduction) references traductions(id_traduction) ON DELETE CASCADE,
-            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE,
-            FOREIGN KEY (type_mot) references mots(type_mot) ON DELETE CASCADE
+            FOREIGN KEY (mot_francais, type_mot) REFERENCES mots(mot_francais, type_mot) ON DELETE CASCADE
         );
 
         CREATE TABLE synonymes (
@@ -73,8 +72,7 @@ def creer_table():
             type_mot varchar(10) not null,
             PRIMARY KEY (id_synonyme, mot_francais, type_mot),
             FOREIGN KEY (id_synonyme) references synonymes(id_synonyme) ON DELETE CASCADE,
-            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE,
-            FOREIGN KEY (type_mot) references mots(type_mot) ON DELETE CASCADE
+            FOREIGN KEY (mot_francais, type_mot) REFERENCES mots(mot_francais, type_mot) ON DELETE CASCADE
         );
 
         CREATE TABLE antonymes (
@@ -89,8 +87,7 @@ def creer_table():
             type_mot varchar(10) not null,
             PRIMARY KEY (id_antonyme, mot_francais, type_mot),
             FOREIGN KEY (id_antonyme) references antonymes(id_antonyme) ON DELETE CASCADE,
-            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE,
-            FOREIGN KEY (type_mot) references mots(type_mot) ON DELETE CASCADE
+            FOREIGN KEY (mot_francais, type_mot) REFERENCES mots(mot_francais, type_mot) ON DELETE CASCADE
         );
 
         CREATE TABLE exemples (
@@ -105,8 +102,7 @@ def creer_table():
             type_mot varchar(10) not null,
             PRIMARY KEY (id_exemple, mot_francais, type_mot),
             FOREIGN KEY (id_exemple) references exemples(id_exemple) ON DELETE CASCADE,
-            FOREIGN KEY (mot_francais) references mots(mot_francais) ON DELETE CASCADE,
-            FOREIGN KEY (type_mot) references mots(type_mot) ON DELETE CASCADE
+            FOREIGN KEY (mot_francais, type_mot) REFERENCES mots(mot_francais, type_mot) ON DELETE CASCADE
         );
 
         CREATE TABLE mots_listes (
@@ -114,8 +110,7 @@ def creer_table():
             type_mot varchar(10) not null,
             id_liste integer not null,
             PRIMARY KEY (mot_francais, type_mot, id_liste),
-            FOREIGN KEY (mot_francais) references mots(id_mot) ON DELETE CASCADE,
-            FOREIGN KEY (type_mot) references mots(id_mot) ON DELETE CASCADE,
+            FOREIGN KEY (mot_francais, type_mot) REFERENCES mots(mot_francais, type_mot) ON DELETE CASCADE,
             FOREIGN KEY (id_liste) references listes_de_mots(id_liste) ON DELETE CASCADE
         );
 
@@ -135,7 +130,7 @@ def ajouter_attribut_mot(attribut, valeur, mot, table_attribut, table_liaison):
         WITH insertion_{attribut} AS (
             INSERT INTO {table_attribut} ({attribut})
             VALUES ('{valeur}')
-            ON CONFLICT ({attribut}) DO NOTHING
+            ON CONFLICT DO NOTHING
             RETURNING id_{attribut}
         )
 
@@ -145,7 +140,7 @@ def ajouter_attribut_mot(attribut, valeur, mot, table_attribut, table_liaison):
         UNION
         SELECT id_{attribut}, '{mot.mot}', '{mot.type_mot}'
         FROM {table_attribut} WHERE {attribut} = '{valeur}'
-        ON CONFLICT DO NOTHING
+        ON CONFLICT DO NOTHING;
         """
 
 
@@ -189,24 +184,35 @@ def ajouter_exemple(exemple, mot):
     )
 
 
+def corriger_strings(string):
+    string_corrige = string.replace("'", "''")
+    string_corrige = string_corrige.replace("œ", "oe")
+    return string_corrige
+
+
 def inserer_mots(ensemble_mots):
     insertions_mots = ""
     for mot in ensemble_mots:
+        mot.mot = corriger_strings(mot.mot)
         insertions_mots += f"""
         INSERT INTO mots (mot_francais, type_mot)
         VALUES ('{mot.mot}', '{mot.type_mot}')
         ON CONFLICT DO NOTHING;
         """
         for traduction in mot.traductions:
+            traduction = corriger_strings(traduction)
             insertions_mots += ajouter_traduction(traduction, mot)
 
         for synonyme in mot.synonymes:
+            synonyme = corriger_strings(synonyme)
             insertions_mots += ajouter_synonyme(synonyme, mot)
 
         for antonyme in mot.antonymes:
+            antonyme = corriger_strings(antonyme)
             insertions_mots += ajouter_antonyme(antonyme, mot)
 
         # for exemple in mot.exemples:
+        #    exemple = corriger_strings(exemple)
         #    creation_insertion += ajouter_exemple(exemple, mot)
     return insertions_mots
 
