@@ -29,10 +29,20 @@ entity "listes_de_mots" as l {
 entity "mots" as m {
   * mot_francais: varchar(50) <<PK>>
   * type_mot: varchar(10) <<PK>>
-  * traduction: varchar(255)
-  * synonymes: varchar(255)[]
-  * antonymes: varchar(255)[]
-  * exemples: varchar(255)[]
+  * traduction: text[]
+  * antonymes: text[]
+  * exemples: text[]
+}
+
+entity "synonymes" as s {
+  * id_synonyme: integer
+  * synonyme: text
+}
+
+entity "mots_synonymes" as ms {
+  * id_synonyme: integer <<PK>> <<FK>>
+  * mot_francais: varchar(50) <<PK>> <<FK>>
+  * type_mot: varchar(10) <<PK>> <<FK>>
 }
 
 entity "mots_liste" as ml {
@@ -47,5 +57,8 @@ l ||--|{ lu: appartient
 m ||--o{ ml
 ml }o--|| l
 u ||--|| p : dispose
+
+s ||--o{ ms
+m ||--o{ ms
 
 @enduml
