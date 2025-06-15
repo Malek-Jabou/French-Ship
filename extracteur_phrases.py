@@ -1,4 +1,6 @@
+from exemple_phrase import Exemple_phrase
 from collections import defaultdict
+
 
 def filtrer_phrase(phrase):
     phrase_filtree = phrase.lower()
@@ -22,9 +24,11 @@ def ajouter_exemples_phrases(fichier_phrases, ensemble_mots):
 
         if len(phrase) < 3:
             continue
-        phrase = phrase[2]
 
-        phrase_filtree = filtrer_phrase(phrase)
+        # id + contenu de la phrase
+        phrase = Exemple_phrase(phrase[0], phrase[2]) 
+
+        phrase_filtree = filtrer_phrase(phrase.contenu)
         mots = phrase_filtree.split(" ")
         mots = set(filter(None, mots))
         
