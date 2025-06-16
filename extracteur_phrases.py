@@ -35,4 +35,5 @@ def ajouter_exemples_phrases(fichier_phrases, ensemble_mots):
             for mot in mots:
                 if mot in dict_mots_recherches:
                     for obj_mot in dict_mots_recherches[mot]:
-                        obj_mot.exemples_phrase.add(phrase)
+                        if (len(obj_mot.exemples_phrase) < 10):
+                            obj_mot.exemples_phrase.add(phrase)
