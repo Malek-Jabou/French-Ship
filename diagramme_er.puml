@@ -65,7 +65,7 @@ entity "mots_antonymes" as ma {
 }
 
 entity "exemples" as e {
-  * id_exemple: SERIAL <<PK>>
+  * id_exemple: integer <<PK>>
   * exemple: text
 }
 

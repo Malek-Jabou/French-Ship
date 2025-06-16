@@ -10,6 +10,7 @@
     Dernière modification: 10 Juin 2025
 """
 from extracteur_mots import obtenir_ensemble_mots
+from extracteur_phrases import ajouter_exemples_phrases
 
 
 def creer_table():
@@ -91,7 +92,7 @@ def creer_table():
         );
 
         CREATE TABLE exemples (
-            id_exemple SERIAL not null,
+            id_exemple integer not null,
             exemple text,
             PRIMARY KEY (id_exemple)
         );
@@ -175,13 +176,22 @@ def ajouter_antonyme(antonyme, mot):
 
 
 def ajouter_exemple(exemple, mot):
-    return ajouter_attribut_mot(
-        "exemple",
-        exemple,
-        mot,
-        "exemples",
-        "mots_exemples"
-    )
+    return f"""
+        WITH insertion_exemple AS (
+            INSERT INTO exemples (id_exemple, exemple)
+            VALUES ({exemple.id}, '{exemple.contenu}')
+            ON CONFLICT DO NOTHING
+            RETURNING id_exemple
+        )
+
+        INSERT INTO mots_exemples (id_exemple, mot_francais, type_mot)
+        SELECT id_exemple, '{mot.mot}', '{mot.type_mot}'
+        FROM insertion_exemple
+        UNION
+        SELECT id_exemple, '{mot.mot}', '{mot.type_mot}'
+        FROM exemples WHERE exemple = '{exemple.contenu}'
+        ON CONFLICT DO NOTHING;
+        """
 
 
 def corriger_strings(string):
@@ -190,30 +200,29 @@ def corriger_strings(string):
     return string_corrige
 
 
-def inserer_mots(ensemble_mots):
+def inserer_mots(mot):
     insertions_mots = ""
-    for mot in ensemble_mots:
-        mot.mot = corriger_strings(mot.mot)
-        insertions_mots += f"""
-        INSERT INTO mots (mot_francais, type_mot)
-        VALUES ('{mot.mot}', '{mot.type_mot}')
-        ON CONFLICT DO NOTHING;
-        """
-        for traduction in mot.traductions:
-            traduction = corriger_strings(traduction)
-            insertions_mots += ajouter_traduction(traduction, mot)
+    mot.mot = corriger_strings(mot.mot)
+    insertions_mots += f"""
+    INSERT INTO mots (mot_francais, type_mot)
+    VALUES ('{mot.mot}', '{mot.type_mot}')
+    ON CONFLICT DO NOTHING;
+    """
+    for traduction in mot.traductions:
+        traduction = corriger_strings(traduction)
+        insertions_mots += ajouter_traduction(traduction, mot)
 
-        for synonyme in mot.synonymes:
-            synonyme = corriger_strings(synonyme)
-            insertions_mots += ajouter_synonyme(synonyme, mot)
+    for synonyme in mot.synonymes:
+        synonyme = corriger_strings(synonyme)
+        insertions_mots += ajouter_synonyme(synonyme, mot)
 
-        for antonyme in mot.antonymes:
-            antonyme = corriger_strings(antonyme)
-            insertions_mots += ajouter_antonyme(antonyme, mot)
+    for antonyme in mot.antonymes:
+        antonyme = corriger_strings(antonyme)
+        insertions_mots += ajouter_antonyme(antonyme, mot)
 
-        # for exemple in mot.exemples:
-        #    exemple = corriger_strings(exemple)
-        #    creation_insertion += ajouter_exemple(exemple, mot)
+    for exemple in mot.exemples_phrase:
+        exemple.contenu = corriger_strings(exemple.contenu)
+        insertions_mots += ajouter_exemple(exemple, mot)
     return insertions_mots
 
 
@@ -226,11 +235,14 @@ def creer_insertion(ensemble_mots):
 def creer_script_sql(ensemble_mots):
     with open('script_bd_french-ship.sql', 'w') as fichier_sql:
         fichier_sql.write(creer_table())
-        fichier_sql.write(creer_insertion(ensemble_mots))
+        for mot in ensemble_mots:
+            print(f'ajout du mot {mot.mot}')
+            fichier_sql.write(creer_insertion(mot))
 
 
 def main():
     ensemble_mots = obtenir_ensemble_mots("kaikki.org-dictionary-French.json")
+    ajouter_exemples_phrases("fra_sentences.tsv", ensemble_mots)
     creer_script_sql(ensemble_mots)
 
 
