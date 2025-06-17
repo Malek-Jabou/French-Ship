@@ -3,6 +3,13 @@ from mot import Mot
 
 
 def construire_mot(donnees):
+    """
+    Construit un objet Mot a partir des données reçu en paramètre
+    les données doivents respectées le format suivant:
+    "mot, type_mot, traduction, synonyme, antonyme, exemple"
+
+    Retourne: Un objet mot remplis des informations fournies par données
+    """
     if not donnees:
         return None
     traductions = set()
