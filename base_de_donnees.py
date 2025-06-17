@@ -27,6 +27,12 @@ class BaseDeDonnees:
         self.connection = None
 
     def obtenir_connection(self):
+        """
+        Établit une connexion à la base de données
+        si elle n'est pas déjà active.
+
+        Retourne: la connexion établie.
+        """
         if self.connection is None:
             self.connection = psycopg2.connect(
                 database="Test_french_ship",
@@ -38,10 +44,19 @@ class BaseDeDonnees:
         return self.connection
 
     def deconnecter(self):
+        """
+        Deconnecte la connection à la base de données
+        """
         if self.connection is not None:
             self.connection.close()
 
     def obtenir_mots(self):
+        """
+        Retourne l'ensemble des mots de la base de données
+
+        Retourne: Une liste de chaine de caractère contenant
+                  l'ensemble des mots de la base de données
+        """
         requete = "SELECT mot_francais FROM mots"
         self.obtenir_connection()
         curseur = self.connection.cursor()
@@ -51,6 +66,13 @@ class BaseDeDonnees:
         return [mot[0] for mot in donnees]
 
     def obtenir_mots_cinq_caracteres(self):
+        """
+        Retourne l'ensemble des mots à 5 caractères
+                 de la base de données
+
+        Retourne: Une liste de chaine de caractère contenant
+                  l'ensemble des mots respectant cette contrainte
+        """
         requete = (
             "SELECT mot_francais "
             "FROM mots "
