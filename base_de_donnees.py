@@ -17,7 +17,7 @@ def construire_mot(donnees):
         if antonyme:
             antonymes.add(antonyme)
         if exemple:
-            exemples.add(exemple)
+            exemples_phrase.add(exemple)
     mot = Mot(mot, type_mot, traductions, synonymes, antonymes)
     mot.exemples_phrase = exemples_phrase
     return mot
@@ -149,3 +149,6 @@ class BaseDeDonnees:
 
     def obtenir_liste_mot(self):
         return 0 # TODO
+
+bd = BaseDeDonnees()
+print(bd.obtenir_mot("mot", "noun"))
