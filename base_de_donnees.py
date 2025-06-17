@@ -1,15 +1,6 @@
 import psycopg2
 
 
-def construire_mot(resultat):
-    mot = resultat[0]
-    type_mot = resultat[1]
-    traductions = resultat[2]
-    synonymes = resultat[3]
-    antonymes = resultat[4]
-    return Mot(mot, type_mot, traductions, synonymes, antonymes)
-
-
 class BaseDeDonnees:
     def __init__(self):
         self.connection = None
@@ -51,6 +42,8 @@ class BaseDeDonnees:
         self.deconnecter()
         return [mot[0] for mot in donnees]
 
+    def obtenir_utilisateur(self):
+        return 0 # TODO
 
-bd = BaseDeDonnees()
-bd.obtenir_mots()
+    def obtenir_liste_mot(self):
+        return 0 # TODO
