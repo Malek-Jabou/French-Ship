@@ -30,6 +30,17 @@ def construire_mot(donnees):
     return mot
 
 
+def construire_profil(donnees):
+    profil = {}
+    animal["nom_utilisateur"] = donnees[0]
+    animal["nom"] = donnees[1]
+    animal["prenom"] = donnees[2]
+    animal["pays"] = donnees[3]
+    animal["photo"] = donnees[4]
+    animal["biographie"] = donnees[5]
+    return profil
+
+
 class BaseDeDonnees:
     """
     Gère la connexion à la base de données PostgreSQL et fournit
@@ -150,12 +161,30 @@ class BaseDeDonnees:
         self.deconnecter()
         return construire_mot(donnees)
 
-
-    def obtenir_utilisateur(self):
-        return 0 # TODO
+    def obtenir_profil(self, utilisateur):
+        """
+        Retourne le profil d'un utilisateur, on None si
+        l'utilisateur n'est pas dans la base de données
+        """
+        requete = (
+            """
+            SELECT u.nom_utilisateur, p.nom, p.prenom, p.pays,
+                   p.photo, p.biographie
+            FROM utilisateurs u
+            JOIN profil p ON p.id_utilisateur = u.id_utilisateur
+            where nom_utilisateur = %s
+            """
+        )
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(requete, (utilisateur))
+        donnees = curseur.fetchall()
+        self.deconnecter()
+        return construire_profil(donnees)
 
     def obtenir_liste_mot(self):
         return 0 # TODO
+
 
 bd = BaseDeDonnees()
 print(bd.obtenir_mot("mot", "noun"))
