@@ -1,12 +1,12 @@
 class Mot:
 
-    def __init__(self, mot, type_mot, traductions, synonymes, antonymes):
+    def __init__(self, mot, type_mot, traductions, synonymes, antonymes, exemples_phrase = set()):
         self.mot = mot
         self.type_mot = type_mot
         self.traductions = traductions
         self.synonymes = synonymes
         self.antonymes = antonymes
-        self.exemples_phrase = set()
+        self.exemples_phrase = exemples_phrase
 
     def __eq__(self, autre):
         return isinstance(autre, Mot) and (self.mot == autre.mot and self.type_mot == autre.type_mot)
