@@ -5,7 +5,7 @@ class BaseDeDonnees:
     def __init__(self):
         self.connection = None
 
-    def get_connection(self):
+    def obtenir_connection(self):
         if self.connection is None:
             self.connection = psycopg2.connect(
                                                 database="Test_french_ship",
@@ -16,6 +16,6 @@ class BaseDeDonnees:
                                               )
         return self.connection
 
-    def disconnect(self):
+    def deconnecter(self):
         if self.connection is not None:
             self.connection.close()
