@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome!</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/static/images/favicon.png" type="image/png" />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/static/Styles/style.css" />
+    <link rel="stylesheet" href="/static/Styles/style_index.css" />
+
+    <!-- JavaScript -->
+    <script src="/static/js/script.js" defer></script>
+</head>
+<body>
+
+<!-- Anchor for "Back to Top" -->
+<a id="top"></a>
+
+<!-- ─── HEaDER ─── -->
+<header id="sticky-header" class="frenchship-header visible">
+    <div class="header-inner">
+        <a href="#" class="header-logo">
+            <img src="/static/images/French_ship_letters.png" alt="French Ship Logo">
+        </a>
+
+        <nav class="header-nav">
+            <a href="index.html">Home</a>
+            <a href="#">Community Lists</a>
+            <a href="#">Word of the Day</a>
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Games ⌄</a>
+                <div class="dropdown-menu">
+                    <a href="Wordle.html">Wordle</a>
+                    <a href="Crossword.html">Crossword</a>
+                    <a href="Memory_Shuffle.html">Memory Shuffle</a>
+                    <a href="Frenzy.html">Word Frenzy</a>
+                    <a href="5_letter_rush.html">5-Letter Rush</a>
+                </div>
+            </div>
+        </nav>
+
+
+        <div class="search-wrapper">
+            <label for="search-dict" class="visually-hidden">Search dictionary</label>
+            <input
+                    id="search-dict"
+                    type="text"
+                    class="search-input"
+                    placeholder="🔍 Search dictionary…"
+                    autocomplete="off"
+            />
+            <ul class="suggestions"></ul>
+        </div>
+
+        <div class="header-login">
+            <img src="/static/images/login.png" alt="Login" title="Login">
+            <p>Login</p>
+        </div>
+    </div>
+
+    <div class="french-flag-ribbon">
+        <div class="blue"></div>
+        <div class="white"></div>
+        <div class="red"></div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-section">
+    <!-- Featured Banners -->
+    <section class="feature-banners">
+
+
+        <div class="feature-card">
+            <div class="feature-text">
+                <span class="feature-label">Refine Your French, On Your Terms</span>
+                <h2>A new learning opportunity</h2>
+                <p>Our platform empowers anglophones to build confidence and fluency
+                    through fun games, flash-card learning, and personalized word lists.
+                    Bite-sized activities let you practice whenever—and however—you choose,
+                    making French mastery fit seamlessly into your day.
+                </p>
+            </div>
+            <div class="feature-media">
+                <img src="/static/images/Learning-talking-in-a-group-with-other-people.webp" alt="learning image">
+            </div>
+        </div>
+        <div class="feature-card">
+
+            <div class="feature-text">
+                <span class="feature-label">UNITED</span>
+                <h2>Build Your French Community, Together</h2>
+                <p>Connect with fellow learners by sharing and discovering curated
+                    vocabulary lists that spark conversation and collaboration.
+                    Create your own personalized profile to organize words, track
+                    progress, and contribute to community-made wordbanks.
+                    Celebrate each other’s milestones, swap study tips, and
+                    grow your French skills as part of a supportive network—because
+                    learning is more fun when we do it together.</p>
+            </div>
+            <div class="feature-media">
+                <img src="/static/images/community.jpg" alt="community">
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-text">
+                <span class="feature-label">HOW?</span>
+                <h2>Master French with Spaced‐Repetition & Engaging Games</h2>
+                <p>Our flash-card system leverages spaced-learning repetition—showing
+                    you each word just as you’re about to forget it—so each review sticks
+                    longer. Behind the scenes, an algorithm tracks your performance and
+                    gently lengthens the interval between cards you know well, while
+                    resurfacing trickier words more often.
+
+                    To keep your brain sharp and motivated, we wrap these flash cards
+                    in bite-sized, gamified challenges: Wordle, timed vocabulary sprints,
+                    Memory Shuffle, and more. Each win deepens your learning, turning
+                    repetition into a fun journey rather than a chore. Over time, you’ll
+                    enjoy faster recall, greater confidence, and a steadily growing French
+                    vocabulary—one playful review at a time.</p>
+            </div>
+            <div class="feature-media">
+                <img src="/static/images/spaced_repetiton.avif" alt="spaced repetition graph">
+            </div>
+        </div>
+    </section>
+
+    <div class="separator"></div>
+    <h3 class="try-today">Try today!</h3>
+
+
+    <!-- Info Columns -->
+    <section class="info-columns">
+        <div class="info-column">
+            <h2>Games</h2>
+            <p>New Challenges Every Day</p>
+            <div class="mini-cards">
+                <a href="Wordle.html"      class="mini-card">Wordle</a>
+                <a href="Memory_Shuffle.html"      class="mini-card">Memory Shuffle</a>
+                <a href="5_letter_rush.html"        class="mini-card">5-Letter Rush</a>
+                <a href="Crossword.html"   class="mini-card">Crossword</a>
+                <a href="Frenzy.html"      class="mini-card">Word Frenzy</a>
+            </div>
+        </div>
+        <div class="info-column">
+            <h2>Word of the Day</h2>
+            <p>TEMPLATE FOR WORD</p>
+            <p> DEFINITION</p>
+            <div class="mini-card">WORD ITSELF →</div>
+        </div>
+        <div class="info-column">
+            <h2>Top Lookups of the week</h2>
+            <p>Updated regularly</p>
+            <ol class="lookup-list">
+                <li>Placeholder 1</li>
+                <li>Placeholder 2</li>
+                <li>Placeholder 3</li>
+                <li>Placeholder 4</li>
+                <li>Placeholder 4</li>
+                <li>Placeholder 4</li>
+                <li>Placeholder 4</li>
+            </ol>
+        </div>
+
+<!--        <ol class="lookup-list">-->
+<!--        {% for word in top_lookups %}-->   <!--THIS WILL BE JINJA-->
+<!--        <li>-->
+<!--            <a href="{{ url_for('word_page', term=word) }}">-->
+<!--                {{ word }}-->
+<!--            </a>-->
+<!--        </li>-->
+<!--        {% else %}-->
+<!--        <li><em>No lookups yet.</em></li>-->
+<!--        {% endfor %}-->
+<!--    </ol>-->
+
+    </section>
+</main>
+
+<footer class="corporate-footer">
+
+    <div class="footer-socket-top">
+        <div class="footer-social">
+            <a href="#"><img src="/static/images/facebook.png" alt="Facebook"></a>
+            <a href="#"><img src="/static/images/twitter.png" alt="Twitter"></a>
+            <a href="#"><img src="/static/images/youtube.png" alt="YouTube"></a>
+            <a href="#"><img src="/static/images/instagram.png" alt="Instagram"></a>
+        </div>
+        <div class="footer-logo">
+            <img src="/static/images/French_ship_letters.png" alt="French Ship Logo">
+        </div>
+        <div class="footer-utils">
+            <a href="#">Contact</a>
+            <a href="#">FAQ</a>
+            <a href="#">Account</a>
+        </div>
+    </div>
+
+    <div class="footer-socket-bottom">
+        <div class="footer-links">
+            <a href="#">ABOUT US</a>
+            <a href="#">CONTACT US</a>
+            <a href="#">HELP</a>
+            <a href="#">PRIVACY POLICY</a>
+            <a href="#">DISCLAIMER</a>
+        </div>
+        <p class="copyright">
+            © 2025 French-Ship Media Inc.
+        </p>
+    </div>
+</footer>
+
+<!-- Back to Top Button -->
+<a href="#top" class="back-to-top-floating" title="Back to Top">↑</a>
+
+</body>
+</html>

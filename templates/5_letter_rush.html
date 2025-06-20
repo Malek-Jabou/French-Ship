@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>5 Letter Rush</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/static/images/favicon.png" type="image/png" />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/static/Styles/style.css" />
+    <link rel="stylesheet" href="/static/Styles/style_games.css" />
+
+    <!-- JavaScript -->
+    <script src="/static/js/script.js" defer></script>
+</head>
+<body>
+<!-- Anchor for "Back to Top" -->
+<a id="top"></a>
+
+<!-- ─── HEaDER ─── -->
+<header id="sticky-header" class="frenchship-header visible">
+    <div class="header-inner">
+        <a href="#" class="header-logo">
+            <img src="/static/images/French_ship_letters.png" alt="French Ship Logo">
+        </a>
+
+        <nav class="header-nav">
+            <a href="index.html">Home</a>
+            <a href="#">Community Lists</a>
+            <a href="#">Word of the Day</a>
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Games ⌄</a>
+                <div class="dropdown-menu">
+                    <a href="Wordle.html">Wordle</a>
+                    <a href="Crossword.html">Crossword</a>
+                    <a href="Memory_Shuffle.html">Memory Shuffle</a>
+                    <a href="Frenzy.html">Word Frenzy</a>
+                    <a href="5_letter_rush.html">5-Letter Rush</a>
+                </div>
+            </div>
+        </nav>
+
+
+        <div class="search-wrapper">
+            <label for="search-dict" class="visually-hidden">Search dictionary</label>
+            <input
+                    id="search-dict"
+                    type="text"
+                    class="search-input"
+                    placeholder="🔍 Search dictionary…"
+                    autocomplete="off"
+            />
+            <ul class="suggestions"></ul>
+        </div>
+
+        <div class="header-login">
+            <img src="/static/images/login.png" alt="Login" title="Login">
+            <p>Login</p>
+        </div>
+    </div>
+
+    <div class="french-flag-ribbon">
+        <div class="blue"></div>
+        <div class="white"></div>
+        <div class="red"></div>
+    </div>
+</header>
+
+<section class="game-section">
+    <div class="game-card">
+        <!-- 1) Description first -->
+        <div class="game-description">
+            <h3 class="game-title">5 Letter Rush</h3>
+            <p class="game-text">
+                5-Letter Rush is a frantic, five-minute vocabulary sprint: you’re given exactly
+            five random letters and in 300 seconds must form as many valid English words (minimum 3 letters)
+            by rearranging those letters. Longer words and rarer letters earn bonus points, and a ticking
+            clock keeps the pace urgent—once time hits zero, the round ends and your final score appears.
+            </p>
+        </div>
+
+        <!-- 2) Game area below -->
+        <div class="game-display">
+            <!-- TODO: game goes here -->
+            <p class="game-placeholder">Game goes here</p>
+        </div>
+    </div>
+</section>
+
+<footer class="corporate-footer">
+
+    <div class="footer-socket-top">
+        <div class="footer-social">
+            <a href="#"><img src="/static/images/facebook.png" alt="Facebook"></a>
+            <a href="#"><img src="/static/images/twitter.png" alt="Twitter"></a>
+            <a href="#"><img src="/static/images/youtube.png" alt="YouTube"></a>
+            <a href="#"><img src="/static/images/instagram.png" alt="Instagram"></a>
+        </div>
+        <div class="footer-logo">
+            <img src="/static/images/French_ship_letters.png" alt="French Ship Logo">
+        </div>
+        <div class="footer-utils">
+            <a href="#">Contact</a>
+            <a href="#">FAQ</a>
+            <a href="#">Account</a>
+        </div>
+    </div>
+
+    <div class="footer-socket-bottom">
+        <div class="footer-links">
+            <a href="#">ABOUT US</a>
+            <a href="#">CONTACT US</a>
+            <a href="#">HELP</a>
+            <a href="#">PRIVACY POLICY</a>
+            <a href="#">DISCLAIMER</a>
+        </div>
+        <p class="copyright">
+            © 2025 French-Ship Media Inc.
+        </p>
+    </div>
+</footer>
+</body>
+
+</html>
