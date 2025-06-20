@@ -1,0 +1,103 @@
+@startuml
+
+entity "utilisateurs" as u {
+  * id_utilisateur : integer <<PK>>
+  * nom_utilisateur : varchar(50) <<PK>>
+  * email : varchar(50) <<PK>>
+  * mot_passe : varchar(50)
+}
+
+entity "profil" as p {
+  * id_utilisateur: integer <<PK>> <<FK>>
+  * nom : varchar(50)
+  * prenom : varchar(50)
+  * pays : varchar(50)
+  * photo : varchar(255)
+  * biographie : varchar (255)
+}
+
+entity "listes_utilisateur" as lu {
+  * id_utilisateur : integer <<PK>> <<FK>>
+  * id_liste : integer <<PK>> <<FK>>
+}
+
+entity "listes_de_mots" as l {
+  * id_liste : integer <<PK>>
+  * titre : varchar(50)
+}
+
+entity "mots" as m {
+  * mot_francais: varchar(50) <<PK>>
+  * type_mot: varchar(10) <<PK>>
+}
+
+entity "traductions" as t {
+  * id_traduction: SERIAL <<PK>>
+  * traduction: text
+}
+
+entity "mots_traduction" as mt {
+  * id_traduction: integer <<PK>> <<FK>>
+  * mot_francais: varchar(50) <<PK>> <<FK>>
+  * type_mot: varchar(10) <<PK>> <<FK>>
+}
+
+entity "synonymes" as s {
+  * id_synonyme: SERIAL <<PK>>
+  * synonyme: text
+}
+
+entity "mots_synonymes" as ms {
+  * id_synonyme: integer <<PK>> <<FK>>
+  * mot_francais: varchar(50) <<PK>> <<FK>>
+  * type_mot: varchar(10) <<PK>> <<FK>>
+}
+
+entity "antonymes" as a {
+  * id_antonyme: SERIAL <<PK>>
+  * antonyme: text
+}
+
+entity "mots_antonymes" as ma {
+  * id_antonyme: integer <<PK>> <<FK>>
+  * mot_francais: varchar(50) <<PK>> <<FK>>
+  * type_mot: varchar(10) <<PK>> <<FK>>
+}
+
+entity "exemples" as e {
+  * id_exemple: integer <<PK>>
+  * exemple: text
+}
+
+entity "mots_exemples" as me {
+  * id_exemple: integer <<PK>> <<FK>>
+  * mot_francais: varchar(50) <<PK>> <<FK>>
+  * type_mot: varchar(10) <<PK>> <<FK>>
+}
+
+entity "mots_liste" as ml {
+  * mot_francais: varchar(50) <<PK>> <<FK>>
+  * type_mot: varchar(10) <<PK>> <<FK>>
+  * id_liste: integer <<PK>> <<FK>>
+}
+
+
+u ||--o{ lu: possède
+l ||--|{ lu: appartient
+m ||--o{ ml
+ml }o--|| l
+u ||--|| p : dispose
+
+s ||--o{ ms
+m ||--o{ ms
+
+t ||--o{ mt
+m ||--o{ mt
+
+m ||--o{ ma
+a ||--o{ ma
+
+e ||--o{ me
+m ||--o{ me
+
+@enduml
