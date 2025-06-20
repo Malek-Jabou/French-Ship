@@ -92,10 +92,7 @@ class BaseDeDonnees:
 
     def obtenir_mots(self):
         """
-        Retourne l'ensemble des mots de la base de données
-
-        Retourne: Une liste de chaine de caractère contenant
-                  l'ensemble des mots de la base de données
+        Retourne une liste des mots de la base de données
         """
         requete = "SELECT mot_francais FROM mots"
         self.obtenir_connection()
@@ -105,13 +102,23 @@ class BaseDeDonnees:
         self.deconnecter()
         return [mot[0] for mot in donnees]
 
+    def obtenir_apercu_mots(self):
+        """
+        Retourne un dictionnaire contenant [mot, type_mot]
+        des mots de la base de données
+        """
+        requete = "SELECT mot_francais, type_mot FROM mots"
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(requete)
+        donnees = curseur.fetchall()
+        self.deconnecter()
+        return [[mot[0], mot[1]] for mot in donnees]
+
     def obtenir_mots_cinq_caracteres(self):
         """
-        Retourne l'ensemble des mots à 5 caractères
+        Retourne une liste des mots à 5 caractères
                  de la base de données
-
-        Retourne: Une liste de chaine de caractère contenant
-                  l'ensemble des mots respectant cette contrainte
         """
         requete = (
             "SELECT mot_francais "
@@ -187,4 +194,4 @@ class BaseDeDonnees:
 
 
 bd = BaseDeDonnees()
-print(bd.obtenir_mot("mot", "noun"))
+print(bd.obtenir_apercu_mots())
