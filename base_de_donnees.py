@@ -104,7 +104,7 @@ class BaseDeDonnees:
 
     def obtenir_apercu_mots(self):
         """
-        Retourne un dictionnaire contenant [mot, type_mot]
+        Retourne une liste contenant [mot, type_mot]
         des mots de la base de données
         """
         requete = "SELECT mot_francais, type_mot FROM mots"
