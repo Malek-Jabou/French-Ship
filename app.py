@@ -66,8 +66,13 @@ def submit():
         essai_recu = donnees_essai_recu[format_cle]
 
         if (mot_en_folie.valider_essai(essai_recu)):
-            resultat_essai = [resultat.value for resultat in mot_en_folie.evaluer_essai(essai_recu, session_jeu.get("solution"))]
-            donnees_resultat_essai = jsonify(resultat_essai)
+            resultat_essai = mot_en_folie.evaluer_essai(essai_recu, session_jeu.get("solution"))
+            couleurs_resultat = [resultat.value for resultat in resultat_essai]
+
+            session_jeu["essais"].append(essai_recu)
+            session_jeu["reussi"] = mot_en_folie.verifier_essai_gagnant(resultat_essai)
+            donnees_resultat_essai = jsonify(couleurs_resultat)
+
             return donnees_resultat_essai
         else:
             return jsonify({})
