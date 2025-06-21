@@ -4,9 +4,9 @@ from collections import Counter
 from enum import Enum
 
 class CouleurEssai(Enum):
-    VERT = "vert"
-    JAUNE = "jaune"
-    GRIS = "gris"
+    VERT = "#39C539"
+    JAUNE = "#FFD70F"
+    GRIS = "#A0A0A0"
 
 
 def verifier_essai_gagnant(resultat_essai):
