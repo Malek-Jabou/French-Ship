@@ -10,9 +10,12 @@
     <!-- Stylesheet -->
     <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style.css') }}" />
     <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style_games.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style_5_letter_rush.css') }}" />
 
     <!-- JavaScript -->
     <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+        <script src="{{ url_for('static', filename='js/script_5_letter_rush.js') }}" defer></script>
+
 
 </head>
 <body>
@@ -83,8 +86,14 @@
 
         <!-- 2) Game area below -->
         <div class="game-display">
-            <!-- TODO: game goes here -->
-            <p class="game-placeholder">Game goes here</p>
+            <h1>Word Typing Game</h1>
+    
+            <p id="lettres_aleatoire"></p>
+            <p id="timer">20</p>
+            <input type="text" id="mots" disabled />
+            <br><br>
+            <button id="demarrer">Start Game</button>
+            <p id="resultat"></p>
         </div>
     </div>
 </section>
