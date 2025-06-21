@@ -1,0 +1,53 @@
+let timeLeft = 20;
+let timerInterval = null;
+let collectedWords = [];
+
+const mots = document.getElementById('mots');
+const demarrer = document.getElementById('demarrer');
+const resultatEl = document.getElementById('resultat');
+const timerEl = document.getElementById('timer');
+const lettres_aleatoire = document.getElementById('lettre_aleatoire')
+
+demarrer.addEventListener('click', function () {
+    timeLeft = 20;
+    timerEl.textContent = `${timeLeft}`;
+    mots.disabled = false;
+    mots.focus();
+    collectedWords = [];
+    resultatEl.textContent = '';
+    mots.value = '';
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        timerEl.textContent = `${timeLeft}`;
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            mots.disabled = true;
+            submitWords(); 
+        }
+    }, 1000);
+});
+
+mots.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        const word = mots.value.trim();
+        if (word.length > 0) {
+            collectedWords.push(word);
+            mots.value = '';
+        }
+    }
+});
+
+function submitWords() {
+    fetch('/submit_words', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ words: collectedWords })
+    })
+    .then(response => response.json())
+    .then(data => {
+        resultatEl.innerHTML =
+            `${data.message}<br>Valid words: ${data.valid_words.join(', ')}`;
+    });
+}
