@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, jsonify, g
 import psycopg2
+from . import mot_en_folie
 
 
 app = Flask(__name__)
@@ -33,6 +34,21 @@ def word_definition():
 @app.route('/wordle')
 def wordle():
     return render_template('Wordle.html')
+
+@app.route('/wordle/submit_try', methods=['POST'])
+def submit():
+    format_cle = 'essai'
+    donnees_essai_recu = request.get_json()
+    if donnees_essai_recu:
+        essai_recu = donnees_essai_recu[format_cle]
+        if (mot_en_folie.valider_essai(essai_recu)):
+            resultat_essai = [resultat.value for resultat in mot_en_folie.evaluer_essai(essai_recu, "salut")]
+            donnees_resultat_essai = jsonify(resultat_essai)
+            return donnees_resultat_essai
+        else:
+            return jsonify({})
+    else:
+        return jsonify({})
 
 
 @app.route("/research")
