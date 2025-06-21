@@ -13,6 +13,7 @@
 
     <!-- JavaScript -->
      <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+     <script src="{{ url_for('static', filename='js/mot_en_folie.js') }}" defer></script>
 </head>
 <body>
 <!-- Anchor for "Back to Top" -->
@@ -85,8 +86,25 @@
 
         <!-- 2) Game area below -->
         <div class="game-display">
-            <!-- TODO: game goes here -->
-            <p class="game-placeholder">Game goes here</p>
+
+            <div id="msg-err-mot-invalide">
+                <span>Le mot entré est invalide ! Veuillez entrer un mot contenant 
+                    exactement 5 lettres de l'alphabet
+                </span>
+            </div>
+
+            <div class="grille">
+
+                {% for ligne in range(6) %}
+                    <div class="ligne-grille">
+                    {% for colonne in range(5) %}
+                        <input type="text" spellcheck="false" class="colonne-ligne" disabled>
+                    {% endfor %}
+                    </div>
+                {% endfor %}
+    
+            </div>
+
         </div>
     </div>
 </section>
