@@ -1,4 +1,5 @@
-from flask import Flask, render_template, request, jsonify, g
+from flask import Flask, render_template, request, jsonify, g, session
+from flask_session import Session
 import psycopg2
 from . import mot_en_folie
 
@@ -6,6 +7,12 @@ from . import mot_en_folie
 app = Flask(__name__)
 
 VALID_WORDS = {"apple", "banana", "cat", "dog", "elephant", "flask", "python", "keyboard", "mouse", "tree"} # TODO replace with the data base of words
+mots_wordle = ["salut", "carte", "pomme", "sapin", "essai", "croix", "mange", "baise", "porno"]
+
+app.config["SECRET_KEY"] = "Mon-bide-est-remplit-de-joie"
+app.config["SESSION_TYPE"] = "filesystem"
+
+Session(app)
 
 @app.route("/")
 def home():
@@ -33,16 +40,33 @@ def word_definition():
 
 @app.route('/wordle')
 def wordle():
+    if not session.get("wordle"):
+        solution = mot_en_folie.obtenir_mot_pour_jouer(mots_wordle)
+        
+        session["wordle"] = {
+            "solution": solution,
+            "essais": [],
+            "nb_max_tentatives": 6,
+            "reussi": False
+        }
+
     return render_template('Wordle.html')
 
 @app.route('/wordle/submit_try', methods=['POST'])
 def submit():
+
+    if not session.get("wordle"):
+        app.redirect("/wordle")
+
     format_cle = 'essai'
     donnees_essai_recu = request.get_json()
+    session_jeu = session.get("wordle")
+
     if donnees_essai_recu:
         essai_recu = donnees_essai_recu[format_cle]
+
         if (mot_en_folie.valider_essai(essai_recu)):
-            resultat_essai = [resultat.value for resultat in mot_en_folie.evaluer_essai(essai_recu, "salut")]
+            resultat_essai = [resultat.value for resultat in mot_en_folie.evaluer_essai(essai_recu, session_jeu.get("solution"))]
             donnees_resultat_essai = jsonify(resultat_essai)
             return donnees_resultat_essai
         else:
