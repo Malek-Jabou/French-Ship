@@ -1,8 +1,36 @@
-const lignesEssais = document.querySelectorAll(".ligne-grille");
-initialiserLigneEssai(0, lignesEssais.length)
+demarrerPartie();
 
+async function demarrerPartie() {
+    const lignesEssais = document.querySelectorAll(".ligne-grille");
+    const indiceLigneCourante = await recupererEtatPartie(lignesEssais);
 
-function initialiserLigneEssai(indice, nbLignesGrille) {
+    console.log(indiceLigneCourante);
+    initialiserLigneEssai(indiceLigneCourante, lignesEssais);
+}
+
+async function recupererEtatPartie(lignesEssais) {
+
+    const reponse = await fetch("/wordle/state");
+    const etatPartie = await reponse.json();
+
+    let i = 0;
+
+    if (etatPartie.essais && etatPartie.couleurs_essais) {
+        console.log(etatPartie);
+
+        for (; i < etatPartie.essais.length; i++) {
+            let boitesEntreesLigne = Array.from(lignesEssais[i].querySelectorAll(".colonne-ligne"));
+            for (let j = 0; j < etatPartie.essais[i].length; j++) {
+                boitesEntreesLigne[j].value = etatPartie.essais[i][j];
+            }
+            afficherCouleurLettresEssai(boitesEntreesLigne, etatPartie.couleurs_essais[i]);
+        }
+    } 
+
+    return i;
+}
+
+function initialiserLigneEssai(indice, lignesEssais) {
     const boitesEntreesLigne = Array.from(lignesEssais[indice].querySelectorAll(".colonne-ligne"));
     
     for (let i = 0; i < boitesEntreesLigne.length; i++) {
@@ -11,9 +39,9 @@ function initialiserLigneEssai(indice, nbLignesGrille) {
         supprimerEntreeLettre(boitesEntreesLigne, boitesEntreesLigne[i], i);
 
         verifierSoumissionMot(boitesEntreesLigne, boitesEntreesLigne[i], () => {
-            if (indice + 1 < nbLignesGrille) {
+            if (indice + 1 < lignesEssais.length) {
                 terminerLectureLigneEssai(boitesEntreesLigne);
-                initialiserLigneEssai(indice + 1, nbLignesGrille);
+                initialiserLigneEssai(indice + 1, lignesEssais);
             }
         });
     };
@@ -96,8 +124,8 @@ function envoyerSoumission(boitesEntreesLigne, soumission) {
     })
     .then((reponse) => reponse.json())
     .then((resultat_essai) => {
-        if (resultat_essai.length > 0) {
-            afficherCouleurLettresEssai(boitesEntreesLigne, resultat_essai);
+        if (resultat_essai.couleurs_lettres) {
+            afficherCouleurLettresEssai(boitesEntreesLigne, resultat_essai.couleurs_lettres);
             return true
         } else {
             return false
