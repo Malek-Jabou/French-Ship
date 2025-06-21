@@ -32,12 +32,12 @@ def construire_mot(donnees):
 
 def construire_profil(donnees):
     profil = {}
-    animal["nom_utilisateur"] = donnees[0]
-    animal["nom"] = donnees[1]
-    animal["prenom"] = donnees[2]
-    animal["pays"] = donnees[3]
-    animal["photo"] = donnees[4]
-    animal["biographie"] = donnees[5]
+    profil["nom_utilisateur"] = donnees[0]
+    profil["nom"] = donnees[1]
+    profil["prenom"] = donnees[2]
+    profil["pays"] = donnees[3]
+    profil["photo"] = donnees[4]
+    profil["biographie"] = donnees[5]
     return profil
 
 
