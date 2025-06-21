@@ -46,12 +46,30 @@ def wordle():
         session["wordle"] = {
             "solution": solution,
             "essais": [],
+            "couleurs_essais": [],
             "nb_max_tentatives": 6,
             "reussi": False,
             "termine": False
         }
 
+    print(session.get("wordle"))
+
     return render_template('Wordle.html')
+
+@app.route('/wordle/state', methods=['GET'])
+def get_wordle_state():
+    if not session.get("wordle"):
+        return redirect("/wordle")
+    
+    session_jeu = session.get("wordle")
+
+    return jsonify({
+        "essais": session_jeu["essais"],
+        "couleurs_essais": session_jeu["couleurs_essais"],
+        "reussi": session_jeu["reussi"],
+        "termine": session_jeu["termine"]
+    })
+
 
 @app.route('/wordle/submit_try', methods=['POST'])
 def submit_wordle_try():
@@ -71,6 +89,7 @@ def submit_wordle_try():
             couleurs_lettres = [resultat.value for resultat in resultat_essai]
 
             session_jeu["essais"].append(essai_recu)
+            session_jeu["couleurs_essais"].append(couleurs_lettres)
             session_jeu["reussi"] = session_jeu["termine"] = mot_en_folie.verifier_essai_gagnant(resultat_essai)
 
             if len(session_jeu.get("essais")) >= session_jeu.get("nb_max_tentatives"):
