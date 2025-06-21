@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify, g, session
+from flask import Flask, render_template, request, jsonify, g, session, redirect
 from flask_session import Session
 import psycopg2
 from . import mot_en_folie
@@ -47,16 +47,17 @@ def wordle():
             "solution": solution,
             "essais": [],
             "nb_max_tentatives": 6,
-            "reussi": False
+            "reussi": False,
+            "termine": False
         }
 
     return render_template('Wordle.html')
 
 @app.route('/wordle/submit_try', methods=['POST'])
-def submit():
+def submit_wordle_try():
 
     if not session.get("wordle"):
-        app.redirect("/wordle")
+        return redirect("wordle")
 
     format_cle = 'essai'
     donnees_essai_recu = request.get_json()
@@ -67,11 +68,19 @@ def submit():
 
         if (mot_en_folie.valider_essai(essai_recu)):
             resultat_essai = mot_en_folie.evaluer_essai(essai_recu, session_jeu.get("solution"))
-            couleurs_resultat = [resultat.value for resultat in resultat_essai]
+            couleurs_lettres = [resultat.value for resultat in resultat_essai]
 
             session_jeu["essais"].append(essai_recu)
-            session_jeu["reussi"] = mot_en_folie.verifier_essai_gagnant(resultat_essai)
-            donnees_resultat_essai = jsonify(couleurs_resultat)
+            session_jeu["reussi"] = session_jeu["termine"] = mot_en_folie.verifier_essai_gagnant(resultat_essai)
+
+            if len(session_jeu.get("essais")) >= session_jeu.get("nb_max_tentatives"):
+                session_jeu["termine"] = True 
+
+            donnees_resultat_essai = jsonify({
+                "couleurs_lettres": couleurs_lettres,
+                "reussi": session_jeu["reussi"],
+                "termine": session_jeu["termine"]
+            })
 
             return donnees_resultat_essai
         else:
