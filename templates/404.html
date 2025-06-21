@@ -28,17 +28,17 @@
         </a>
 
         <nav class="header-nav">
-            <a href="index.html">Home</a>
+            <a href="{{ url_for('home') }}">Home</a>
             <a href="#">Community Lists</a>
             <a href="#">Word of the Day</a>
             <div class="dropdown">
                 <a href="#" class="dropdown-toggle">Games ⌄</a>
                 <div class="dropdown-menu">
-                    <a href="Wordle.html">Wordle</a>
-                    <a href="Crossword.html">Crossword</a>
-                    <a href="Memory_Shuffle.html">Memory Shuffle</a>
-                    <a href="Frenzy.html">Word Frenzy</a>
-                    <a href="5_letter_rush.html">5-Letter Rush</a>
+                    <a href="{{ url_for('wordle') }}">Wordle</a>
+                    <a href="{{ url_for('crossword') }}">Crossword</a>
+                    <a href="{{ url_for('memory_shuffle') }}">Memory Shuffle</a>
+                    <a href="{{ url_for('frenzy') }}">Word Frenzy</a>
+                    <a href="{{ url_for('letter_rush') }}">5-Letter Rush</a>
                 </div>
             </div>
         </nav>
