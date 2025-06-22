@@ -52,8 +52,6 @@ def wordle():
             "termine": False
         }
 
-    print(session.get("wordle"))
-
     return render_template('Wordle.html')
 
 @app.route('/wordle/reset_game')
@@ -116,9 +114,10 @@ def submit_wordle_try():
                 session_jeu["termine"] = True 
 
             donnees_resultat_essai = jsonify({
+                "nb_essais": len(session_jeu.get("essais")),
                 "couleurs_lettres": couleurs_lettres,
-                "reussi": session_jeu["reussi"],
-                "termine": session_jeu["termine"]
+                "reussi": session_jeu.get("reussi"),
+                "termine": session_jeu.get("termine")
             })
 
             return donnees_resultat_essai
