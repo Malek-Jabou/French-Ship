@@ -144,18 +144,29 @@ def submit_words():
     data = request.get_json()
     mot_recus = data.get('words', [])
     mots_valides = []
+    lettres_imposees = ["f", "l", "a" ,"s", "k"]# data.get('letters', [])
+
     
     for w in mot_recus:
         w_clean = w.strip().lower()
-        if w_clean in VALID_WORDS:
+        if w_clean not in VALID_WORDS:
+            continue
+        lettres_utilisees = set(w_clean) & set(lettres_imposees)
+        if len(lettres_utilisees) >= 3:
             mots_valides.append(w_clean)
 
     nb_mot = len(mots_valides)
 
+    print("Reçus:", mot_recus)
+    print("Lettres imposées:", lettres_imposees)
+    print("Lettres used:", lettres_utilisees)
+
+    print("Valid words found:", mots_valides)
     return jsonify({
         'message': f"You submitted {nb_mot} valid word(s)!",
         'valid_words': mots_valides
     })
+    
 
 """
 def get_db():
