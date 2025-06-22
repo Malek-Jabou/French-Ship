@@ -1,7 +1,3 @@
-
-
-
-
 .grille {
     display: flex;
     flex-direction: row;
@@ -9,52 +5,101 @@
     width: 100%;
   }
 
-  .conteneur-gauche {
+.conteneur-gauche {
     flex: 30%;
-  }
+}
 
-  .conteneur-centre {
+.conteneur-centre {
     flex: 40;
     display: flex;
     flex-direction: column;
     align-items: center;
-  }
+}
 
-  .conteneur-droite {
+.conteneur-droite {
     flex: 30%;
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 50%;
-  }
+}
 
-  #statistiques {
+#statistiques {
+    width: 75%;
     visibility: hidden;
     padding: 10px;
-    background-color: #d8d8d8;
+    background-color: #c9c9c9;
     border: 2px solid #b3b3b3;
-    border-radius: 3px;
+    border-radius: 5px;
     display: flex;
     flex-direction: column;
     align-items: center;
     font-family:'Courier New', Courier, monospace;
-    font-size: 0.9rem;
-    font-weight: bold;
-  }
+    font-size: 1.1rem;
+    opacity: 0;
+    transition: opacity 0.7s ease-in;
+}
 
-  #bouton-rejouer {
+#statistiques.affichage {
+    visibility: visible;
+    opacity: 1;
+}
+
+#statistiques #msg-fin-partie {
+    display: flex;
+    align-self:flex-start;
+    font-weight: bold;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border-bottom: 2px solid black;
+}
+
+#statistiques #msg-resultat {
+    display: flex;
+    align-self: flex-start;
+    font-size: 0.9rem;
+}
+
+.bouton-stats {
     margin-top: 10%;
-    background-color: #61adff;
-    border-radius: 10px;
-    border: 1.5px solid black;
+    background-color: #0D6EFD;
+    border-radius: 4px;
+    border: none;
     color: white;
-  }
-  
-  .ligne-grille {
+    width: 90%;
+    padding: 5px;
+    font-size: 1rem;
+}
+
+.bouton-stats:hover {
+    cursor: pointer;
+}
+
+.dessous-grille {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#bouton-rejouer {
+    visibility: hidden;
+    margin: 4%;
+    width: 25%;
+    background-color: black;
+    color: white;
+}
+
+#fermer-stats {
+    margin-top: 3%;
+    background-color: #6C757D;
+}
+
+.ligne-grille {
     padding-bottom: 0.3em;
-  }
-  
-  .colonne-ligne {
+}
+
+.colonne-ligne {
     border: 2px solid rgb(160, 160, 160);
     border-radius: 0px;
     padding: 0;
@@ -66,17 +111,18 @@
     font-weight: bold;
     font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     transition: transform 0.8s ease;
-  }
-  
-  .colonne-ligne:focus {
+}
+
+.colonne-ligne:focus {
     caret-color: transparent;
     outline: none;
-  }
-  
-  #msg-err-mot-invalide {
+}
+
+#msg-err-mot-invalide {
     display: flex;
     visibility: hidden;
     flex-direction: column;
+    opacity: 0;
     transition: opacity 0.6s ease;
     align-items: center;
     margin-left: 35%;
@@ -89,16 +135,40 @@
     text-align: center;
     font-size: 0.9rem;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-  }
-  
-  .affichage {
+}
+
+#msg-err-mot-invalide.affichage {
     opacity: 1;
-  }
-  
-  .retrait {
+}
+
+.retrait {
     opacity: 0;
-  }
-  
-  .rotation {
+}
+
+.rotation {
     transform: rotate(360deg);
-  }
+}
+
+
+@media (max-width: 974px) {
+    .grille {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .conteneur-gauche {
+        display: none;
+    }
+
+    #statistiques {
+        position: absolute;
+        top: 70%;
+        left: 50%;
+        transform: translate(-50%, -70%);
+        width: 50%;
+    }
+
+    #bouton-rejouer {
+        width: 32%;
+    }
+}
