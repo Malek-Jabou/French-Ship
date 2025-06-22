@@ -221,8 +221,18 @@ async function envoyerEssai(essaiEnvoye) {
  * @param {*} solution la solution de la partie jouée par l'utilisateur.
  */
 function afficherMsgFinPartie(nbEssais, solution) {
-    document.getElementById("statistiques").style.visibility = "visible";
-    document.getElementById("msg-resultat").innerHTML = "<br>Number of tries: " + nbEssais + "<br>Solution: " + solution 
+    const conteneurStatistiques = document.getElementById("statistiques");
+    conteneurStatistiques.classList.add("affichage");
+    document.getElementById("msg-resultat").innerHTML = "<br>Number of words tried: " + nbEssais + "<br><br>Solution: " + solution 
+}
+
+
+/**
+ * Permet de retirer l'affichage du message de fin de partie
+ */
+function fermerMsgFinPartie() {
+    document.getElementById("statistiques").style.display = "none";
+    document.getElementById("bouton-rejouer").style.visibility = "visible";
 }
 
 
