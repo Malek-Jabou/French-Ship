@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wordle</title>
 
     <!-- Favicon -->
@@ -10,9 +11,11 @@
     <!-- Stylesheet -->
     <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style.css') }}" />
     <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style_games.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style_mot_en_folie.css') }}" />
 
     <!-- JavaScript -->
      <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+     <script src="{{ url_for('static', filename='js/mot_en_folie.js') }}" defer></script>
 </head>
 <body>
 <!-- Anchor for "Back to Top" -->
@@ -85,8 +88,53 @@
 
         <!-- 2) Game area below -->
         <div class="game-display">
-            <!-- TODO: game goes here -->
-            <p class="game-placeholder">Game goes here</p>
+
+            <div class="dessus-grille">
+
+                <span id="msg-err-mot-invalide">You cannot continue a game that has been finished or
+                    send words with an invalid format (alphabetical words of 5 letters only)
+                </span>
+
+            </div>
+
+            <div class="grille">
+
+                <div class="conteneur-gauche">
+
+                </div>
+
+                <div class="conteneur-centre">
+                    {% for ligne in range(6) %}
+                        <div class="ligne-grille">
+                            {% for colonne in range(5) %}
+                                <input type="text" spellcheck="false" class="colonne-ligne" disabled>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="conteneur-droite">
+
+                    <div id="statistiques">
+
+                        <span id="msg-fin-partie">Results of the game</span>
+
+                        <span id="msg-resultat"></span>
+
+                        <button type="button" id="bouton-rejouer-stats" class="bouton-stats" onclick="rejouerPartie()">Replay</button>
+
+                        <button type="button" id="fermer-stats" class="bouton-stats" onclick="fermerMsgFinPartie()">Close</button>
+
+                    </div>
+                    
+                </div>
+
+            </div>
+
+            <div class="dessous-grille">
+                <button type="button" id="bouton-rejouer" class="bouton-stats" onclick="rejouerPartie()">Replay</button>
+            </div>
+            
         </div>
     </div>
 </section>

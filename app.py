@@ -1,10 +1,18 @@
-from flask import Flask, render_template, request, jsonify, g
+from flask import Flask, render_template, request, jsonify, g, session, redirect
+from flask_session import Session
 import psycopg2
+from . import mot_en_folie
 
 
 app = Flask(__name__)
 
 VALID_WORDS = {"apple", "banana", "cat", "dog", "elephant", "flask", "python", "keyboard", "mouse", "tree"} # TODO replace with the data base of words
+mots_wordle = ["salut", "carte", "pomme", "sapin", "essai", "croix", "mange", "baise", "porno"]
+
+app.config["SECRET_KEY"] = "Mon-bide-est-remplit-de-joie"
+app.config["SESSION_TYPE"] = "filesystem"
+
+Session(app)
 
 @app.route("/")
 def home():
@@ -32,7 +40,91 @@ def word_definition():
 
 @app.route('/wordle')
 def wordle():
+    if not session.get("wordle"):
+        solution = mot_en_folie.obtenir_mot_pour_jouer(mots_wordle)
+        
+        session["wordle"] = {
+            "solution": solution,
+            "essais": [],
+            "couleurs_essais": [],
+            "nb_max_tentatives": 6,
+            "reussi": False,
+            "termine": False
+        }
+
     return render_template('Wordle.html')
+
+@app.route('/wordle/reset_game')
+def reset_wordle():
+    session.pop("wordle", None)
+    return redirect("/wordle")
+
+@app.route('/wordle/state', methods=['GET'])
+def get_wordle_state():
+    if not session.get("wordle"):
+        return redirect("/wordle")
+    
+    session_jeu = session.get("wordle")
+
+    return jsonify({
+        "essais": session_jeu["essais"],
+        "couleurs_essais": session_jeu["couleurs_essais"],
+        "reussi": session_jeu["reussi"],
+        "termine": session_jeu["termine"]
+    })
+
+@app.route('/wordle/get_solution', methods=['GET'])
+def get_wordle_solution():
+
+    session_jeu = session.get("wordle")
+
+    if not session_jeu or not session_jeu.get("termine"):
+        return redirect("wordle")
+    
+    return jsonify({
+        "solution": session_jeu.get("solution")
+    })
+
+
+@app.route('/wordle/submit_try', methods=['POST'])
+def submit_wordle_try():
+
+    if not session.get("wordle"):
+        return redirect("wordle")
+   
+    donnees_essai_recu = request.get_json()
+    session_jeu = session.get("wordle")
+     
+    if (session_jeu.get("termine")):
+        return jsonify({})
+
+    if donnees_essai_recu:
+        essai_recu = donnees_essai_recu["essai"]
+
+        if (mot_en_folie.valider_essai(essai_recu)):
+
+            resultat_essai = mot_en_folie.evaluer_essai(essai_recu, session_jeu.get("solution"))
+            couleurs_lettres = [resultat.value for resultat in resultat_essai]
+
+            session_jeu["essais"].append(essai_recu)
+            session_jeu["couleurs_essais"].append(couleurs_lettres)
+            session_jeu["reussi"] = session_jeu["termine"] = mot_en_folie.verifier_essai_gagnant(resultat_essai)
+
+            if len(session_jeu.get("essais")) >= session_jeu.get("nb_max_tentatives"):
+                session_jeu["termine"] = True 
+
+            donnees_resultat_essai = jsonify({
+                "nb_essais": len(session_jeu.get("essais")),
+                "couleurs_lettres": couleurs_lettres,
+                "reussi": session_jeu.get("reussi"),
+                "termine": session_jeu.get("termine")
+            })
+
+            return donnees_resultat_essai
+        else:
+            return jsonify({})
+    else:
+        return jsonify({})
 
 
 @app.route("/research")
