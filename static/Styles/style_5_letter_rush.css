@@ -55,3 +55,8 @@ h1 {
   min-height: 30px;
   color: #27ae60;
 }
+#lettres-imposees {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 20px;
+}
