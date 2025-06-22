@@ -16,23 +16,23 @@ def letter_rush():
 
 @app.route("/Crossword")
 def crossword():
-    return render_template("Crossword.html")
+    return render_template("crossword.html")
 
 @app.route("/frenzy")
 def frenzy():
-    return render_template("Frenzy.html")
+    return render_template("frenzy.html")
 
 @app.route("/memory_shuffle")
 def memory_shuffle():
-    return render_template("Memory_Shuffle.html")
+    return render_template("memory_shuffle.html")
 
 @app.route('/word_definition')
 def word_definition():
-    return render_template('Word_definition.html')
+    return render_template('word_definition.html')
 
 @app.route('/wordle')
 def wordle():
-    return render_template('Wordle.html')
+    return render_template('wordle.html')
 
 
 @app.route("/research")
