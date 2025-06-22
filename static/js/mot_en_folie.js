@@ -30,8 +30,7 @@ async function recupererEtatPartie(lignesEssais) {
         }
 
         if (etatPartie.termine) {
-            const reponseSolution = await fetch("/wordle/get_solution")
-            const donneesSolution = await reponseSolution.json()
+            donneesSolution = await recupererSolution();
             afficherMsgFinPartie(etatPartie.essais.length, donneesSolution.solution);
             i = lignesEssais.length;
         }
@@ -105,10 +104,18 @@ function verifierSoumissionMot(boitesEntreesLigne, boiteEntreeLettre, initialise
         const soumission = boitesEntreesLigne.map(entree => entree.value).join("");
 
         if (caractere === 'Enter' && validerSoumission(soumission)) {
-            const soumissionReussie = await envoyerSoumission(boitesEntreesLigne, soumission);
+            const reponseEnvoiEssai = await envoyerSoumission(boitesEntreesLigne, soumission);
             
-            if (soumissionReussie) {
-                initialiserLigneSuivante();
+            if (reponseEnvoiEssai.couleurs_lettres) {
+                afficherCouleurLettresEssai(boitesEntreesLigne, reponseEnvoiEssai.couleurs_lettres);
+
+                if (reponseEnvoiEssai.termine) {
+                    donneesSolution = await recupererSolution();
+                    afficherMsgFinPartie(reponseEnvoiEssai.nb_essais, donneesSolution.solution);
+                } else {
+                    initialiserLigneSuivante();
+                }
+
             } else {
                 afficherAnimMsgErrMotInvalide();
             }
@@ -126,25 +133,16 @@ function validerSoumission(soumission) {
 }
 
 
-function envoyerSoumission(boitesEntreesLigne, soumission) {
-    let soumissionBienEnvoyee = fetch("/wordle/submit_try", {
+async function envoyerSoumission(boitesEntreesLigne, soumission) {
+    const reponse = await fetch("/wordle/submit_try", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({ essai: soumission }),
     })
-    .then((reponse) => reponse.json())
-    .then((resultat_essai) => {
-        if (resultat_essai.couleurs_lettres) {
-            afficherCouleurLettresEssai(boitesEntreesLigne, resultat_essai.couleurs_lettres);
-            return true
-        } else {
-            return false
-        }
-    })
 
-    return soumissionBienEnvoyee;
+    return reponse.json();
 }
 
 
@@ -177,5 +175,10 @@ function afficherAnimMsgErrMotInvalide() {
 }
 
 function rejouerPartie() {
-    window.location.replace("/wordle/reset_game")
+    window.location.replace("/wordle/reset_game");
+}
+
+async function recupererSolution() {
+    const reponseSolution = await fetch("/wordle/get_solution");
+    return reponseSolution.json();
 }
