@@ -149,7 +149,7 @@ function supprimerEntreeLettre(boitesEntreesLigne, boiteEntreeLettre, indice) {
  * 
  * @param {NodeList} boitesEntreesLigne l'objet HTML qui contient les inputs de la ligne.
  * @param {Node} boiteEntreeLettre      objet HTML qui correspond à l'input où on ajoute la lettre.
- * @param {*} initialiserLigneSuivante  fonction qui permet d'initialiser les comportements de la prochaine
+ * @param {Function} initialiserLigneSuivante  fonction qui permet d'initialiser les comportements de la prochaine
  *                                      ligne d'essai.
  */
 function soumettreEssaiMot(boitesEntreesLigne, boiteEntreeLettre, initialiserLigneSuivante) {
@@ -197,7 +197,7 @@ function validerEssai(essai) {
  * Envoie l'essai au serveur au niveau du backend et reçoit la réponse JSON de la part
  * du serveur.
  * 
- * @param {*} essaiEnvoye l'essai à envoyer.
+ * @param {string} essaiEnvoye l'essai à envoyer.
  * @returns         la réponse JSON provenant du serveur par rapport à l'essai envoyé.
  */
 async function envoyerEssai(essaiEnvoye) {
@@ -216,9 +216,9 @@ async function envoyerEssai(essaiEnvoye) {
 /**
  * Effectue un affichage visuel du message de fin de partie.
  * 
- * @param {*} nbEssais le nombre d'essais tentés par l'utilisateur 
+ * @param {number} nbEssais le nombre d'essais tentés par l'utilisateur 
  *                     lorsque la partie s'est terminée.
- * @param {*} solution la solution de la partie jouée par l'utilisateur.
+ * @param {string} solution la solution de la partie jouée par l'utilisateur.
  */
 function afficherMsgFinPartie(nbEssais, solution) {
     const conteneurStatistiques = document.getElementById("statistiques");
@@ -272,7 +272,7 @@ function afficherAnimMsgErrMotInvalide() {
             setTimeout(() => {
                 msgErr.style.visibility = "hidden";
             }, 600);
-        }, 2500);
+        }, 5000);
 }
 
 
