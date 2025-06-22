@@ -56,6 +56,11 @@ def wordle():
 
     return render_template('Wordle.html')
 
+@app.route('/wordle/reset_game')
+def reset_wordle():
+    session.pop("wordle", None)
+    return redirect("/wordle")
+
 @app.route('/wordle/state', methods=['GET'])
 def get_wordle_state():
     if not session.get("wordle"):
@@ -68,6 +73,18 @@ def get_wordle_state():
         "couleurs_essais": session_jeu["couleurs_essais"],
         "reussi": session_jeu["reussi"],
         "termine": session_jeu["termine"]
+    })
+
+@app.route('/wordle/get_solution', methods=['GET'])
+def get_wordle_solution():
+
+    session_jeu = session.get("wordle")
+
+    if not session_jeu or not session_jeu.get("termine"):
+        return redirect("wordle")
+    
+    return jsonify({
+        "solution": session_jeu.get("solution")
     })
 
 
