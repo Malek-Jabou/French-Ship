@@ -46,18 +46,22 @@ mots.addEventListener('keydown', function (e) {
     }
 });
 
-function submitWords() {
+
+function submit_words(mots) {
     fetch('/submit_words', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ words: collectedWords })
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            words: mots,
+            letters: lettres_imposees
+        })
     })
-    .then(response => response.json())
+    .then(res => res.json())
     .then(data => {
-        resultatEl.innerHTML =
-            `${data.message}<br>Valid words: ${data.valid_words.join(', ')}`;
+        resultatEl.innerHTML = `${data.message}<br>Valid words: ${data.valid_words.join(', ')}`;
     });
 }
+
 
 function afficherLettres() {
     fetch('/get_letters')
