@@ -84,20 +84,20 @@ entity "mots_liste" as ml {
 
 u ||--o{ lu: possède
 l ||--|{ lu: appartient
-m ||--o{ ml
-ml }o--|| l
+m ||--o{ ml: est contenu
+ml }o--|| l : contient
 u ||--|| p : dispose
 
-s ||--o{ ms
-m ||--o{ ms
+s ||--o{ ms: est synonyme de
+m ||--o{ ms: a pour synonyme
 
-t ||--o{ mt
-m ||--o{ mt
+t ||--o{ mt: est la traduction de
+m ||--o{ mt: a pour traduction
 
-m ||--o{ ma
-a ||--o{ ma
+a ||--o{ ma: est antonyme de
+m ||--o{ ma: a pour antonyme
 
-e ||--o{ me
-m ||--o{ me
+e ||--o{ me: est l'exemple de
+m ||--o{ me: a pour exemple
 
 @enduml
