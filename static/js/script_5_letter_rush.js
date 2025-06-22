@@ -9,7 +9,12 @@ const timerEl = document.getElementById('timer');
 const lettres_aleatoire = document.getElementById('lettre_aleatoire')
 
 demarrer.addEventListener('click', function () {
-    timeLeft = 20;
+    if (timerInterval !== null) {
+        clearInterval(timerInterval);
+    }
+    
+    afficherLettres();
+    timeLeft = 15;
     timerEl.textContent = `${timeLeft}`;
     mots.disabled = false;
     mots.focus();
@@ -23,10 +28,12 @@ demarrer.addEventListener('click', function () {
         if (timeLeft <= 0) {
             clearInterval(timerInterval);
             mots.disabled = true;
-            submitWords(); 
+            submit_words(collectedWords);  
         }
     }, 1000);
 });
+
+
 
 mots.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') {
