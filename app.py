@@ -1,3 +1,5 @@
+import random
+import string
 from flask import Flask, render_template, request, jsonify, g, session, redirect
 from flask_session import Session
 import psycopg2
@@ -167,6 +169,12 @@ def submit_words():
         'valid_words': mots_valides
     })
     
+    
+@app.route('/get_letters', methods=['GET'])
+def get_letters():
+    letters = random.sample(string.ascii_lowercase, 5)
+    return jsonify({'letters': letters})
+
 
 """
 def get_db():
