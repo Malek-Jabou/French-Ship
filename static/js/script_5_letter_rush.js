@@ -58,3 +58,13 @@ function submitWords() {
             `${data.message}<br>Valid words: ${data.valid_words.join(', ')}`;
     });
 }
+
+function afficherLettres() {
+    fetch('/get_letters')
+        .then(response => response.json())
+        .then(data => {
+            lettres_imposees = data.letters; 
+            const lettresDiv = document.getElementById('lettres-imposees');
+            lettresDiv.innerHTML = data.letters.map(l => `<span class="lettre">${l.toUpperCase()}</span>`).join(' ');
+        });
+}
