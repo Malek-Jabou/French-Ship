@@ -1,5 +1,9 @@
 demarrerPartie();
 
+
+/**
+ * Permet d'initier une partie de mot en folie avec l'app web.
+ */
 async function demarrerPartie() {
     const lignesEssais = document.querySelectorAll(".ligne-grille");
     const indiceLigneCourante = await recupererEtatPartie(lignesEssais);
@@ -8,13 +12,23 @@ async function demarrerPartie() {
 }
 
 
+/**
+ * Permet de rejouer une partie de mot en folie avec l'app web.
+ */
 function rejouerPartie() {
     window.location.replace("/wordle/reset_game");
 }
 
 
+/**
+ * Permet d'afficher l'état actuel de la partie de mot en folie. Est utile
+ * lorsqu'un utilisateur quitte la page et revient pour continuer la partie
+ * plus tard.
+ * 
+ * @param {NodeList} lignesEssais l'objet HTML qui contient les lignes de la grille du jeu.
+ * @returns                       l'indice de la ligne où l'utilisateur s'était arrêté précédemment.
+ */
 async function recupererEtatPartie(lignesEssais) {
-
     const reponseEtatPartie = await fetch("/wordle/state");
     const etatPartie = await reponseEtatPartie.json();
 
@@ -41,6 +55,13 @@ async function recupererEtatPartie(lignesEssais) {
 }
 
 
+/**
+ * Permet d'initialiser le comportement par défaut de chaque ligne de tentative 
+ * pour le jeu mot en folie.
+ * 
+ * @param {number} indice         l'indice de la ligne à initialiser.
+ * @param {NodeList} lignesEssais l'objet HTML qui contient les lignes de la grille.
+ */
 function initialiserLigneEssai(indice, lignesEssais) {
     if (indice < lignesEssais.length) {
         const boitesEntreesLigne = Array.from(lignesEssais[indice].querySelectorAll(".colonne-ligne"));
@@ -50,7 +71,7 @@ function initialiserLigneEssai(indice, lignesEssais) {
             ajouterEntreeLettre(boitesEntreesLigne, boitesEntreesLigne[i], i);
             supprimerEntreeLettre(boitesEntreesLigne, boitesEntreesLigne[i], i);
 
-            verifierSoumissionMot(boitesEntreesLigne, boitesEntreesLigne[i], () => {
+            soumettreEssaiMot(boitesEntreesLigne, boitesEntreesLigne[i], () => {
                 if (indice + 1 < lignesEssais.length) {
                     terminerLectureLigneEssai(boitesEntreesLigne);
                     initialiserLigneEssai(indice + 1, lignesEssais);
@@ -63,6 +84,12 @@ function initialiserLigneEssai(indice, lignesEssais) {
 }
 
 
+/**
+ * Permet de terminer la lecture d'une ligne en particulier (désactive tous les inputs
+ * de la ligne).
+ * 
+ * @param {NodeList} boitesEntreesLigne l'objet HTML qui contient les inputs de la ligne.
+ */
 function terminerLectureLigneEssai(boitesEntreesLigne) {
     for (let i = 0; i < boitesEntreesLigne.length; i++) {
         boitesEntreesLigne[i].disabled = true;
@@ -70,6 +97,14 @@ function terminerLectureLigneEssai(boitesEntreesLigne) {
 }
 
 
+/**
+ * Ajoute le comportement pour entrer une lettre dans une boîte d'input d'une ligne 
+ * comme dans le vrai jeu Wordle.
+ * 
+ * @param {NodeList} boitesEntreesLigne l'objet HTML qui contient les inputs de la ligne.
+ * @param {Node} boiteEntreeLettre      objet HTML qui correspond à l'input où on ajoute la lettre.
+ * @param {number} indice               l'indice de la position de la boîte sur la ligne.
+ */
 function ajouterEntreeLettre(boitesEntreesLigne, boiteEntreeLettre, indice) {
     boiteEntreeLettre.addEventListener("input", (evenement) => {
         const entree = evenement.target.value;
@@ -88,6 +123,14 @@ function ajouterEntreeLettre(boitesEntreesLigne, boiteEntreeLettre, indice) {
 }
 
 
+/**
+ * Ajoute le comportement pour supprimer une lettre dans une boîte 
+ * d'input d'une ligne comme dans le vrai jeu Wordle.
+ * 
+ * @param {NodeList} boitesEntreesLigne l'objet HTML qui contient les inputs de la ligne.
+ * @param {Node} boiteEntreeLettre      objet HTML qui correspond à l'input où on ajoute la lettre.
+ * @param {number} indice               l'indice de la position de la boîte sur la ligne.
+ */
 function supprimerEntreeLettre(boitesEntreesLigne, boiteEntreeLettre, indice) {
     boiteEntreeLettre.addEventListener("keydown", (evenement) => {
         const caractere = evenement.key;
@@ -101,13 +144,21 @@ function supprimerEntreeLettre(boitesEntreesLigne, boiteEntreeLettre, indice) {
 }
 
 
-function verifierSoumissionMot(boitesEntreesLigne, boiteEntreeLettre, initialiserLigneSuivante) {
+/**
+ * Ajoute le comportement pour soumettre un mot sur une boîte d'une ligne.
+ * 
+ * @param {NodeList} boitesEntreesLigne l'objet HTML qui contient les inputs de la ligne.
+ * @param {Node} boiteEntreeLettre      objet HTML qui correspond à l'input où on ajoute la lettre.
+ * @param {*} initialiserLigneSuivante  fonction qui permet d'initialiser les comportements de la prochaine
+ *                                      ligne d'essai.
+ */
+function soumettreEssaiMot(boitesEntreesLigne, boiteEntreeLettre, initialiserLigneSuivante) {
     boiteEntreeLettre.addEventListener("keydown", async (evenement) => {
         const caractere = evenement.key;
-        const soumission = boitesEntreesLigne.map(entree => entree.value).join("");
+        const essai = boitesEntreesLigne.map(entree => entree.value).join("");
 
-        if (caractere === 'Enter' && validerSoumission(soumission)) {
-            const reponseEnvoiEssai = await envoyerSoumission(boitesEntreesLigne, soumission);
+        if (caractere === 'Enter' && validerEssai(essai)) {
+            const reponseEnvoiEssai = await envoyerEssai(essai);
             
             if (reponseEnvoiEssai.couleurs_lettres) {
                 afficherCouleurLettresEssai(boitesEntreesLigne, reponseEnvoiEssai.couleurs_lettres);
@@ -130,36 +181,64 @@ function verifierSoumissionMot(boitesEntreesLigne, boiteEntreeLettre, initialise
 }
 
 
-function validerSoumission(soumission) {
+/**
+ * Vérifie si un essai est valide.
+ * 
+ * @param {string} essai l'essai à valider.
+ * @returns              true si l'essai est valide, false sinon.
+ */
+function validerEssai(essai) {
     const soumissionValide = /^[a-z]{5}$/
-    return soumissionValide.test(soumission)
+    return soumissionValide.test(essai)
 }
 
 
-async function envoyerSoumission(boitesEntreesLigne, soumission) {
+/**
+ * Envoie l'essai au serveur au niveau du backend et reçoit la réponse JSON de la part
+ * du serveur.
+ * 
+ * @param {*} essaiEnvoye l'essai à envoyer.
+ * @returns         la réponse JSON provenant du serveur par rapport à l'essai envoyé.
+ */
+async function envoyerEssai(essaiEnvoye) {
     const reponse = await fetch("/wordle/submit_try", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({ essai: soumission }),
+        body: JSON.stringify({ essai: essaiEnvoye }),
     })
 
     return reponse.json();
 }
 
 
+/**
+ * Effectue un affichage visuel du message de fin de partie.
+ * 
+ * @param {*} nbEssais le nombre d'essais tentés par l'utilisateur 
+ *                     lorsque la partie s'est terminée.
+ * @param {*} solution la solution de la partie jouée par l'utilisateur.
+ */
 function afficherMsgFinPartie(nbEssais, solution) {
     document.getElementById("statistiques").style.visibility = "visible";
     document.getElementById("msg-resultat").innerHTML = "<br>Number of tries: " + nbEssais + "<br>Solution: " + solution 
 }
 
 
-function afficherCouleurLettresEssai(boitesEntreesLigne, resultat_essai) {
+/**
+ * Effectue l'affichage dynamique des couleurs pour un essai.
+ * 
+ * @param {NodeList} boitesEntreesLigne l'objet HTML qui contient les boîtes contenant 
+ *                                      les lettres de l'essai du joueur. 
+ * @param {string[]} couleursEssai      tableau de chaines contenant les couleurs écrites en hexadécimal 
+ *                                      pour chaque lettre de l'essai.
+ */
+function afficherCouleurLettresEssai(boitesEntreesLigne, couleursEssai) {
     for (let i = 0; i < boitesEntreesLigne.length; i++) {
         setTimeout(() => {
-            boitesEntreesLigne[i].style.backgroundColor = resultat_essai[i];
-            boitesEntreesLigne[i].style.border = "2px solid " + resultat_essai[i];
+            boitesEntreesLigne[i].style.backgroundColor = couleursEssai[i];
+            boitesEntreesLigne[i].style.border = "2px solid " + couleursEssai[i];
             boitesEntreesLigne[i].style.color = "white";
             boitesEntreesLigne[i].classList.add("rotation");
         }, i * 150);
@@ -167,6 +246,9 @@ function afficherCouleurLettresEssai(boitesEntreesLigne, resultat_essai) {
 }
 
 
+/**
+ * Affiche un message d'erreur pour un mot qui est invalide.
+ */
 function afficherAnimMsgErrMotInvalide() {
     let msgErr = document.getElementById('msg-err-mot-invalide');
         msgErr.classList.remove("retrait");
@@ -184,6 +266,12 @@ function afficherAnimMsgErrMotInvalide() {
 }
 
 
+/**
+ * Permet de récupérer la solution d'une partie terminée de mot en folie
+ * en faisant une requête directement au serveur du backend.
+ * 
+ * @returns l'objet JSON correspondant contenant la solution.
+ */
 async function recupererSolution() {
     const reponseSolution = await fetch("/wordle/get_solution");
     return reponseSolution.json();
