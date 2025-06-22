@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, jsonify, g, session, redirect
 from flask_session import Session
 import psycopg2
-from . import mot_en_folie
+import mot_en_folie
 
 
 app = Flask(__name__)
