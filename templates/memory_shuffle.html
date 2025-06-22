@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Wordle</title>
+    <title>Memory shuffle</title>
 
     <!-- Favicon -->
-    <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <link rel="icon" href="/static/images/favicon.png" type="image/png" />
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style_games.css') }}" />
+   <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_games.css') }}" />
 
     <!-- JavaScript -->
      <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
@@ -22,7 +22,7 @@
 <header id="sticky-header" class="frenchship-header visible">
     <div class="header-inner">
         <a href="#" class="header-logo">
-            <img src="/images/French_ship_letters.png" alt="French Ship Logo">
+            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
         </a>
 
         <nav class="header-nav">
@@ -43,7 +43,7 @@
 
 
         <div class="search-wrapper">
-            <label for="search-dict" class="visually-hidden">Search dictionary</label>
+            <label for="search-dict" class="visually-hidden"></label>
             <input
                     id="search-dict"
                     type="text"
@@ -55,7 +55,7 @@
         </div>
 
         <div class="header-login">
-            <img src="/images/login.png" alt="Login" title="Login">
+            <img src="/static/images/login.png" alt="Login" title="Login">
             <p>Login</p>
         </div>
     </div>
@@ -72,14 +72,14 @@
     <div class="game-card">
         <!-- 1) Description first -->
         <div class="game-description">
-            <h3 class="game-title">Wordle</h3>
+            <h3 class="game-title">Memory Shuffle</h3>
             <p class="game-text">
-                Wordle is a daily five-letter word puzzle that tests your
-                deductive skills in six guesses: enter a valid word, then use the
-                color-coded feedback (green for correct letter &amp; position, yellow for
-                correct letter wrong position) to zero in on the hidden answer. With a new
-                challenge each day and sharable results, Wordle combines strategy, logic, and
-                a touch of luck—can you solve it in fewer tries than your friends?
+                Memory Shuffle turns your vocabulary into a dynamic flashcard
+                challenge: draw cards from your personal word library (or a curated
+                base set for guests) and scramble their letters, then race to recall
+                and type the original word correctly. Track your progress, strengthen
+                your memory retention, and see how many words you can master in each
+                session—perfect for building recall speed and expanding your lexicon!
             </p>
         </div>
 
@@ -91,18 +91,17 @@
     </div>
 </section>
 
-
 <footer class="corporate-footer">
 
     <div class="footer-socket-top">
         <div class="footer-social">
-            <a href="#"><img src="/images/facebook.png" alt="Facebook"></a>
-            <a href="#"><img src="/images/twitter.png" alt="Twitter"></a>
-            <a href="#"><img src="/images/youtube.png" alt="YouTube"></a>
-            <a href="#"><img src="/images/instagram.png" alt="Instagram"></a>
+            <a href="#"><img src="/static/images/facebook.png" alt="Facebook"></a>
+            <a href="#"><img src="/static/images/twitter.png" alt="Twitter"></a>
+            <a href="#"><img src="/static/images/youtube.png" alt="YouTube"></a>
+            <a href="#"><img src="/static/images/instagram.png" alt="Instagram"></a>
         </div>
         <div class="footer-logo">
-            <img src="/images/French_ship_letters.png" alt="French Ship Logo">
+            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
         </div>
         <div class="footer-utils">
             <a href="#">Contact</a>
