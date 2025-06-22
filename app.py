@@ -76,15 +76,18 @@ def submit_wordle_try():
 
     if not session.get("wordle"):
         return redirect("wordle")
-
-    format_cle = 'essai'
+   
     donnees_essai_recu = request.get_json()
     session_jeu = session.get("wordle")
+     
+    if (session_jeu.get("termine")):
+        return jsonify({})
 
     if donnees_essai_recu:
-        essai_recu = donnees_essai_recu[format_cle]
+        essai_recu = donnees_essai_recu["essai"]
 
         if (mot_en_folie.valider_essai(essai_recu)):
+
             resultat_essai = mot_en_folie.evaluer_essai(essai_recu, session_jeu.get("solution"))
             couleurs_lettres = [resultat.value for resultat in resultat_essai]
 
