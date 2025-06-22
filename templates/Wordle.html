@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wordle</title>
 
     <!-- Favicon -->
@@ -114,11 +115,13 @@
 
                     <div id="statistiques">
 
-                        <span id="msg-fin-partie">Here are the results of the game</span>
+                        <span id="msg-fin-partie">Results of the game</span>
 
                         <span id="msg-resultat"></span>
 
-                        <button type="button" id="bouton-rejouer" onclick="rejouerPartie()">Replay</button>
+                        <button type="button" id="bouton-rejouer-stats" class="bouton-stats" onclick="rejouerPartie()">Replay</button>
+
+                        <button type="button" id="fermer-stats" class="bouton-stats" onclick="fermerMsgFinPartie()">Close</button>
 
                     </div>
                     
@@ -126,6 +129,10 @@
 
             </div>
 
+            <div class="dessous-grille">
+                <button type="button" id="bouton-rejouer" class="bouton-stats" onclick="rejouerPartie()">Replay</button>
+            </div>
+            
         </div>
     </div>
 </section>
