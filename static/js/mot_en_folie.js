@@ -4,19 +4,22 @@ async function demarrerPartie() {
     const lignesEssais = document.querySelectorAll(".ligne-grille");
     const indiceLigneCourante = await recupererEtatPartie(lignesEssais);
 
-    console.log(indiceLigneCourante);
     initialiserLigneEssai(indiceLigneCourante, lignesEssais);
+}
+
+function afficherMsgFinPartie(nbEssais, solution) {
+    document.getElementById("statistiques").style.visibility = "visible";
+    document.getElementById("msg-resultat").innerHTML = "<br>Number of tries: " + nbEssais + "<br>Solution: " + solution 
 }
 
 async function recupererEtatPartie(lignesEssais) {
 
-    const reponse = await fetch("/wordle/state");
-    const etatPartie = await reponse.json();
+    const reponseEtatPartie = await fetch("/wordle/state");
+    const etatPartie = await reponseEtatPartie.json();
 
     let i = 0;
 
     if (etatPartie.essais && etatPartie.couleurs_essais) {
-        console.log(etatPartie);
 
         for (; i < etatPartie.essais.length; i++) {
             let boitesEntreesLigne = Array.from(lignesEssais[i].querySelectorAll(".colonne-ligne"));
@@ -25,28 +28,37 @@ async function recupererEtatPartie(lignesEssais) {
             }
             afficherCouleurLettresEssai(boitesEntreesLigne, etatPartie.couleurs_essais[i]);
         }
-    } 
+
+        if (etatPartie.termine) {
+            const reponseSolution = await fetch("/wordle/get_solution")
+            const donneesSolution = await reponseSolution.json()
+            afficherMsgFinPartie(etatPartie.essais.length, donneesSolution.solution);
+            i = lignesEssais.length;
+        }
+    }
 
     return i;
 }
 
 function initialiserLigneEssai(indice, lignesEssais) {
-    const boitesEntreesLigne = Array.from(lignesEssais[indice].querySelectorAll(".colonne-ligne"));
+    if (indice < lignesEssais.length) {
+        const boitesEntreesLigne = Array.from(lignesEssais[indice].querySelectorAll(".colonne-ligne"));
     
-    for (let i = 0; i < boitesEntreesLigne.length; i++) {
-        boitesEntreesLigne[i].disabled = false;
-        ajouterEntreeLettre(boitesEntreesLigne, boitesEntreesLigne[i], i);
-        supprimerEntreeLettre(boitesEntreesLigne, boitesEntreesLigne[i], i);
+        for (let i = 0; i < boitesEntreesLigne.length; i++) {
+            boitesEntreesLigne[i].disabled = false;
+            ajouterEntreeLettre(boitesEntreesLigne, boitesEntreesLigne[i], i);
+            supprimerEntreeLettre(boitesEntreesLigne, boitesEntreesLigne[i], i);
 
-        verifierSoumissionMot(boitesEntreesLigne, boitesEntreesLigne[i], () => {
-            if (indice + 1 < lignesEssais.length) {
-                terminerLectureLigneEssai(boitesEntreesLigne);
-                initialiserLigneEssai(indice + 1, lignesEssais);
-            }
-        });
-    };
+            verifierSoumissionMot(boitesEntreesLigne, boitesEntreesLigne[i], () => {
+                if (indice + 1 < lignesEssais.length) {
+                    terminerLectureLigneEssai(boitesEntreesLigne);
+                    initialiserLigneEssai(indice + 1, lignesEssais);
+                }
+            });
+        };
 
-    boitesEntreesLigne[0].focus();
+        boitesEntreesLigne[0].focus();
+    }
 }
 
 function terminerLectureLigneEssai(boitesEntreesLigne) {
@@ -162,4 +174,8 @@ function afficherAnimMsgErrMotInvalide() {
                 msgErr.style.visibility = "hidden";
             }, 600);
         }, 2500);
+}
+
+function rejouerPartie() {
+    window.location.replace("/wordle/reset_game")
 }
