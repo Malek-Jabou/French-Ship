@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{{ temp }} • French Ship Dictionary</title>
+    <title>{{ word }} • French Ship Dictionary</title>
 
     <!-- Favicon -->
     <link rel="icon" href="/static/images/favicon.png" type="image/png" />
 
     <!-- Stylesheet -->
    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_games.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_word.css') }}" />
 
     <!-- JavaScript -->
      <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
@@ -22,7 +22,7 @@
 <header id="sticky-header" class="frenchship-header visible">
     <div class="header-inner">
         <a href="#" class="header-logo">
-            <img src="/images/french_ship_letters.png" alt="French Ship Logo">
+            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
         </a>
 
         <nav class="header-nav">
@@ -43,7 +43,7 @@
 
 
         <div class="search-wrapper">
-            <label for="search-dict" class="visually-hidden">Search dictionary</label>
+            <label for="search-dict" class="visually-hidden"></label>
             <input
                     id="search-dict"
                     type="text"
@@ -80,7 +80,7 @@
             <a href="#"><img src="/static/images/instagram.png" alt="Instagram"></a>
         </div>
         <div class="footer-logo">
-            <img src="/images/french_ship_letters.png" alt="French Ship Logo">
+            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
         </div>
         <div class="footer-utils">
             <a href="#">Contact</a>
