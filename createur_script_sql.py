@@ -11,6 +11,7 @@
 """
 from extracteur_mots import obtenir_ensemble_mots
 from extracteur_phrases import ajouter_exemples_phrases
+import time
 
 
 def creer_table():
@@ -175,11 +176,11 @@ def ajouter_antonyme(antonyme, mot):
     )
 
 
-def ajouter_exemple(exemple, mot):
+def ajouter_exemple(id, exemple, mot):
     return f"""
         WITH insertion_exemple AS (
             INSERT INTO exemples (id_exemple, exemple)
-            VALUES ({exemple.id}, '{exemple.contenu}')
+            VALUES ({id}, '{exemple}')
             ON CONFLICT DO NOTHING
             RETURNING id_exemple
         )
@@ -189,7 +190,7 @@ def ajouter_exemple(exemple, mot):
         FROM insertion_exemple
         UNION
         SELECT id_exemple, '{mot.mot}', '{mot.type_mot}'
-        FROM exemples WHERE exemple = '{exemple.contenu}'
+        FROM exemples WHERE exemple = '{exemple}'
         ON CONFLICT DO NOTHING;
         """
 
@@ -221,8 +222,8 @@ def inserer_mots(mot):
         insertions_mots += ajouter_antonyme(antonyme, mot)
 
     for exemple in mot.exemples_phrase:
-        exemple.contenu = corriger_strings(exemple.contenu)
-        insertions_mots += ajouter_exemple(exemple, mot)
+        contenu_corrige = corriger_strings(exemple.contenu)
+        insertions_mots += ajouter_exemple(exemple.id, contenu_corrige, mot)
     return insertions_mots
 
 
