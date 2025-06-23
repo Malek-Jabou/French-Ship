@@ -24,34 +24,29 @@
                 }
             });
 
-    input.addEventListener('input', async () => {
-        const q = input.value.trim().toLowerCase();
-        list.innerHTML = '';
-        if (!q) return;                     // stop if input is empty
 
-        let matches = [];
-        try {
-            // example API ? Used gpi for it since i dont know wht it can look like:
-            // const res = await fetch(`/api/words?q=${encodeURIComponent(q)}`);
-            // if (res.ok) matches = await res.json();
-
-            // temp for tests:
-            matches = WORDS.filter(w => w.toLowerCase().startsWith(q));
-        } catch (e) {
-            console.error(e);
-        }
-
-        matches.slice(0,10).forEach(word => {
-            const li = document.createElement('li');
-            li.textContent = word;
-            li.addEventListener('click', () => {
-                input.value = word;
+            input.addEventListener('input', () => {
+                const q = input.value.trim().toLowerCase();
                 list.innerHTML = '';
+                if (!q) return;
 
+                WORDS
+                    .filter(item => item.mot.toLowerCase().startsWith(q))
+                    .slice(0, 10)
+                    .forEach(item => {
+                        const li = document.createElement('li');
+                        li.innerHTML = `
+              <span class="suggestion-word">${item.mot}</span>
+              <span class="suggestion-type">${item.type_mot}</span>
+            `;
+
+                        li.addEventListener('click', () => {
+                            window.location.href =
+                                `/word_definition?word=${encodeURIComponent(item.mot)}`;
+                        });
+                        list.appendChild(li);
+                    });
             });
-            list.appendChild(li);
-        });
-    });
 
 
     document.addEventListener('click', e => {
