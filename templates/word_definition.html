@@ -67,6 +67,58 @@
     </div>
 </header>
 
+<!-- ─── WORD DEFINITION SECTION ─── -->
+<main class="definition-page">
+    <div class="definition-container">
+        {% if word %}
+        <h1 class="definition-word">{{ word }}</h1>
+        <p class="definition-type">
+            <strong>Type:</strong> {{ definition_obj.type_mot }}
+        </p>
+        <p class="definition-text">
+            <strong>Definition:</strong> {{ definition_obj.definition }}
+        </p>
+
+        {% if definition_obj.traductions %}
+        <p class="definition-translations">
+            <strong>Translations:</strong>
+            {{ definition_obj.traductions | join(", ") }}
+        </p>
+        {% endif %}
+
+        {% if definition_obj.synonymes %}
+        <p class="definition-synonyms">
+            <strong>Synonyms:</strong>
+            {{ definition_obj.synonymes | join(", ") }}
+        </p>
+        {% endif %}
+
+        {% if definition_obj.antonymes %}
+        <p class="definition-antonyms">
+            <strong>Antonyms:</strong>
+            {{ definition_obj.antonymes | join(", ") }}
+        </p>
+        {% endif %}
+
+        {% if definition_obj.exemples_phrase %}
+        <div class="definition-examples">
+            <strong>Example Sentences:</strong>
+            <ul>
+                {% for ex in definition_obj.exemples_phrase %}
+                <li>{{ ex }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% else %}
+        <p>
+            No word selected.
+            <a href="{{ url_for('research') }}">Back to search</a>.
+        </p>
+        {% endif %}
+    </div>
+</main>
 
 
 
