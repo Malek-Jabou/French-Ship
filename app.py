@@ -1,8 +1,14 @@
 from flask import Flask, render_template, request, jsonify, g
 import psycopg2
+import json
+from pathlib import Path
 
 
 app = Flask(__name__)
+
+DATA_PATH = Path(__file__).parent / 'static' / 'test' / 'fake_bd.json'
+with open(DATA_PATH, encoding='utf-8') as f:
+    WORDS = json.load(f)
 
 VALID_WORDS = {"apple", "banana", "cat", "dog", "elephant", "flask", "python", "keyboard", "mouse", "tree"} # TODO replace with the data base of words
 
