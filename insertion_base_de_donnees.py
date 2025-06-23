@@ -157,64 +157,64 @@ def creer_table():
     bd.deconnecter()
 
 
-def ajouter_attribut_mot(attribut, valeur, mot, table_attribut, table_liaison):
-    bd = BaseDeDonnees()
-    connection = bd.obtenir_connection()
-    curseur = connection.cursor()
-    curseur.execute(f"""
-        WITH insertion_{attribut} AS (
+def ajouter_attribut_mot(attribut, valeur, mot, table_attribut, table_liaison, curseur):
+    requete = f"""
+        WITH insertion AS (
             INSERT INTO {table_attribut} ({attribut})
-            VALUES ('{valeur}')
+            VALUES (%s)
             ON CONFLICT DO NOTHING
             RETURNING id_{attribut}
         )
 
         INSERT INTO {table_liaison} (id_{attribut}, mot_francais, type_mot)
-        SELECT id_{attribut}, '{mot.mot}', '{mot.type_mot}'
-        FROM insertion_{attribut}
+        SELECT id_{attribut}, %s, %s
+        FROM insertion
         UNION
-        SELECT id_{attribut}, '{mot.mot}', '{mot.type_mot}'
-        FROM {table_attribut} WHERE {attribut} = '{valeur}'
+        SELECT id_{attribut}, %s, %s
+        FROM {table_attribut}
+        WHERE {attribut} = %s
         ON CONFLICT DO NOTHING;
-        """)
-    connection.commit()
-    bd.deconnecter()
+    """
+    curseur.execute(
+        requete,
+        (valeur, mot.mot, mot.type_mot, mot.mot, mot.type_mot, valeur)
+    )
 
 
-def ajouter_traduction(traduction, mot):
+def ajouter_traduction(traduction, mot, curseur):
     ajouter_attribut_mot(
         "traduction",
         traduction,
         mot,
         "traductions",
-        "mots_traductions"
+        "mots_traductions",
+        curseur
     )
 
 
-def ajouter_synonyme(synonyme, mot):
+def ajouter_synonyme(synonyme, mot, curseur):
     ajouter_attribut_mot(
         "synonyme",
         synonyme,
         mot,
         "synonymes",
-        "mots_synonymes"
+        "mots_synonymes",
+        curseur
     )
 
 
-def ajouter_antonyme(antonyme, mot):
+def ajouter_antonyme(antonyme, mot, curseur):
     ajouter_attribut_mot(
         "antonyme",
         antonyme,
         mot,
         "antonymes",
-        "mots_antonymes"
+        "mots_antonymes",
+        curseur
     )
 
 
-def ajouter_exemple(id, exemple, mot):
-    bd = BaseDeDonnees()
-    connection = bd.obtenir_connection()
-    curseur = connection.cursor()
+def ajouter_exemple(id, exemple, mot, curseur):
     curseur.execute("""
         WITH insertion_exemple AS (
             INSERT INTO exemples (id_exemple, exemple)
@@ -231,8 +231,6 @@ def ajouter_exemple(id, exemple, mot):
         FROM exemples WHERE exemple = %s
         ON CONFLICT DO NOTHING;
         """, (id, exemple, mot.mot, mot.type_mot, mot.mot, mot.type_mot, exemple))
-    connection.commit()
-    bd.deconnecter()
 
 
 def corriger_strings(string):
@@ -241,41 +239,41 @@ def corriger_strings(string):
     return string_corrige
 
 
-def inserer_mots(mot):
+def inserer_mots(mot, curseur):
     mot.mot = corriger_strings(mot.mot)
-    bd = BaseDeDonnees()
-    connection = bd.obtenir_connection()
-    curseur = connection.cursor()
     curseur.execute("""
     INSERT INTO mots (mot_francais, type_mot)
     VALUES (%s, %s)
     ON CONFLICT DO NOTHING;
     """, (mot.mot, mot.type_mot))
-    connection.commit()
-    bd.deconnecter()
 
     for traduction in mot.traductions:
         traduction_corrige = corriger_strings(traduction)
-        ajouter_traduction(traduction_corrige, mot)
+        ajouter_traduction(traduction_corrige, mot, curseur)
 
     for synonyme in mot.synonymes:
         synonyme_corrige = corriger_strings(synonyme)
-        ajouter_synonyme(synonyme_corrige, mot)
+        ajouter_synonyme(synonyme_corrige, mot, curseur)
 
     for antonyme in mot.antonymes:
         antonyme_corrige = corriger_strings(antonyme)
-        ajouter_antonyme(antonyme_corrige, mot)
+        ajouter_antonyme(antonyme_corrige, mot, curseur)
 
     for exemple in mot.exemples_phrase:
         contenu_corrige = corriger_strings(exemple.contenu)
-        ajouter_exemple(exemple.id, contenu_corrige, mot)
+        ajouter_exemple(exemple.id, contenu_corrige, mot, curseur)
     print(f"-- Insertion du mot {mot.mot} -- Ok")
 
 
 def script_sql(ensemble_mots):
     creer_table()
+    bd = BaseDeDonnees()
+    connection = bd.obtenir_connection()
+    curseur = connection.cursor()
     for mot in ensemble_mots:
-        inserer_mots(mot)
+        inserer_mots(mot, curseur)
+    connection.commit()
+    bd.deconnecter()
 
 
 def main():
