@@ -14,14 +14,15 @@
             const list  = wrapper.querySelector('.suggestions');
             if (!input || !list) return;
 
-    // TEMPLATE:
-    const WORDS = [
-        'Apple', 'Apricot', 'Banana', 'Blueberry', 'Cherry',
-        'Dictionary', 'Definition', 'Docker', 'Echo', 'French',
-        // words starting with “D”
-        'Delight', 'Daring', 'Dolphin', 'Dynamic', 'Dazzle',
-        'Distant', 'Doctrine', 'Depend', 'Discovery', 'Destiny'
-    ];
+            // On Enter →  search
+            input.addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const q = input.value.trim();
+                    if (!q) return;
+                    window.location.href = `/research?q=${encodeURIComponent(q)}`;
+                }
+            });
 
     input.addEventListener('input', async () => {
         const q = input.value.trim().toLowerCase();
