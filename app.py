@@ -34,7 +34,19 @@ def memory_shuffle():
 
 @app.route('/word_definition')
 def word_definition():
-    return render_template('word_definition.html')
+    word = request.args.get('word', '').strip()
+
+    # cherche le mot dans la liste
+    definition_obj = next(
+        (item for item in WORDS if item['mot'].lower() == word.lower()),
+        None
+    )
+
+    return render_template(
+        'word_definition.html',
+        word=word,
+        definition_obj=definition_obj or {}
+    )
 
 @app.route('/wordle')
 def wordle():
