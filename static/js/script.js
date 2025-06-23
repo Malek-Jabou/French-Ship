@@ -1,6 +1,18 @@
 ;(function(){
-    const input = document.querySelector('header.frenchship-header .search-input');
-    const list  = document.querySelector('header.frenchship-header .suggestions');
+    document.addEventListener('DOMContentLoaded', async () => {
+
+        const WORDS = await fetch('/static/test/fake_bd.json')
+            .then(res => res.json())
+            .catch(err => {
+                console.error('Failed to load word list:', err);
+                return [];
+            });
+
+
+        document.querySelectorAll('.search-wrapper').forEach(wrapper => {
+            const input = wrapper.querySelector('input');
+            const list  = wrapper.querySelector('.suggestions');
+            if (!input || !list) return;
 
     // TEMPLATE:
     const WORDS = [
