@@ -53,9 +53,17 @@ def wordle():
     return render_template('wordle.html')
 
 
-@app.route("/research")
+@app.route('/research')
 def research():
-    return render_template("research.html")
+    q = request.args.get('q', '').strip().lower()
+    results = []
+    if q:
+        results = [
+          item for item in WORDS
+          if item['mot'].lower().startswith(q)
+        ]
+    return render_template('recherche.html', query=q, results=results)
+
 
 @app.route("/research", methods=["POST"])
 def research_post():
