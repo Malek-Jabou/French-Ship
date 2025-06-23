@@ -48,10 +48,11 @@
                     });
             });
 
-
-    document.addEventListener('click', e => {
-        if (!input.contains(e.target) && !list.contains(e.target)) {
-            list.innerHTML = '';
-        }
+            document.addEventListener('click', e => {
+                if (!wrapper.contains(e.target)) {
+                    list.innerHTML = '';
+                }
+            });
+        });
     });
 })();
