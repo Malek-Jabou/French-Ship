@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{{ temp }} • French Ship Dictionary</title>
+    <title>Word Frenzy</title>
 
     <!-- Favicon -->
     <link rel="icon" href="/static/images/favicon.png" type="image/png" />
 
     <!-- Stylesheet -->
-   <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style_games.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_games.css') }}" />
 
     <!-- JavaScript -->
      <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
@@ -22,7 +22,7 @@
 <header id="sticky-header" class="frenchship-header visible">
     <div class="header-inner">
         <a href="#" class="header-logo">
-            <img src="/static/images/French_ship_letters.png" alt="French Ship Logo">
+            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
         </a>
 
         <nav class="header-nav">
@@ -39,11 +39,12 @@
                     <a href="{{ url_for('letter_rush') }}">5-Letter Rush</a>
                 </div>
             </div>
+            <a href="{{ url_for('research') }}">Dictionary</a>
         </nav>
 
 
         <div class="search-wrapper">
-            <label for="search-dict" class="visually-hidden">Search dictionary</label>
+            <label for="search-dict" class="visually-hidden"></label>
             <input
                     id="search-dict"
                     type="text"
@@ -69,6 +70,30 @@
 
 
 
+<section class="game-section">
+    <div class="game-card">
+        <!-- 1) Description first -->
+        <div class="game-description">
+            <h3 class="game-title">Word Frenzy</h3>
+            <p>
+                Word Frenzy is an adrenaline-pumped, two-minute word-building gauntlet:
+                race against the clock to type as many valid French words as you can, rack up
+                points for length and complexity, and claw your way onto the global leaderboard.
+                With only 120 seconds on the timer, every second counts—can you outscore your past
+                self and dethrone the high-score champions?
+            </p>
+
+        </div>
+
+        <!-- 2) Game area below -->
+        <div class="game-display">
+            <!-- TODO: game goes here -->
+            <p class="game-placeholder">Game goes here</p>
+        </div>
+    </div>
+</section>
+
+
 
 <footer class="corporate-footer">
 
@@ -80,7 +105,7 @@
             <a href="#"><img src="/static/images/instagram.png" alt="Instagram"></a>
         </div>
         <div class="footer-logo">
-            <img src="/static/images/French_ship_letters.png" alt="French Ship Logo">
+            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
         </div>
         <div class="footer-utils">
             <a href="#">Contact</a>
@@ -105,7 +130,6 @@
 
 <!-- Back to Top Button -->
 <a href="#top" class="back-to-top-floating" title="Back to Top">↑</a>
-
 </body>
 
 </html>

@@ -8,13 +8,13 @@
     <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/png" />
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style_games.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style_5_letter_rush.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_games.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_5_letter_rush.css') }}" />
 
     <!-- JavaScript -->
     <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
-        <script src="{{ url_for('static', filename='js/script_5_letter_rush.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/script_5_letter_rush.js') }}" defer></script>
 
 
 </head>
@@ -26,7 +26,7 @@
 <header id="sticky-header" class="frenchship-header visible">
     <div class="header-inner">
         <a href="#" class="header-logo">
-            <img src="/static/images/French_ship_letters.png" alt="French Ship Logo">
+            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
         </a>
 
         <nav class="header-nav">
@@ -43,11 +43,12 @@
                     <a href="{{ url_for('letter_rush') }}">5-Letter Rush</a>
                 </div>
             </div>
+            <a href="{{ url_for('research') }}">Dictionary</a>
         </nav>
 
 
         <div class="search-wrapper">
-            <label for="search-dict" class="visually-hidden">Search dictionary</label>
+            <label for="search-dict" class="visually-hidden"></label>
             <input
                     id="search-dict"
                     type="text"
@@ -78,7 +79,7 @@
             <h3 class="game-title">5 Letter Rush</h3>
             <p class="game-text">
                 5-Letter Rush is a frantic, five-minute vocabulary sprint: you’re given exactly
-            five random letters and in 300 seconds must form as many valid English words (minimum 3 letters)
+            five random letters and in 300 seconds must form as many valid French words (minimum 3 letters)
             by rearranging those letters. Longer words and rarer letters earn bonus points, and a ticking
             clock keeps the pace urgent—once time hits zero, the round ends and your final score appears.
             </p>
@@ -108,7 +109,7 @@
             <a href="#"><img src="/static/images/instagram.png" alt="Instagram"></a>
         </div>
         <div class="footer-logo">
-            <img src="/static/images/French_ship_letters.png" alt="French Ship Logo">
+            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
         </div>
         <div class="footer-utils">
             <a href="#">Contact</a>

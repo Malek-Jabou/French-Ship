@@ -9,8 +9,8 @@
     <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/png" />
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style_index.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_index.css') }}" />
 
     <!-- JavaScript -->
     <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
@@ -25,7 +25,7 @@
 <header id="sticky-header" class="frenchship-header visible">
     <div class="header-inner">
         <a href="#" class="header-logo">
-            <img src="/static/images/French_ship_letters.png" alt="French Ship Logo">
+            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
         </a>
 
         <nav class="header-nav">
@@ -42,11 +42,12 @@
                     <a href="{{ url_for('letter_rush') }}">5-Letter Rush</a>
                 </div>
             </div>
+            <a href="{{ url_for('research') }}">Dictionary</a>
         </nav>
 
 
         <div class="search-wrapper">
-            <label for="search-dict" class="visually-hidden">Search dictionary</label>
+            <label for="search-dict" class="visually-hidden"></label>
             <input
                     id="search-dict"
                     type="text"
@@ -87,7 +88,7 @@
                 </p>
             </div>
             <div class="feature-media">
-                <img src="/static/images/Learning-talking-in-a-group-with-other-people.webp" alt="learning image">
+                <img src="/static/images/learning-talking-in-a-group-with-other-people.webp" alt="learning image">
             </div>
         </div>
         <div class="feature-card">
@@ -140,11 +141,11 @@
             <h2>Games</h2>
             <p>New Challenges Every Day</p>
             <div class="mini-cards">
-                <a href="Wordle.html"      class="mini-card">Wordle</a>
-                <a href="Memory_Shuffle.html"      class="mini-card">Memory Shuffle</a>
+                <a href="wordle.html" class="mini-card">Wordle</a>
+                <a href="memory_shuffle.html" class="mini-card">Memory Shuffle</a>
                 <a href="5_letter_rush.html"        class="mini-card">5-Letter Rush</a>
-                <a href="Crossword.html"   class="mini-card">Crossword</a>
-                <a href="Frenzy.html"      class="mini-card">Word Frenzy</a>
+                <a href="crossword.html" class="mini-card">Crossword</a>
+                <a href="frenzy.html" class="mini-card">Word Frenzy</a>
             </div>
         </div>
         <div class="info-column">
@@ -192,7 +193,7 @@
             <a href="#"><img src="/static/images/instagram.png" alt="Instagram"></a>
         </div>
         <div class="footer-logo">
-            <img src="/static/images/French_ship_letters.png" alt="French Ship Logo">
+            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
         </div>
         <div class="footer-utils">
             <a href="#">Contact</a>

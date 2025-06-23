@@ -8,8 +8,8 @@
     <link rel="icon" href="/static/images/favicon.png" type="image/png" />
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="/static/Styles/style.css" />
-    <link rel="stylesheet" href="/static/Styles/404_style.css" />
+    <link rel="stylesheet" href="/static/styles/style.css" />
+    <link rel="stylesheet" href="/static/styles/404_style.css" />
 
     <!-- JavaScript -->
     <script src="/static/js/script.js" defer></script>
@@ -24,7 +24,7 @@
 <header id="sticky-header" class="frenchship-header visible">
     <div class="header-inner">
         <a href="#" class="header-logo">
-            <img src="/static/images/French_ship_letters.png" alt="French Ship Logo">
+            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
         </a>
 
         <nav class="header-nav">
@@ -41,11 +41,12 @@
                     <a href="{{ url_for('letter_rush') }}">5-Letter Rush</a>
                 </div>
             </div>
+            <a href="{{ url_for('research') }}">Dictionary</a>
         </nav>
 
 
         <div class="search-wrapper">
-            <label for="search-dict" class="visually-hidden">Search dictionary</label>
+            <label for="search-dict" class="visually-hidden"></label>
             <input
                     id="search-dict"
                     type="text"
@@ -72,7 +73,7 @@
 <section class="error-section">
     <div class="error-container">
         <img
-                src="/images/404_french_ship.png"
+                src="/static/images/404_french_ship.png"
                 alt="404 Not Found"
                 class="error-image"
         />
@@ -91,7 +92,7 @@
             <a href="#"><img src="/static/images/instagram.png" alt="Instagram"></a>
         </div>
         <div class="footer-logo">
-            <img src="/static/images/French_ship_letters.png" alt="French Ship Logo">
+            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
         </div>
         <div class="footer-utils">
             <a href="#">Contact</a>

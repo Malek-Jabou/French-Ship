@@ -1,49 +1,58 @@
 ;(function(){
-    const input = document.querySelector('header.frenchship-header .search-input');
-    const list  = document.querySelector('header.frenchship-header .suggestions');
+    document.addEventListener('DOMContentLoaded', async () => {
 
-    // TEMPLATE:
-    const WORDS = [
-        'Apple', 'Apricot', 'Banana', 'Blueberry', 'Cherry',
-        'Dictionary', 'Definition', 'Docker', 'Echo', 'French',
-        // words starting with “D”
-        'Delight', 'Daring', 'Dolphin', 'Dynamic', 'Dazzle',
-        'Distant', 'Doctrine', 'Depend', 'Discovery', 'Destiny'
-    ];
-
-    input.addEventListener('input', async () => {
-        const q = input.value.trim().toLowerCase();
-        list.innerHTML = '';
-        if (!q) return;                     // stop if input is empty
-
-        let matches = [];
-        try {
-            // example API ? Used gpi for it since i dont know wht it can look like:
-            // const res = await fetch(`/api/words?q=${encodeURIComponent(q)}`);
-            // if (res.ok) matches = await res.json();
-
-            // temp for tests:
-            matches = WORDS.filter(w => w.toLowerCase().startsWith(q));
-        } catch (e) {
-            console.error(e);
-        }
-
-        matches.slice(0,10).forEach(word => {
-            const li = document.createElement('li');
-            li.textContent = word;
-            li.addEventListener('click', () => {
-                input.value = word;
-                list.innerHTML = '';
-
+        const WORDS = await fetch('/static/test/fake_bd.json')
+            .then(res => res.json())
+            .catch(err => {
+                console.error('Failed to load word list:', err);
+                return [];
             });
-            list.appendChild(li);
+
+
+        document.querySelectorAll('.search-wrapper').forEach(wrapper => {
+            const input = wrapper.querySelector('input');
+            const list  = wrapper.querySelector('.suggestions');
+            if (!input || !list) return;
+
+            // On Enter →  search
+            input.addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const q = input.value.trim();
+                    if (!q) return;
+                    window.location.href = `/research?q=${encodeURIComponent(q)}`;
+                }
+            });
+
+
+            input.addEventListener('input', () => {
+                const q = input.value.trim().toLowerCase();
+                list.innerHTML = '';
+                if (!q) return;
+
+                WORDS
+                    .filter(item => item.mot.toLowerCase().startsWith(q))
+                    .slice(0, 10)
+                    .forEach(item => {
+                        const li = document.createElement('li');
+                        li.innerHTML = `
+              <span class="suggestion-word">${item.mot}</span>
+              <span class="suggestion-type">${item.type_mot}</span>
+            `;
+
+                        li.addEventListener('click', () => {
+                            window.location.href =
+                                `/word_definition?word=${encodeURIComponent(item.mot)}`;
+                        });
+                        list.appendChild(li);
+                    });
+            });
+
+            document.addEventListener('click', e => {
+                if (!wrapper.contains(e.target)) {
+                    list.innerHTML = '';
+                }
+            });
         });
-    });
-
-
-    document.addEventListener('click', e => {
-        if (!input.contains(e.target) && !list.contains(e.target)) {
-            list.innerHTML = '';
-        }
     });
 })();

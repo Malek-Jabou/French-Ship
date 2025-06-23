@@ -4,9 +4,15 @@ from flask import Flask, render_template, request, jsonify, g, session, redirect
 from flask_session import Session
 import psycopg2
 from . import mot_en_folie
+import json
+from pathlib import Path
 
 
 app = Flask(__name__)
+
+DATA_PATH = Path(__file__).parent / 'static' / 'test' / 'fake_bd.json'
+with open(DATA_PATH, encoding='utf-8') as f:
+    WORDS = json.load(f)
 
 VALID_WORDS = {"apple", "banana", "cat", "dog", "elephant", "flask", "python", "keyboard", "mouse", "tree"} # TODO replace with the data base of words
 mots_wordle = ["salut", "carte", "pomme", "sapin", "essai", "croix", "mange", "baise", "porno"]
@@ -26,25 +32,37 @@ def letter_rush():
 
 @app.route("/Crossword")
 def crossword():
-    return render_template("Crossword.html")
+    return render_template("crossword.html")
 
 @app.route("/frenzy")
 def frenzy():
-    return render_template("Frenzy.html")
+    return render_template("frenzy.html")
 
 @app.route("/memory_shuffle")
 def memory_shuffle():
-    return render_template("Memory_Shuffle.html")
+    return render_template("memory_shuffle.html")
 
 @app.route('/word_definition')
 def word_definition():
-    return render_template('Word_definition.html')
+    word = request.args.get('word', '').strip()
+
+    # cherche le mot dans la liste
+    definition_obj = next(
+        (item for item in WORDS if item['mot'].lower() == word.lower()),
+        None
+    )
+
+    return render_template(
+        'word_definition.html',
+        word=word,
+        definition_obj=definition_obj or {}
+    )
 
 @app.route('/wordle')
 def wordle():
     if not session.get("wordle"):
         solution = mot_en_folie.obtenir_mot_pour_jouer(mots_wordle)
-        
+
         session["wordle"] = {
             "solution": solution,
             "essais": [],
@@ -54,7 +72,7 @@ def wordle():
             "termine": False
         }
 
-    return render_template('Wordle.html')
+    return render_template('wordle.html')
 
 @app.route('/wordle/reset_game')
 def reset_wordle():
@@ -65,7 +83,7 @@ def reset_wordle():
 def get_wordle_state():
     if not session.get("wordle"):
         return redirect("/wordle")
-    
+
     session_jeu = session.get("wordle")
 
     return jsonify({
@@ -82,7 +100,7 @@ def get_wordle_solution():
 
     if not session_jeu or not session_jeu.get("termine"):
         return redirect("wordle")
-    
+
     return jsonify({
         "solution": session_jeu.get("solution")
     })
@@ -93,10 +111,10 @@ def submit_wordle_try():
 
     if not session.get("wordle"):
         return redirect("wordle")
-   
+
     donnees_essai_recu = request.get_json()
     session_jeu = session.get("wordle")
-     
+
     if (session_jeu.get("termine")):
         return jsonify({})
 
@@ -113,7 +131,7 @@ def submit_wordle_try():
             session_jeu["reussi"] = session_jeu["termine"] = mot_en_folie.verifier_essai_gagnant(resultat_essai)
 
             if len(session_jeu.get("essais")) >= session_jeu.get("nb_max_tentatives"):
-                session_jeu["termine"] = True 
+                session_jeu["termine"] = True
 
             donnees_resultat_essai = jsonify({
                 "nb_essais": len(session_jeu.get("essais")),
@@ -129,9 +147,17 @@ def submit_wordle_try():
         return jsonify({})
 
 
-@app.route("/research")
+@app.route('/research')
 def research():
-    return render_template("research.html")
+    q = request.args.get('q', '').strip().lower()
+    results = []
+    if q:
+        results = [
+          item for item in WORDS
+          if item['mot'].lower().startswith(q)
+        ]
+    return render_template('recherche.html', query=q, results=results)
+
 
 @app.route("/research", methods=["POST"])
 def research_post():
@@ -148,7 +174,7 @@ def submit_words():
     mots_valides = []
     lettres_imposees = ["f", "l", "a" ,"s", "k"]# data.get('letters', [])
 
-    
+
     for w in mot_recus:
         w_clean = w.strip().lower()
         if w_clean not in VALID_WORDS:
@@ -168,8 +194,8 @@ def submit_words():
         'message': f"You submitted {nb_mot} valid word(s)!",
         'valid_words': mots_valides
     })
-    
-    
+
+
 @app.route('/get_letters', methods=['GET'])
 def get_letters():
     letters = random.sample(string.ascii_lowercase, 5)

@@ -6,12 +6,12 @@
     <title>Wordle</title>
 
     <!-- Favicon -->
-    <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <link rel="icon" href="/static/images/favicon.png" type="image/png" />
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style_games.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/style_mot_en_folie.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_games.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_mot_en_folie.css') }}" />
 
     <!-- JavaScript -->
      <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
@@ -25,7 +25,7 @@
 <header id="sticky-header" class="frenchship-header visible">
     <div class="header-inner">
         <a href="#" class="header-logo">
-            <img src="/images/French_ship_letters.png" alt="French Ship Logo">
+            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
         </a>
 
         <nav class="header-nav">
@@ -42,11 +42,12 @@
                     <a href="{{ url_for('letter_rush') }}">5-Letter Rush</a>
                 </div>
             </div>
+            <a href="{{ url_for('research') }}">Dictionary</a>
         </nav>
 
 
         <div class="search-wrapper">
-            <label for="search-dict" class="visually-hidden">Search dictionary</label>
+            <label for="search-dict" class="visually-hidden"></label>
             <input
                     id="search-dict"
                     type="text"
@@ -58,7 +59,7 @@
         </div>
 
         <div class="header-login">
-            <img src="/images/login.png" alt="Login" title="Login">
+            <img src="/static/images/login.png" alt="Login" title="Login">
             <p>Login</p>
         </div>
     </div>
@@ -112,7 +113,7 @@
                         </div>
                     {% endfor %}
                 </div>
-                
+
                 <div class="conteneur-droite">
 
                     <div id="statistiques">
@@ -126,7 +127,7 @@
                         <button type="button" id="fermer-stats" class="bouton-stats" onclick="fermerMsgFinPartie()">Close</button>
 
                     </div>
-                    
+
                 </div>
 
             </div>
@@ -134,7 +135,7 @@
             <div class="dessous-grille">
                 <button type="button" id="bouton-rejouer" class="bouton-stats" onclick="rejouerPartie()">Replay</button>
             </div>
-            
+
         </div>
     </div>
 </section>
@@ -144,13 +145,13 @@
 
     <div class="footer-socket-top">
         <div class="footer-social">
-            <a href="#"><img src="/images/facebook.png" alt="Facebook"></a>
-            <a href="#"><img src="/images/twitter.png" alt="Twitter"></a>
-            <a href="#"><img src="/images/youtube.png" alt="YouTube"></a>
-            <a href="#"><img src="/images/instagram.png" alt="Instagram"></a>
+            <a href="#"><img src="/static/images/facebook.png" alt="Facebook"></a>
+            <a href="#"><img src="/static/images/twitter.png" alt="Twitter"></a>
+            <a href="#"><img src="/static/images/youtube.png" alt="YouTube"></a>
+            <a href="#"><img src="/static/images/instagram.png" alt="Instagram"></a>
         </div>
         <div class="footer-logo">
-            <img src="/images/French_ship_letters.png" alt="French Ship Logo">
+            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
         </div>
         <div class="footer-utils">
             <a href="#">Contact</a>

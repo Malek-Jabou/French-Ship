@@ -1,42 +1,45 @@
-body {
+.game-display {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #efead8;
+  background-color: #cfb8a0;
   color: #333;
   text-align: center;
   padding: 40px 20px;
+  box-sizing: border-box;
 }
 
-h1 {
+.game-display h1 {
   font-size: 2.5rem;
   margin-bottom: 20px;
-  color: #2c3e50;
+  color: #4a4a4a;
 }
 
-#timer {
+.game-display #timer {
   font-size: 3rem;
   font-weight: bold;
-  color: #e74c3c;
+  color: #e07a5f;
   margin: 10px 0 30px;
 }
 
-#mots {
+.game-display #mots {
   font-size: 1.2rem;
   padding: 10px;
   width: 300px;
-  border: 2px solid #051620;
+  max-width: 100%;
+  border: 2px solid #8d99ae;
   border-radius: 6px;
+  background-color: #ffffff;
   outline: none;
   transition: border-color 0.3s ease;
 }
 
-#mots:focus {
-  border-color: #051620;
+.game-display #mots:focus {
+  border-color: #6c7b95;
 }
 
-#demarrer {
-  background-color: #26059a;
+.game-display #demarrer {
+  background-color: #747b9e;
   border: none;
-  color: white;
+  color: #fff;
   font-size: 1.2rem;
   padding: 12px 30px;
   border-radius: 8px;
@@ -44,16 +47,16 @@ h1 {
   transition: background-color 0.3s ease;
 }
 
-#demarrer:hover {
-  background-color: #15015f;
+.game-display #demarrer:hover {
+  background-color: #5e637f;
 }
 
-#resultat {
+.game-display #resultat {
   margin-top: 30px;
   font-size: 1.5rem;
   font-weight: 600;
   min-height: 30px;
-  color: #27ae60;
+  color: #83c5be;
 }
 #lettres-imposees {
     font-size: 24px;
