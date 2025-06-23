@@ -184,7 +184,7 @@ class BaseDeDonnees:
         )
         self.obtenir_connection()
         curseur = self.connection.cursor()
-        curseur.execute(requete, (utilisateur))
+        curseur.execute(requete, (utilisateur, ))
         donnees = curseur.fetchall()
         self.deconnecter()
         return construire_profil(donnees)
