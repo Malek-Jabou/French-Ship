@@ -11,11 +11,14 @@
 """
 from extracteur_mots import obtenir_ensemble_mots
 from extracteur_phrases import ajouter_exemples_phrases
-import time
+from base_de_donnees import BaseDeDonnees
 
 
 def creer_table():
-    creation_table = """
+    bd = BaseDeDonnees()
+    connection = bd.obtenir_connection()
+    curseur = connection.cursor()
+    curseur.execute("""
         CREATE TABLE utilisateurs (
             id_utilisateur integer not null,
             nom_utilisateur varchar(50) not null unique,
@@ -23,7 +26,8 @@ def creer_table():
             mot_passe varchar(50) not null,
             PRIMARY KEY (id_utilisateur)
         );
-
+    """)
+    curseur.execute("""
         CREATE TABLE profil (
             id_utilisateur integer not null,
             nom varchar(50) not null,
@@ -34,25 +38,33 @@ def creer_table():
             PRIMARY KEY (id_utilisateur),
             FOREIGN KEY (id_utilisateur) references utilisateurs(id_utilisateur) ON DELETE CASCADE
         );
+    """)
 
+    curseur.execute("""
         CREATE TABLE listes_de_mots (
             id_liste integer not null,
             titre varchar(50),
             PRIMARY KEY (id_liste)
         );
+    """)
 
+    curseur.execute("""
         CREATE TABLE mots (
             mot_francais varchar(50) not null,
             type_mot varchar(10) not null,
             PRIMARY KEY (mot_francais, type_mot)
         );
+    """)
 
+    curseur.execute("""
         CREATE TABLE traductions (
             id_traduction SERIAL not null,
             traduction text,
             PRIMARY KEY (id_traduction)
         );
+    """)
 
+    curseur.execute("""
         CREATE TABLE mots_traductions (
             id_traduction integer not null,
             mot_francais varchar(50) not null,
@@ -61,13 +73,17 @@ def creer_table():
             FOREIGN KEY (id_traduction) references traductions(id_traduction) ON DELETE CASCADE,
             FOREIGN KEY (mot_francais, type_mot) REFERENCES mots(mot_francais, type_mot) ON DELETE CASCADE
         );
+    """)
 
+    curseur.execute("""
         CREATE TABLE synonymes (
             id_synonyme SERIAL not null,
             synonyme text,
             PRIMARY KEY (id_synonyme)
         );
+    """)
 
+    curseur.execute("""
         CREATE TABLE mots_synonymes (
             id_synonyme integer not null,
             mot_francais varchar(50) not null,
@@ -76,13 +92,17 @@ def creer_table():
             FOREIGN KEY (id_synonyme) references synonymes(id_synonyme) ON DELETE CASCADE,
             FOREIGN KEY (mot_francais, type_mot) REFERENCES mots(mot_francais, type_mot) ON DELETE CASCADE
         );
+    """)
 
+    curseur.execute("""
         CREATE TABLE antonymes (
             id_antonyme SERIAL not null,
             antonyme text,
             PRIMARY KEY (id_antonyme)
         );
+    """)
 
+    curseur.execute("""
         CREATE TABLE mots_antonymes (
             id_antonyme integer not null,
             mot_francais varchar(50) not null,
@@ -91,13 +111,17 @@ def creer_table():
             FOREIGN KEY (id_antonyme) references antonymes(id_antonyme) ON DELETE CASCADE,
             FOREIGN KEY (mot_francais, type_mot) REFERENCES mots(mot_francais, type_mot) ON DELETE CASCADE
         );
+    """)
 
+    curseur.execute("""
         CREATE TABLE exemples (
             id_exemple integer not null,
             exemple text,
             PRIMARY KEY (id_exemple)
         );
+    """)
 
+    curseur.execute("""
         CREATE TABLE mots_exemples (
             id_exemple integer not null,
             mot_francais varchar(50) not null,
@@ -106,7 +130,9 @@ def creer_table():
             FOREIGN KEY (id_exemple) references exemples(id_exemple) ON DELETE CASCADE,
             FOREIGN KEY (mot_francais, type_mot) REFERENCES mots(mot_francais, type_mot) ON DELETE CASCADE
         );
+    """)
 
+    curseur.execute("""
         CREATE TABLE mots_listes (
             mot_francais varchar(50) not null,
             type_mot varchar(10) not null,
@@ -115,7 +141,9 @@ def creer_table():
             FOREIGN KEY (mot_francais, type_mot) REFERENCES mots(mot_francais, type_mot) ON DELETE CASCADE,
             FOREIGN KEY (id_liste) references listes_de_mots(id_liste) ON DELETE CASCADE
         );
+    """)
 
+    curseur.execute("""
         CREATE TABLE listes_utilisateur (
             id_utilisateur integer not null,
             id_liste integer not null,
@@ -123,12 +151,17 @@ def creer_table():
             FOREIGN KEY (id_utilisateur) references utilisateurs(id_utilisateur) ON DELETE CASCADE,
             FOREIGN KEY (id_liste) references listes_de_mots(id_liste) ON DELETE CASCADE
         );
-    """
-    return creation_table
+    """)
+    connection.commit()
+    print("-- Insertion des tables --> OK")
+    bd.deconnecter()
 
 
 def ajouter_attribut_mot(attribut, valeur, mot, table_attribut, table_liaison):
-    return f"""
+    bd = BaseDeDonnees()
+    connection = bd.obtenir_connection()
+    curseur = connection.cursor()
+    curseur.execute(f"""
         WITH insertion_{attribut} AS (
             INSERT INTO {table_attribut} ({attribut})
             VALUES ('{valeur}')
@@ -143,11 +176,13 @@ def ajouter_attribut_mot(attribut, valeur, mot, table_attribut, table_liaison):
         SELECT id_{attribut}, '{mot.mot}', '{mot.type_mot}'
         FROM {table_attribut} WHERE {attribut} = '{valeur}'
         ON CONFLICT DO NOTHING;
-        """
+        """)
+    connection.commit()
+    bd.deconnecter()
 
 
 def ajouter_traduction(traduction, mot):
-    return ajouter_attribut_mot(
+    ajouter_attribut_mot(
         "traduction",
         traduction,
         mot,
@@ -157,7 +192,7 @@ def ajouter_traduction(traduction, mot):
 
 
 def ajouter_synonyme(synonyme, mot):
-    return ajouter_attribut_mot(
+    ajouter_attribut_mot(
         "synonyme",
         synonyme,
         mot,
@@ -167,7 +202,7 @@ def ajouter_synonyme(synonyme, mot):
 
 
 def ajouter_antonyme(antonyme, mot):
-    return ajouter_attribut_mot(
+    ajouter_attribut_mot(
         "antonyme",
         antonyme,
         mot,
@@ -177,22 +212,27 @@ def ajouter_antonyme(antonyme, mot):
 
 
 def ajouter_exemple(id, exemple, mot):
-    return f"""
+    bd = BaseDeDonnees()
+    connection = bd.obtenir_connection()
+    curseur = connection.cursor()
+    curseur.execute("""
         WITH insertion_exemple AS (
             INSERT INTO exemples (id_exemple, exemple)
-            VALUES ({id}, '{exemple}')
+            VALUES (%s, %s)
             ON CONFLICT DO NOTHING
             RETURNING id_exemple
         )
 
         INSERT INTO mots_exemples (id_exemple, mot_francais, type_mot)
-        SELECT id_exemple, '{mot.mot}', '{mot.type_mot}'
+        SELECT id_exemple, %s, %s
         FROM insertion_exemple
         UNION
-        SELECT id_exemple, '{mot.mot}', '{mot.type_mot}'
-        FROM exemples WHERE exemple = '{exemple}'
+        SELECT id_exemple, %s, %s
+        FROM exemples WHERE exemple = %s
         ON CONFLICT DO NOTHING;
-        """
+        """, (id, exemple, mot.mot, mot.type_mot, mot.mot, mot.type_mot, exemple))
+    connection.commit()
+    bd.deconnecter()
 
 
 def corriger_strings(string):
@@ -202,49 +242,46 @@ def corriger_strings(string):
 
 
 def inserer_mots(mot):
-    insertions_mots = ""
     mot.mot = corriger_strings(mot.mot)
-    insertions_mots += f"""
+    bd = BaseDeDonnees()
+    connection = bd.obtenir_connection()
+    curseur = connection.cursor()
+    curseur.execute("""
     INSERT INTO mots (mot_francais, type_mot)
-    VALUES ('{mot.mot}', '{mot.type_mot}')
+    VALUES (%s, %s)
     ON CONFLICT DO NOTHING;
-    """
+    """, (mot.mot, mot.type_mot))
+    connection.commit()
+    bd.deconnecter()
+
     for traduction in mot.traductions:
-        traduction = corriger_strings(traduction)
-        insertions_mots += ajouter_traduction(traduction, mot)
+        traduction_corrige = corriger_strings(traduction)
+        ajouter_traduction(traduction_corrige, mot)
 
     for synonyme in mot.synonymes:
-        synonyme = corriger_strings(synonyme)
-        insertions_mots += ajouter_synonyme(synonyme, mot)
+        synonyme_corrige = corriger_strings(synonyme)
+        ajouter_synonyme(synonyme_corrige, mot)
 
     for antonyme in mot.antonymes:
-        antonyme = corriger_strings(antonyme)
-        insertions_mots += ajouter_antonyme(antonyme, mot)
+        antonyme_corrige = corriger_strings(antonyme)
+        ajouter_antonyme(antonyme_corrige, mot)
 
     for exemple in mot.exemples_phrase:
         contenu_corrige = corriger_strings(exemple.contenu)
-        insertions_mots += ajouter_exemple(exemple.id, contenu_corrige, mot)
-    return insertions_mots
+        ajouter_exemple(exemple.id, contenu_corrige, mot)
+    print(f"-- Insertion du mot {mot.mot} -- Ok")
 
 
-def creer_insertion(ensemble_mots):
-    creation_insertion = ""
-    creation_insertion += inserer_mots(ensemble_mots)
-    return creation_insertion
-
-
-def creer_script_sql(ensemble_mots):
-    with open('script_bd_french-ship.sql', 'w') as fichier_sql:
-        fichier_sql.write(creer_table())
-        for mot in ensemble_mots:
-            print(f'ajout du mot {mot.mot}')
-            fichier_sql.write(creer_insertion(mot))
+def script_sql(ensemble_mots):
+    creer_table()
+    for mot in ensemble_mots:
+        inserer_mots(mot)
 
 
 def main():
     ensemble_mots = obtenir_ensemble_mots("kaikki.org-dictionary-French.json")
     ajouter_exemples_phrases("fra_sentences.tsv", ensemble_mots)
-    creer_script_sql(ensemble_mots)
+    script_sql(ensemble_mots)
 
 
 main()
