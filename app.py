@@ -14,7 +14,22 @@ DATA_PATH = Path(__file__).parent / 'static' / 'test' / 'fake_bd.json'
 with open(DATA_PATH, encoding='utf-8') as f:
     WORDS = json.load(f)
 
-VALID_WORDS = {"apple", "banana", "cat", "dog", "elephant", "flask", "python", "keyboard", "mouse", "tree"} # TODO replace with the data base of words
+VALID_WORDS = {
+    "pomme", "banane", "chat", "chien", "oiseau", "voiture", "maison",
+    "école", "livre", "stylo", "fenêtre", "porte", "table", "chaise",
+    "fromage", "pain", "eau", "lait", "café", "thé", "ville", "village",
+    "route", "train", "avion", "vélo", "fleur", "arbre", "jardin",
+    "soleil", "lune", "étoile", "ciel", "nuage", "pluie", "neige",
+    "montagne", "rivière", "mer", "océan", "ordinateur", "clavier",
+    "souris", "écran", "portable", "téléphone", "musique", "chanson",
+    "amour", "joie", "peur", "colère", "travail", "étude", "jeu",
+    "famille", "ami", "enfant", "homme", "femme", "bébé", "professeur",
+    "élève", "langue", "français", "anglais", "heure", "minute",
+    "seconde", "matin", "soir", "nuit", "jour", "semaine", "mois",
+    "année", "main", "tête", "jambe", "bras", "pied", "ventre",
+    "yeux", "nez", "bouche", "oreille", "santé", "maladie", "médecin"
+}
+ # TODO replace with the data base of words
 mots_wordle = ["salut", "carte", "pomme", "sapin", "essai", "croix", "mange", "baise", "porno"]
 
 app.config["SECRET_KEY"] = "Mon-bide-est-remplit-de-joie"
@@ -172,7 +187,7 @@ def submit_words():
     data = request.get_json()
     mot_recus = data.get('words', [])
     mots_valides = []
-    lettres_imposees = ["f", "l", "a" ,"s", "k"]# data.get('letters', [])
+    lettres_imposees = data.get('letters', [])
 
 
     for w in mot_recus:
@@ -187,7 +202,6 @@ def submit_words():
 
     print("Reçus:", mot_recus)
     print("Lettres imposées:", lettres_imposees)
-    print("Lettres used:", lettres_utilisees)
 
     print("Valid words found:", mots_valides)
     return jsonify({
