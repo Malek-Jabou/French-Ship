@@ -134,18 +134,17 @@
     <div class="separator"></div>
     <h3 class="try-today">Try today!</h3>
 
-
     <!-- Info Columns -->
     <section class="info-columns">
         <div class="info-column">
             <h2>Games</h2>
             <p>New Challenges Every Day</p>
             <div class="mini-cards">
-                <a href="wordle.html" class="mini-card">Wordle</a>
-                <a href="memory_shuffle.html" class="mini-card">Memory Shuffle</a>
-                <a href="5_letter_rush.html"        class="mini-card">5-Letter Rush</a>
-                <a href="crossword.html" class="mini-card">Crossword</a>
-                <a href="frenzy.html" class="mini-card">Word Frenzy</a>
+                <a href="{{ url_for('wordle') }}" class="mini-card">Wordle</a>
+                <a href="{{ url_for('memory_shuffle') }}" class="mini-card">Memory Shuffle</a>
+                <a href="{{ url_for('letter_rush') }}"        class="mini-card">5-Letter Rush</a>
+                <a href="{{ url_for('crossword') }}" class="mini-card">Crossword</a>
+                <a href="{{ url_for('frenzy') }}" class="mini-card">Word Frenzy</a>
             </div>
         </div>
         <div class="info-column">
