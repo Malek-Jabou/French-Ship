@@ -1,0 +1,99 @@
+/* ─── DEFINITION PAGE STYLES ─── */
+
+.definition-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #faf9f7;
+    padding: 2rem 1rem;
+    min-height: calc(100vh - 160px);
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+
+.definition-container {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    width: 90%;
+    max-width: 800px;
+    box-sizing: border-box;
+}
+
+
+.definition-word {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 4rem;
+    font-weight: bold;
+    color: #1a1a1a;
+    margin: 0 0 0.5rem;
+    display: block;
+    text-align: center;
+    line-height: 1;
+    border-bottom: 4px solid #e07a5f;
+    box-sizing: border-box;
+}
+
+.definition-word::first-letter {
+    font-size: 5rem;
+    color: #2c3e50;
+}
+
+
+.definition-type {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+
+.definition-text {
+    font-size: 1.25rem;
+    margin: 1rem 0;
+    padding-left: 1rem;
+    border-left: 4px solid #e07a5f;
+    color: #2c2c2c;
+    box-sizing: border-box;
+}
+
+.definition-translations,
+.definition-synonyms,
+.definition-antonyms {
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+}
+
+.definition-translations strong,
+.definition-synonyms strong,
+.definition-antonyms strong {
+    color: #e07a5f;
+}
+
+
+.definition-examples {
+    margin: 1.5rem 0 0;
+}
+
+.definition-examples > strong {
+    display: block;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #1a1a1a;
+}
+
+.definition-examples ul {
+    list-style: disc inside;
+    margin: 0;
+    padding: 0;
+}
+
+.definition-examples li {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    color: #333;
+}
+

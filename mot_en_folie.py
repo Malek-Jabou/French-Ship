@@ -44,8 +44,8 @@ def valider_essai(essai):
     
 def obtenir_mot_pour_jouer(liste_mots):
     ensemble_mots_traites = {
-        mot_actuel.mot.lower() for mot_actuel in liste_mots
-        if (len(mot_actuel.mot) == 5 and mot_actuel.mot.isalpha())
+        mot.lower() for mot in liste_mots
+        if (len(mot) == 5 and mot.isalpha())
     }
 
     return _normaliser_accents(random.choice(list(ensemble_mots_traites)))
