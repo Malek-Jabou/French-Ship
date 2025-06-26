@@ -1,0 +1,71 @@
+body.error-page {
+    background: #fdecea;
+}
+
+.error-section {
+    position: relative;
+    padding: 6rem 1rem;
+    text-align: center;
+    overflow: hidden;
+}
+.error-section::before {
+    content: "404";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10rem;
+    font-weight: 900;
+    color: rgba(0, 0, 0, 0.05);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.error-container {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    background: #fff;
+    border: 2px dashed #dc9f4e;
+    border-radius: 0.75rem;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.error-container p {
+    margin: 1.5rem 0;
+    font-size: 1.25rem;
+    color: #4A4A4A;
+    line-height: 1.4;
+}
+
+
+.error-image {
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 1.5rem;
+}
+
+/* Go Home button */
+.error-home-link {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: #dc9f4e;
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 700;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.error-home-link:hover {
+    background: #b8533a;
+    transform: translateY(-2px);
+}

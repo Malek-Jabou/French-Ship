@@ -1,0 +1,6 @@
+*.tsv
+*.json
+*.jsonl
+__pycache__
+*.sql
+flask_session/

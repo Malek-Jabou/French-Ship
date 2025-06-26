@@ -1,0 +1,65 @@
+.game-display {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #cfb8a0;
+  color: #333;
+  text-align: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.game-display h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #4a4a4a;
+}
+
+.game-display #timer {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #e07a5f;
+  margin: 10px 0 30px;
+}
+
+.game-display #mots {
+  font-size: 1.2rem;
+  padding: 10px;
+  width: 300px;
+  max-width: 100%;
+  border: 2px solid #8d99ae;
+  border-radius: 6px;
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.game-display #mots:focus {
+  border-color: #6c7b95;
+}
+
+.game-display #demarrer {
+  background-color: #747b9e;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  padding: 12px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.game-display #demarrer:hover {
+  background-color: #5e637f;
+}
+
+.game-display #resultat {
+  margin-top: 30px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  min-height: 30px;
+  color: #165e2a;
+}
+#lettres-imposees {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 20px;
+}
