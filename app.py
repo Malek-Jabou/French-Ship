@@ -212,7 +212,7 @@ def submit_words():
 
 @app.route('/get_letters', methods=['GET'])
 def get_letters():
-    letters = random.sample(string.ascii_lowercase, 5)
+    letters = ["a", "e", "i", "o", "u"] # random.sample(string.ascii_lowercase, 5)
     return jsonify({'letters': letters})
 
 

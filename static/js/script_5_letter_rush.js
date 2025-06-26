@@ -14,7 +14,7 @@ demarrer.addEventListener('click', function () {
     }
     
     afficherLettres();
-    timeLeft = 300;
+    timeLeft = 20;
     timerEl.textContent = `${timeLeft}`;
     mots.disabled = false;
     mots.focus();
