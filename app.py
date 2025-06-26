@@ -30,7 +30,8 @@ VALID_WORDS = {
     "yeux", "nez", "bouche", "oreille", "santé", "maladie", "médecin"
 }
  # TODO replace with the data base of words
-mots_wordle = ["salut", "carte", "pomme", "sapin", "essai", "croix", "mange", "baise", "porno"]
+mots_wordle = ["salut", "carte", "pomme", "sapin", "essai", "croix", "mange", "plaie", 
+               "chats", "chien", "route", "matin"]
 
 app.config["SECRET_KEY"] = "Mon-bide-est-remplit-de-joie"
 app.config["SESSION_TYPE"] = "filesystem"
