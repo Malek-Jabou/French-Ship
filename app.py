@@ -49,14 +49,6 @@ def letter_rush():
 def crossword():
     return render_template("crossword.html")
 
-@app.route("/frenzy")
-def frenzy():
-    return render_template("frenzy.html")
-
-@app.route("/memory_shuffle")
-def memory_shuffle():
-    return render_template("memory_shuffle.html")
-
 @app.route('/word_definition')
 def word_definition():
     word = request.args.get('word', '').strip()
