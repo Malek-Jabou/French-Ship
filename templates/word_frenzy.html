@@ -1,180 +1,71 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wordle</title>
+{% extends "game_layout.html" %}
 
-    <!-- Favicon -->
-    <link rel="icon" href="/static/images/favicon.png" type="image/png" />
+{% block page_title %}Word Frenzy{% endblock %}
 
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_games.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_mot_en_folie.css') }}" />
+{% block style %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_mot_en_folie.css') }}" />
+{% endblock %}
 
-    <!-- JavaScript -->
-     <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
-     <script src="{{ url_for('static', filename='js/mot_en_folie.js') }}" defer></script>
-</head>
-<body>
-<!-- Anchor for "Back to Top" -->
-<a id="top"></a>
+{% block script %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/mot_en_folie.js') }}" defer></script>
+{% endblock %}
 
-<!-- ─── HEaDER ─── -->
-<header id="sticky-header" class="frenchship-header visible">
-    <div class="header-inner">
-        <a href="#" class="header-logo">
-            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
-        </a>
+{% block game_title %}Word Frenzy{% endblock %}
 
-        <nav class="header-nav">
-            <a href="{{ url_for('home') }}">Home</a>
-            <a href="#">Community Lists</a>
-            <a href="#">Word of the Day</a>
-            <div class="dropdown">
-                <a href="#" class="dropdown-toggle">Games ⌄</a>
-                <div class="dropdown-menu">
-                    <a href="{{ url_for('wordle') }}">Wordle</a>
-                    <a href="{{ url_for('crossword') }}">Crossword</a>
-                    <a href="{{ url_for('memory_shuffle') }}">Memory Shuffle</a>
-                    <a href="{{ url_for('frenzy') }}">Word Frenzy</a>
-                    <a href="{{ url_for('letter_rush') }}">5-Letter Rush</a>
-                </div>
+{% block game_description %}
+Word Frenzy is a five-letter word puzzle that tests your deductive skills in six 
+guesses: enter a valid word, then use the color-coded feedback (green for correct 
+letter &amp; position, yellow for correct letter wrong position) to zero in on the 
+hidden answer. With a new challenge each day and sharable results, Word Frenzy combines 
+strategy, logic, and a touch of luck—can you solve it in fewer tries than your friends?
+{% endblock %}
+
+{% block game_content %} 
+<div class="dessus-grille">
+
+    <span id="msg-err-mot-invalide">You cannot continue a game that has been finished or
+        send words with an invalid format (alphabetical words of 5 letters only)
+    </span>
+
+</div>
+
+<div class="grille">
+
+    <div class="conteneur-gauche">
+
+    </div>
+
+    <div class="conteneur-centre">
+        {% for ligne in range(6) %}
+            <div class="ligne-grille">
+                {% for colonne in range(5) %}
+                    <input type="text" spellcheck="false" class="colonne-ligne" disabled>
+                {% endfor %}
             </div>
-            <a href="{{ url_for('research') }}">Dictionary</a>
-        </nav>
-
-
-        <div class="search-wrapper">
-            <label for="search-dict" class="visually-hidden"></label>
-            <input
-                    id="search-dict"
-                    type="text"
-                    class="search-input"
-                    placeholder="🔍 Search dictionary…"
-                    autocomplete="off"
-            />
-            <ul class="suggestions"></ul>
-        </div>
-
-        <div class="header-login">
-            <img src="/static/images/login.png" alt="Login" title="Login">
-            <p>Login</p>
-        </div>
+        {% endfor %}
     </div>
 
-    <div class="french-flag-ribbon">
-        <div class="blue"></div>
-        <div class="white"></div>
-        <div class="red"></div>
-    </div>
-</header>
+    <div class="conteneur-droite">
 
+        <div id="statistiques">
 
-<section class="game-section">
-    <div class="game-card">
-        <!-- 1) Description first -->
-        <div class="game-description">
-            <h3 class="game-title">Wordle</h3>
-            <p class="game-text">
-                Wordle is a daily five-letter word puzzle that tests your
-                deductive skills in six guesses: enter a valid word, then use the
-                color-coded feedback (green for correct letter &amp; position, yellow for
-                correct letter wrong position) to zero in on the hidden answer. With a new
-                challenge each day and sharable results, Wordle combines strategy, logic, and
-                a touch of luck—can you solve it in fewer tries than your friends?
-            </p>
-        </div>
+            <span id="msg-fin-partie">Results of the game</span>
 
-        <!-- 2) Game area below -->
-        <div class="game-display">
+            <span id="msg-resultat"></span>
 
-            <div class="dessus-grille">
+            <button type="button" id="bouton-rejouer-stats" class="bouton-stats" onclick="rejouerPartie()">Replay</button>
 
-                <span id="msg-err-mot-invalide">You cannot continue a game that has been finished or
-                    send words with an invalid format (alphabetical words of 5 letters only)
-                </span>
-
-            </div>
-
-            <div class="grille">
-
-                <div class="conteneur-gauche">
-
-                </div>
-
-                <div class="conteneur-centre">
-                    {% for ligne in range(6) %}
-                        <div class="ligne-grille">
-                            {% for colonne in range(5) %}
-                                <input type="text" spellcheck="false" class="colonne-ligne" disabled>
-                            {% endfor %}
-                        </div>
-                    {% endfor %}
-                </div>
-
-                <div class="conteneur-droite">
-
-                    <div id="statistiques">
-
-                        <span id="msg-fin-partie">Results of the game</span>
-
-                        <span id="msg-resultat"></span>
-
-                        <button type="button" id="bouton-rejouer-stats" class="bouton-stats" onclick="rejouerPartie()">Replay</button>
-
-                        <button type="button" id="fermer-stats" class="bouton-stats" onclick="fermerMsgFinPartie()">Close</button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="dessous-grille">
-                <button type="button" id="bouton-rejouer" class="bouton-stats" onclick="rejouerPartie()">Replay</button>
-            </div>
+            <button type="button" id="fermer-stats" class="bouton-stats" onclick="fermerMsgFinPartie()">Close</button>
 
         </div>
-    </div>
-</section>
 
-
-<footer class="corporate-footer">
-
-    <div class="footer-socket-top">
-        <div class="footer-social">
-            <a href="#"><img src="/static/images/facebook.png" alt="Facebook"></a>
-            <a href="#"><img src="/static/images/twitter.png" alt="Twitter"></a>
-            <a href="#"><img src="/static/images/youtube.png" alt="YouTube"></a>
-            <a href="#"><img src="/static/images/instagram.png" alt="Instagram"></a>
-        </div>
-        <div class="footer-logo">
-            <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
-        </div>
-        <div class="footer-utils">
-            <a href="#">Contact</a>
-            <a href="#">FAQ</a>
-            <a href="#">Account</a>
-        </div>
     </div>
 
-    <div class="footer-socket-bottom">
-        <div class="footer-links">
-            <a href="#">ABOUT US</a>
-            <a href="#">CONTACT US</a>
-            <a href="#">HELP</a>
-            <a href="#">PRIVACY POLICY</a>
-            <a href="#">DISCLAIMER</a>
-        </div>
-        <p class="copyright">
-            © 2025 French-Ship Media Inc.
-        </p>
-    </div>
-</footer>
-<!-- Back to Top Button -->
-<a href="#top" class="back-to-top-floating" title="Back to Top">↑</a>
-</body>
+</div>
 
-</html>
+<div class="dessous-grille">
+    <button type="button" id="bouton-rejouer" class="bouton-stats" onclick="rejouerPartie()">Replay</button>
+</div>
+{% endblock %}         
