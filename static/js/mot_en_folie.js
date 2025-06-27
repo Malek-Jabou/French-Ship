@@ -16,7 +16,7 @@ async function demarrerPartie() {
  * Permet de rejouer une partie de mot en folie avec l'app web.
  */
 function rejouerPartie() {
-    window.location.replace("/wordle/reset_game");
+    window.location.replace("/word_frenzy/reset_game");
 }
 
 
@@ -29,7 +29,7 @@ function rejouerPartie() {
  * @returns                       l'indice de la ligne où l'utilisateur s'était arrêté précédemment.
  */
 async function recupererEtatPartie(lignesEssais) {
-    const reponseEtatPartie = await fetch("/wordle/state");
+    const reponseEtatPartie = await fetch("/word_frenzy/state");
     const etatPartie = await reponseEtatPartie.json();
 
     let i = 0;
@@ -201,7 +201,7 @@ function validerEssai(essai) {
  * @returns         la réponse JSON provenant du serveur par rapport à l'essai envoyé.
  */
 async function envoyerEssai(essaiEnvoye) {
-    const reponse = await fetch("/wordle/submit_try", {
+    const reponse = await fetch("/word_frenzy/submit_try", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -283,6 +283,6 @@ function afficherAnimMsgErrMotInvalide() {
  * @returns l'objet JSON correspondant contenant la solution.
  */
 async function recupererSolution() {
-    const reponseSolution = await fetch("/wordle/get_solution");
+    const reponseSolution = await fetch("/word_frenzy/get_solution");
     return reponseSolution.json();
 }
