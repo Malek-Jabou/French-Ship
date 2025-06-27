@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Welcome!</title>
+
+        <!-- Favicon -->
+        <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/png" />
+
+        {% block style %} 
+        {% endblock%}
+
+        {% block script %}
+        {% endblock %}
+    </head>
+
+    <body>
+
+    <!-- Anchor for "Back to Top" -->
+    <a id="top"></a>
+
+    <!-- Header -->
+    <header id="sticky-header" class="frenchship-header visible">
+        <div class="header-inner">
+            <a href="#" class="header-logo">
+                <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
+            </a>
+
+            <nav class="header-nav">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="#">Community Lists</a>
+                <a href="#">Word of the Day</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle">Games ⌄</a>
+                    <div class="dropdown-menu">
+                        <a href="{{ url_for('word_frenzy') }}">Word Frenzy</a>
+                        <a href="{{ url_for('crossword') }}">Crossword</a>
+                        <a href="{{ url_for('letter_rush') }}">5-Letter Rush</a>
+                    </div>
+                </div>
+                <a href="{{ url_for('research') }}">Dictionary</a>
+            </nav>
+
+
+            <div class="search-wrapper">
+                <label for="search-dict" class="visually-hidden"></label>
+                <input
+                        id="search-dict"
+                        type="text"
+                        class="search-input"
+                        placeholder="🔍 Search dictionary…"
+                        autocomplete="off"
+                />
+                <ul class="suggestions"></ul>
+            </div>
+
+            <div class="header-login">
+                <img src="/static/images/login.png" alt="Login" title="Login">
+                <p>Login</p>
+            </div>
+        </div>
+
+        <div class="french-flag-ribbon">
+            <div class="blue"></div>
+            <div class="white"></div>
+            <div class="red"></div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    {% block content %}
+    {% endblock %}
+
+    <!-- Footer -->
+    <footer class="corporate-footer"></footer>
+
+        <div class="footer-socket-top">
+            <div class="footer-social">
+                <a href="#"><img src="/static/images/facebook.png" alt="Facebook"></a>
+                <a href="#"><img src="/static/images/twitter.png" alt="Twitter"></a>
+                <a href="#"><img src="/static/images/youtube.png" alt="YouTube"></a>
+                <a href="#"><img src="/static/images/instagram.png" alt="Instagram"></a>
+            </div>
+            <div class="footer-logo">
+                <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
+            </div>
+            <div class="footer-utils">
+                <a href="#">Contact</a>
+                <a href="#">FAQ</a>
+                <a href="#">Account</a>
+            </div>
+        </div>
+
+        <div class="footer-socket-bottom">
+            <div class="footer-links">
+                <a href="#">ABOUT US</a>
+                <a href="#">CONTACT US</a>
+                <a href="#">HELP</a>
+                <a href="#">PRIVACY POLICY</a>
+                <a href="#">DISCLAIMER</a>
+            </div>
+            <p class="copyright">
+                © 2025 French-Ship Media Inc.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#top" class="back-to-top-floating" title="Back to Top">↑</a>
+
+    </body>
+
+</html>
