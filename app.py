@@ -45,7 +45,7 @@ def home():
 def letter_rush():
     return render_template("5_letter_rush.html")
 
-@app.route("/Crossword")
+@app.route("/crossword")
 def crossword():
     return render_template("crossword.html")
 
