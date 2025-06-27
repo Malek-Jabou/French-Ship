@@ -65,12 +65,12 @@ def word_definition():
         definition_obj=definition_obj or {}
     )
 
-@app.route('/wordle')
-def wordle():
-    if not session.get("wordle"):
+@app.route('/word_frenzy')
+def word_frenzy():
+    if not session.get("word_frenzy"):
         solution = mot_en_folie.obtenir_mot_pour_jouer(mots_wordle)
 
-        session["wordle"] = {
+        session["word_frenzy"] = {
             "solution": solution,
             "essais": [],
             "couleurs_essais": [],
@@ -79,19 +79,19 @@ def wordle():
             "termine": False
         }
 
-    return render_template('wordle.html')
+    return render_template('word_frenzy.html')
 
-@app.route('/wordle/reset_game')
+@app.route('/word_frenzy/reset_game')
 def reset_wordle():
-    session.pop("wordle", None)
-    return redirect("/wordle")
+    session.pop("word_frenzy", None)
+    return redirect("/word_frenzy")
 
-@app.route('/wordle/state', methods=['GET'])
+@app.route('/word_frenzy/state', methods=['GET'])
 def get_wordle_state():
-    if not session.get("wordle"):
-        return redirect("/wordle")
+    if not session.get("word_frenzy"):
+        return redirect("/word_frenzy")
 
-    session_jeu = session.get("wordle")
+    session_jeu = session.get("word_frenzy")
 
     return jsonify({
         "essais": session_jeu["essais"],
@@ -100,27 +100,27 @@ def get_wordle_state():
         "termine": session_jeu["termine"]
     })
 
-@app.route('/wordle/get_solution', methods=['GET'])
+@app.route('/word_frenzy/get_solution', methods=['GET'])
 def get_wordle_solution():
 
-    session_jeu = session.get("wordle")
+    session_jeu = session.get("word_frenzy")
 
     if not session_jeu or not session_jeu.get("termine"):
-        return redirect("wordle")
+        return redirect("word_frenzy")
 
     return jsonify({
         "solution": session_jeu.get("solution")
     })
 
 
-@app.route('/wordle/submit_try', methods=['POST'])
+@app.route('/word_frenzy/submit_try', methods=['POST'])
 def submit_wordle_try():
 
-    if not session.get("wordle"):
-        return redirect("wordle")
+    if not session.get("word_frenzy"):
+        return redirect("word_frenzy")
 
     donnees_essai_recu = request.get_json()
-    session_jeu = session.get("wordle")
+    session_jeu = session.get("word_frenzy")
 
     if (session_jeu.get("termine")):
         return jsonify({})
@@ -169,10 +169,6 @@ def research():
 @app.route("/research", methods=["POST"])
 def research_post():
     query = request.form.get("query") # TODO complete
-
-@app.route('/speed_game')
-def speed_game():
-    return render_template('jeu_vitesse.html')
 
 @app.route('/submit_words', methods=['POST'])
 def submit_words():
