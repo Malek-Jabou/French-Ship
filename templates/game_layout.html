@@ -1,0 +1,30 @@
+{% extends "page_layout.html" %}
+
+{% block style%}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_games.css') }}" />
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+{% endblock %}
+
+
+{% block content %}
+<section class="game-section">
+    <div class="game-card">
+        <!-- 1) Description first -->
+        <div class="game-description">
+            <h3 class="game-title">{% block game_title %}{% endblock %}</h3>
+            <p class="game-text">
+                {% block game_description %}{% endblock %}
+            </p>
+        </div>
+
+        <!-- 2) Game area below -->
+        <div class="game-display">
+            {% block game_content %}{% endblock %}
+        </div>
+    </div>
+</section>
+{% endblock %}
