@@ -3,7 +3,8 @@ import string
 from flask import Flask, render_template, request, jsonify, g, session, redirect
 from flask_session import Session
 import psycopg2
-from . import mot_en_folie
+import mot_en_folie
+from base_de_donnees import BaseDeDonnees
 import json
 from pathlib import Path
 
@@ -29,9 +30,7 @@ VALID_WORDS = {
     "année", "main", "tête", "jambe", "bras", "pied", "ventre",
     "yeux", "nez", "bouche", "oreille", "santé", "maladie", "médecin"
 }
- # TODO replace with the data base of words
-mots_wordle = ["salut", "carte", "pomme", "sapin", "essai", "croix", "mange", "baise", "porno"]
-
+ 
 app.config["SECRET_KEY"] = "Mon-bide-est-remplit-de-joie"
 app.config["SESSION_TYPE"] = "filesystem"
 
@@ -68,7 +67,9 @@ def word_definition():
 @app.route('/word_frenzy')
 def word_frenzy():
     if not session.get("word_frenzy"):
-        solution = mot_en_folie.obtenir_mot_pour_jouer(mots_wordle)
+        bd = BaseDeDonnees()
+        mots_cinq_caracteres = bd.obtenir_mots_cinq_caracteres()
+        solution = mot_en_folie.obtenir_mot_pour_jouer(mots_cinq_caracteres)
 
         session["word_frenzy"] = {
             "solution": solution,
