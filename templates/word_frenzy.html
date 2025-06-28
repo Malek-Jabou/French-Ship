@@ -1,0 +1,71 @@
+{% extends "game_layout.html" %}
+
+{% block page_title %}Word Frenzy{% endblock %}
+
+{% block style %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_mot_en_folie.css') }}" />
+{% endblock %}
+
+{% block script %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/mot_en_folie.js') }}" defer></script>
+{% endblock %}
+
+{% block game_title %}Word Frenzy{% endblock %}
+
+{% block game_description %}
+Word Frenzy is a five-letter word puzzle that tests your deductive skills in six 
+guesses: enter a valid word, then use the color-coded feedback (green for correct 
+letter &amp; position, yellow for correct letter wrong position) to zero in on the 
+hidden answer. With a new challenge each day and sharable results, Word Frenzy combines 
+strategy, logic, and a touch of luck—can you solve it in fewer tries than your friends?
+{% endblock %}
+
+{% block game_content %} 
+<div class="dessus-grille">
+
+    <span id="msg-err-mot-invalide">You cannot continue a game that has been finished or
+        send words with an invalid format (alphabetical words of 5 letters only)
+    </span>
+
+</div>
+
+<div class="grille">
+
+    <div class="conteneur-gauche">
+
+    </div>
+
+    <div class="conteneur-centre">
+        {% for ligne in range(6) %}
+            <div class="ligne-grille">
+                {% for colonne in range(5) %}
+                    <input type="text" spellcheck="false" class="colonne-ligne" disabled>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="conteneur-droite">
+
+        <div id="statistiques">
+
+            <span id="msg-fin-partie">Results of the game</span>
+
+            <span id="msg-resultat"></span>
+
+            <button type="button" id="bouton-rejouer-stats" class="bouton-stats" onclick="rejouerPartie()">Replay</button>
+
+            <button type="button" id="fermer-stats" class="bouton-stats" onclick="fermerMsgFinPartie()">Close</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="dessous-grille">
+    <button type="button" id="bouton-rejouer" class="bouton-stats" onclick="rejouerPartie()">Replay</button>
+</div>
+{% endblock %}         
