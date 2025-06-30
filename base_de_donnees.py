@@ -208,7 +208,3 @@ class BaseDeDonnees:
 
     def obtenir_liste_mot(self):
         return 0  # TODO
-
-
-bd = BaseDeDonnees()
-print(bd.obtenir_apercu_mots_recherche('j'))
