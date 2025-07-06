@@ -192,19 +192,30 @@ def suggest():
 
 @app.route('/research')
 def research():
-    q = request.args.get('q', '').strip().lower()
+    q      = request.args.get('q', '').strip().lower()
+    offset = int(request.args.get('offset', 0))
+    limit  = 10
+
     results = []
+    has_more = False
+
     if q:
-        results = [
-          item for item in WORDS
-          if item['mot'].lower().startswith(q)
+        bd = BaseDeDonnees()
+        all_apercus = bd.obtenir_apercu_mots()
+        filtered = [
+            (m, t) for m, t in all_apercus
+            if m.lower().startswith(q)
         ]
-    return render_template('recherche.html', query=q, results=results)
+        total = len(filtered)
+        page = filtered[offset:offset + limit]
+        results = [{"mot": m, "type_mot": t} for m, t in page]
+        has_more = (offset + limit) < total
 
-
-@app.route("/research", methods=["POST"])
-def research_post():
-    query = request.form.get("query") # TODO complete
+    return render_template('recherche.html',
+                           query=q,
+                           results=results,
+                           offset=offset,
+                           has_more=has_more)
 
 
 #@app.errorhandler(400)
