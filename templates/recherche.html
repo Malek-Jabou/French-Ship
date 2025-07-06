@@ -11,10 +11,10 @@
 <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 {% endblock %}
 
-{% block content%}
+{% block content %}
 <main class="page-search-page">
   <div class="page-search-container">
-    <form class="search-wrapper page-search-form" method="get" action="/research">
+    <form class="search-wrapper page-search-form" method="get" action="{{ url_for('research') }}">
       <input
               type="text"
               name="q"
@@ -37,7 +37,7 @@
       {% for item in results %}
       <div class="page-search-result-item">
         <h2 class="page-search-result-word">
-          <a href="{{ url_for('word_definition') }}?word={{ item.mot }}">
+          <a href="{{ url_for('word_definition') }}?word={{ item.mot }}&type={{ item.type_mot }}">
             {{ item.mot }}
           </a>
         </h2>
@@ -46,6 +46,17 @@
         </p>
       </div>
       {% endfor %}
+
+      {% if has_more %}
+      <form method="get" action="{{ url_for('research') }}" class="show-more-form">
+        <input type="hidden" name="q"      value="{{ query }}" />
+        <input type="hidden" name="offset" value="{{ offset + 10 }}" />
+        <button type="submit" class="show-more-button">
+          Show more
+        </button>
+      </form>
+      {% endif %}
+
       {% else %}
       <p>No results found for « {{ query }} ».</p>
       {% endif %}
