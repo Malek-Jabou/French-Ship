@@ -158,18 +158,24 @@ def submit_wordle_try():
 
 @app.route('/word_definition')
 def word_definition():
-    word = request.args.get('word', '').strip()
+    mot = request.args.get('word', '').strip()
+    type_mot = request.args.get('type', '').strip()
 
-    # cherche le mot dans la liste
-    definition_obj = next(
-        (item for item in WORDS if item['mot'].lower() == word.lower()),
-        None
-    )
+    if not mot or not type_mot:
+        return render_template(
+            'word_definition.html',
+            word=mot,
+            type_mot = type_mot,
+            definition_obj=None
+        )
 
+    bd = BaseDeDonnees()
+    mot_obj = bd.obtenir_mot(mot, type_mot)
     return render_template(
         'word_definition.html',
-        word=word,
-        definition_obj=definition_obj or {}
+        word=mot,
+        type_mot = type_mot,
+        definition_obj=mot_obj
     )
 
 @app.route('/research')
