@@ -178,6 +178,18 @@ def word_definition():
         definition_obj=mot_obj
     )
 
+@app.route('/suggest')
+def suggest():
+    bd = BaseDeDonnees()
+    q = request.args.get('q', '').strip().lower()
+    if not q:
+        return jsonify([])
+
+    results = bd.obtenir_apercu_mots_recherche(q)
+    suggestions = [{"mot": m, "type_mot": t} for m, t in results]
+    return jsonify(suggestions)
+
+
 @app.route('/research')
 def research():
     q = request.args.get('q', '').strip().lower()
