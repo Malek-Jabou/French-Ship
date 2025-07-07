@@ -83,6 +83,18 @@ def make_fake_lists():
             created_at=now - timedelta(days=10)
         ),
     ]
+@app.route('/listes_data')
+def listes_data():
+    """
+    JSON endpoint returning all lists (id & title only)
+    for your external autocomplete script.
+    """
+    data = [
+        {"id": lst.id, "title": lst.title}
+        for lst in make_fake_lists()
+    ]
+    return jsonify(data)
+
 @app.route('/word_definition')
 def word_definition():
     word = request.args.get('word', '').strip()
