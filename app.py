@@ -2,6 +2,8 @@ import random
 import string
 from flask import Flask, render_template, request, jsonify, g, session, redirect
 from flask_session import Session
+from types import SimpleNamespace
+from datetime import datetime, timedelta
 import psycopg2
 from . import mot_en_folie
 import json
@@ -49,6 +51,38 @@ def letter_rush():
 def crossword():
     return render_template("crossword.html")
 
+def make_fake_lists():
+    """
+    Returns a list of SimpleNamespace objects for stubbed lists,
+    each with: id, title, item_count, likes, creator, created_at.
+    """
+    now = datetime.now()
+    return [
+        SimpleNamespace(
+            id=1,
+            title="Liste de vocabulaire",
+            item_count=12,
+            likes=8,
+            creator="alice",
+            created_at=now - timedelta(days=1)
+        ),
+        SimpleNamespace(
+            id=2,
+            title="Expressions courantes",
+            item_count=5,
+            likes=15,
+            creator="bob",
+            created_at=now - timedelta(days=5)
+        ),
+        SimpleNamespace(
+            id=3,
+            title="Verbes irréguliers",
+            item_count=0,
+            likes=0,
+            creator="carol",
+            created_at=now - timedelta(days=10)
+        ),
+    ]
 @app.route('/word_definition')
 def word_definition():
     word = request.args.get('word', '').strip()
