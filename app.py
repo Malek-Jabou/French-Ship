@@ -83,6 +83,30 @@ def make_fake_lists():
             created_at=now - timedelta(days=10)
         ),
     ]
+
+@app.route('/tableau_listes')
+def tableau_listes():
+    # tab par defaut ouverte
+    tab = request.args.get('tab', 'personal')
+
+    # Les tabulations a ajouter (changer pour preferes? Maybe dont even need)
+    counts = {
+        'contributed': 4,
+        'starred':     2,
+        'personal':    3,
+        'member':      5,
+        'inactive':    1
+    }
+
+    lists_for_tab = make_fake_lists()
+
+    return render_template(
+        'tableau_listes.html',
+        active_tab=tab,
+        counts=counts,
+        lists=lists_for_tab
+    )
+
 @app.route('/listes_data')
 def listes_data():
     """
