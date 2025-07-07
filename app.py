@@ -119,6 +119,13 @@ def listes_data():
     ]
     return jsonify(data)
 
+@app.route('/liste/<int:list_id>')
+def liste(list_id):
+    """
+    Detail stub for a single list.
+    """
+    return f"Page de détails pour la liste #{list_id}"
+
 @app.route('/word_definition')
 def word_definition():
     word = request.args.get('word', '').strip()
