@@ -3,7 +3,8 @@ import string
 from flask import Flask, render_template, request, jsonify, g, session, redirect
 from flask_session import Session
 import psycopg2
-from . import mot_en_folie
+import mot_en_folie
+from base_de_donnees import BaseDeDonnees
 import json
 from pathlib import Path
 
@@ -13,25 +14,7 @@ app = Flask(__name__)
 DATA_PATH = Path(__file__).parent / 'static' / 'test' / 'fake_bd.json'
 with open(DATA_PATH, encoding='utf-8') as f:
     WORDS = json.load(f)
-
-VALID_WORDS = {
-    "pomme", "banane", "chat", "chien", "oiseau", "voiture", "maison",
-    "école", "livre", "stylo", "fenêtre", "porte", "table", "chaise",
-    "fromage", "pain", "eau", "lait", "café", "thé", "ville", "village",
-    "route", "train", "avion", "vélo", "fleur", "arbre", "jardin",
-    "soleil", "lune", "étoile", "ciel", "nuage", "pluie", "neige",
-    "montagne", "rivière", "mer", "océan", "ordinateur", "clavier",
-    "souris", "écran", "portable", "téléphone", "musique", "chanson",
-    "amour", "joie", "peur", "colère", "travail", "étude", "jeu",
-    "famille", "ami", "enfant", "homme", "femme", "bébé", "professeur",
-    "élève", "langue", "français", "anglais", "heure", "minute",
-    "seconde", "matin", "soir", "nuit", "jour", "semaine", "mois",
-    "année", "main", "tête", "jambe", "bras", "pied", "ventre",
-    "yeux", "nez", "bouche", "oreille", "santé", "maladie", "médecin"
-}
- # TODO replace with the data base of words
-mots_wordle = ["salut", "carte", "pomme", "sapin", "essai", "croix", "mange", "baise", "porno"]
-
+ 
 app.config["SECRET_KEY"] = "Mon-bide-est-remplit-de-joie"
 app.config["SESSION_TYPE"] = "filesystem"
 
@@ -45,30 +28,51 @@ def home():
 def letter_rush():
     return render_template("5_letter_rush.html")
 
+@app.route('/submit_words', methods=['POST'])
+def submit_words():
+    bd = BaseDeDonnees()
+    liste_mots_autorises = bd.obtenir_mots()
+
+    data = request.get_json()
+    mot_recus = data.get('words', [])
+    mots_valides = []
+    lettres_imposees = data.get('letters', [])
+
+
+    for w in mot_recus:
+        w_clean = w.strip().lower()
+        if w_clean not in liste_mots_autorises:
+            continue
+        lettres_utilisees = set(w_clean) & set(lettres_imposees)
+        if len(lettres_utilisees) >= 3:
+            mots_valides.append(w_clean)
+
+    nb_mot = len(mots_valides)
+
+    print("Reçus:", mot_recus)
+    print("Lettres imposées:", lettres_imposees)
+
+    print("Valid words found:", mots_valides)
+    return jsonify({
+        'message': f"You submitted {nb_mot} valid word(s)!",
+        'valid_words': mots_valides
+    })
+
+@app.route('/get_letters', methods=['GET'])
+def get_letters():
+    letters = random.sample(string.ascii_lowercase, 5)
+    return jsonify({'letters': letters})
+
 @app.route("/crossword")
 def crossword():
     return render_template("crossword.html")
 
-@app.route('/word_definition')
-def word_definition():
-    word = request.args.get('word', '').strip()
-
-    # cherche le mot dans la liste
-    definition_obj = next(
-        (item for item in WORDS if item['mot'].lower() == word.lower()),
-        None
-    )
-
-    return render_template(
-        'word_definition.html',
-        word=word,
-        definition_obj=definition_obj or {}
-    )
-
 @app.route('/word_frenzy')
 def word_frenzy():
     if not session.get("word_frenzy"):
-        solution = mot_en_folie.obtenir_mot_pour_jouer(mots_wordle)
+        bd = BaseDeDonnees()
+        mots_cinq_caracteres = bd.obtenir_mots_cinq_caracteres()
+        solution = mot_en_folie.obtenir_mot_pour_jouer(mots_cinq_caracteres)
 
         session["word_frenzy"] = {
             "solution": solution,
@@ -112,7 +116,6 @@ def get_wordle_solution():
         "solution": session_jeu.get("solution")
     })
 
-
 @app.route('/word_frenzy/submit_try', methods=['POST'])
 def submit_wordle_try():
 
@@ -153,75 +156,71 @@ def submit_wordle_try():
     else:
         return jsonify({})
 
+@app.route('/word_definition')
+def word_definition():
+    mot = request.args.get('word', '').strip()
+    type_mot = request.args.get('type', '').strip()
+
+    if not mot or not type_mot:
+        return render_template(
+            'word_definition.html',
+            word=mot,
+            type_mot = type_mot,
+            definition_obj=None
+        )
+
+    bd = BaseDeDonnees()
+    mot_obj = bd.obtenir_mot(mot, type_mot)
+    return render_template(
+        'word_definition.html',
+        word=mot,
+        type_mot = type_mot,
+        definition_obj=mot_obj
+    )
+
+@app.route('/suggest')
+def suggest():
+    bd = BaseDeDonnees()
+    q = request.args.get('q', '').strip().lower()
+    if not q:
+        return jsonify([])
+
+    results = bd.obtenir_apercu_mots_recherche(q)
+    suggestions = [{"mot": m, "type_mot": t} for m, t in results]
+    return jsonify(suggestions)
+
 
 @app.route('/research')
 def research():
-    q = request.args.get('q', '').strip().lower()
+    q      = request.args.get('q', '').strip().lower()
+    offset = int(request.args.get('offset', 0))
+    limit  = 10
+
     results = []
+    has_more = False
+
     if q:
-        results = [
-          item for item in WORDS
-          if item['mot'].lower().startswith(q)
+        bd = BaseDeDonnees()
+        all_apercus = bd.obtenir_apercu_mots()
+        filtered = [
+            (m, t) for m, t in all_apercus
+            if m.lower().startswith(q)
         ]
-    return render_template('recherche.html', query=q, results=results)
+        total = len(filtered)
+        page = filtered[offset:offset + limit]
+        results = [{"mot": m, "type_mot": t} for m, t in page]
+        has_more = (offset + limit) < total
+
+    return render_template('recherche.html',
+                           query=q,
+                           results=results,
+                           offset=offset,
+                           has_more=has_more)
 
 
-@app.route("/research", methods=["POST"])
-def research_post():
-    query = request.form.get("query") # TODO complete
-
-@app.route('/submit_words', methods=['POST'])
-def submit_words():
-    data = request.get_json()
-    mot_recus = data.get('words', [])
-    mots_valides = []
-    lettres_imposees = data.get('letters', [])
-
-
-    for w in mot_recus:
-        w_clean = w.strip().lower()
-        if w_clean not in VALID_WORDS:
-            continue
-        lettres_utilisees = set(w_clean) & set(lettres_imposees)
-        if len(lettres_utilisees) >= 3:
-            mots_valides.append(w_clean)
-
-    nb_mot = len(mots_valides)
-
-    print("Reçus:", mot_recus)
-    print("Lettres imposées:", lettres_imposees)
-
-    print("Valid words found:", mots_valides)
-    return jsonify({
-        'message': f"You submitted {nb_mot} valid word(s)!",
-        'valid_words': mots_valides
-    })
-
-
-@app.route('/get_letters', methods=['GET'])
-def get_letters():
-    letters = random.sample(string.ascii_lowercase, 5)
-    return jsonify({'letters': letters})
-
-
-"""
-def get_db():
-    if 'db' not in g:
-        #g.db = psycopg2.connect(**DB_CONFIG)
-   # return g.db
-
-@app.teardown_appcontext
-def close_db(exception=None):
-    db = g.pop('db', None)
-    if db is not None:
-        db.close()
-
-"""
-
-
-@app.errorhandler(400)
-def bad_request_error(e):
-    return render_template("400.html"), 400
+#@app.errorhandler(400)
+#def bad_request_error(e):
+#    return render_template("400.html"), 400
 
 @app.errorhandler(404)
 def not_found_error(e):

@@ -115,6 +115,23 @@ class BaseDeDonnees:
         self.deconnecter()
         return [[mot[0], mot[1]] for mot in donnees]
 
+    def obtenir_apercu_mots_recherche(self,  mot):
+        """
+        Retourne une liste d'au maximum 10 éléments
+        contenant [mot, type_mot] des mots de la base de données
+        """
+        requete = (
+            "SELECT mot_francais, type_mot from "
+            "mots where mot_francais like %s LIMIT 10"
+            )
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        pattern = mot + '%'
+        curseur.execute(requete, (pattern, ))
+        donnees = curseur.fetchall()
+        self.deconnecter()
+        return [[mot[0], mot[1]] for mot in donnees]
+
     def obtenir_mots_cinq_caracteres(self):
         """
         Retourne une liste des mots à 5 caractères
@@ -190,4 +207,4 @@ class BaseDeDonnees:
         return construire_profil(donnees)
 
     def obtenir_liste_mot(self):
-        return 0 # TODO
+        return 0  # TODO
