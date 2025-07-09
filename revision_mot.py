@@ -1,6 +1,6 @@
 
 
-class Revision:
+class RevisionMot:
     MIN_INTERVALLE_REVISION = 1
 
     MIN_FACTEUR_AISANCE = 1.3
@@ -9,7 +9,8 @@ class Revision:
     MIN_QUALITE_REPONSE = 0
     MAX_QUALITE_REPONSE = 3
 
-    def __init__(self, facteur_aisance = 2.5, intervalle_revision = MIN_INTERVALLE_REVISION):
+    def __init__(self, obj_mot, facteur_aisance = 2.5, intervalle_revision = MIN_INTERVALLE_REVISION):
+        self.obj_mot = obj_mot
         self.intervalle_revision = max(0.0, intervalle_revision)
         self.facteur_aisance = max(self.MIN_FACTEUR_AISANCE, min(self.MAX_FACTEUR_AISANCE, facteur_aisance))
         
@@ -38,52 +39,3 @@ class Revision:
         nouveau_facteur = round(nouveau_facteur, 2)
         nouvelle_intervalle = round(nouvelle_intervalle, 2)
         return nouveau_facteur, nouvelle_intervalle
-        
-
-revision = Revision()
-
-print("2.5 1.0 jours / initial")
-
-nouveau_facteur1, nouvelle_intervalle1 = revision.obtenir_nouvelle_intervalle(3)
-print(str(nouveau_facteur1) + " " + str(nouvelle_intervalle1) + " jours / facile")
-revision = Revision(nouveau_facteur1, nouvelle_intervalle1)
-
-
-nouveau_facteur1, nouvelle_intervalle1 = revision.obtenir_nouvelle_intervalle(3)
-print(str(nouveau_facteur1) + " " + str(nouvelle_intervalle1) + " jours / facile")
-revision = Revision(nouveau_facteur1, nouvelle_intervalle1)
-
-
-nouveau_facteur1, nouvelle_intervalle1 = revision.obtenir_nouvelle_intervalle(3)
-print(str(nouveau_facteur1) + " " + str(nouvelle_intervalle1) + " jours / facile")
-revision = Revision(nouveau_facteur1, nouvelle_intervalle1)
-
-
-nouveau_facteur1, nouvelle_intervalle1 = revision.obtenir_nouvelle_intervalle(1)
-print(str(nouveau_facteur1) + " " + str(nouvelle_intervalle1) + " jours / difficile")
-revision = Revision(nouveau_facteur1, nouvelle_intervalle1)
-
-
-nouveau_facteur1, nouvelle_intervalle1 = revision.obtenir_nouvelle_intervalle(1)
-print(str(nouveau_facteur1) + " " + str(nouvelle_intervalle1) + " jours / difficile")
-revision = Revision(nouveau_facteur1, nouvelle_intervalle1)
-
-nouveau_facteur1, nouvelle_intervalle1 = revision.obtenir_nouvelle_intervalle(1)
-print(str(nouveau_facteur1) + " " + str(nouvelle_intervalle1) + " jours / difficile")
-revision = Revision(nouveau_facteur1, nouvelle_intervalle1)
-
-nouveau_facteur1, nouvelle_intervalle1 = revision.obtenir_nouvelle_intervalle(1)
-print(str(nouveau_facteur1) + " " + str(nouvelle_intervalle1) + " jours / difficile")
-revision = Revision(nouveau_facteur1, nouvelle_intervalle1)
-
-nouveau_facteur1, nouvelle_intervalle1 = revision.obtenir_nouvelle_intervalle(2)
-print(str(nouveau_facteur1) + " " + str(nouvelle_intervalle1) + " jours / moyen")
-revision = Revision(nouveau_facteur1, nouvelle_intervalle1)
-
-nouveau_facteur1, nouvelle_intervalle1 = revision.obtenir_nouvelle_intervalle(2)
-print(str(nouveau_facteur1) + " " + str(nouvelle_intervalle1) + " jours / moyen")
-revision = Revision(nouveau_facteur1, nouvelle_intervalle1)
-
-nouveau_facteur1, nouvelle_intervalle1 = revision.obtenir_nouvelle_intervalle(0)
-print(str(nouveau_facteur1) + " " + str(nouvelle_intervalle1) + " jours / oublié")
-revision = Revision(nouveau_facteur1, nouvelle_intervalle1)
