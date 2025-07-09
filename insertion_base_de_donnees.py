@@ -152,6 +152,21 @@ def creer_table():
             FOREIGN KEY (id_liste) references listes_de_mots(id_liste) ON DELETE CASCADE
         );
     """)
+
+    curseur.execute("""
+        CREATE TABLE revision_mots (
+            id_utilisateur integer not null,
+            mot_francais varchar(50) not null,
+            type_mot varchar(10) not null,
+            facteur_aisance real not null,
+            intervalle_revision real not null,
+            date_prochaine_revision timestamp not null,
+            PRIMARY KEY (id_utilisateur, mot_francais, type_mot),
+            FOREIGN KEY (id_utilisateur) references utilisateurs(id_utilisateur) ON DELETE CASCADE,
+            FOREIGN KEY (mot_francais, type_mot) REFERENCES mots(mot_francais, type_mot) ON DELETE CASCADE
+        );            
+    """)
+
     connection.commit()
     print("-- Insertion des tables --> OK")
     bd.deconnecter()
