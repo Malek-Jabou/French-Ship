@@ -283,3 +283,26 @@ class BaseDeDonnees:
 
         finally:
             self.deconnecter()
+
+    def supprimer_mot_liste(self, mot, type_mot, id_liste):
+        """
+        Retirer le mot d'une liste de mot
+        """
+        requete =  (
+            """
+            DELETE FROM mots_listes
+            WHERE id_liste = %s AND type_mot = %s AND mot_francais = %s;
+            """
+        )
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (id_liste, type_mot, mot))
+            self.connection.commit()
+            return True
+
+        except Exception as e:
+            self.connection.rollback()
+            return False
+        finally:
+            self.deconnecter()
