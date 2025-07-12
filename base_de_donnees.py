@@ -258,3 +258,28 @@ class BaseDeDonnees:
         self.connection.commit()
         self.deconnecter()
         return True
+
+    def ajouter_mot_liste(self, mot, type_mot, id_liste):
+        """
+        Ajoute un mot a une liste de mots
+        Retourne True si l'operation à réussit
+        """
+        requete = (
+            """
+            INSERT INTO mots_listes (mot_francais, type_mot, id_liste)
+            VALUES (%s, %s, %s);
+            """
+        )
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (mot, type_mot, id_liste))
+            self.connection.commit()
+            return True
+
+        except Exception as e:
+            self.connection.rollback()
+            return False
+
+        finally:
+            self.deconnecter()
