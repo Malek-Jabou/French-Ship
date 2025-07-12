@@ -1,4 +1,5 @@
 from mot import Mot
+from base_de_donnee import BaseDeDonnee
 
 
 class ListeMot:
