@@ -213,10 +213,10 @@ class BaseDeDonnees:
         """
         requete = (
             """
-            SELECT lm.id_liste, lm.title
+            SELECT lm.id_liste, lm.titre
             FROM listes_de_mots lm
             JOIN listes_utilisateur lu ON lm.id_liste = lu.id_liste
-            WHERE lu.id_user = %s
+            WHERE lu.id_utilisateur = %s
             """
         )
         self.obtenir_connection()
@@ -224,7 +224,7 @@ class BaseDeDonnees:
         curseur.execute(requete, (id_utilisateur, ))
         donnees = curseur.fetchall()
         self.deconnecter()
-        return [ListeMot(title, []) for (_id, title) in resultats]
+        return [ListeMot(id, titre, []) for (id, titre) in donnees]
 
     def creer_liste_mots(self, id_utilisateur, titre):
         """
@@ -259,9 +259,40 @@ class BaseDeDonnees:
         self.deconnecter()
         return True
 
+    def supprimer_liste_mots(self, id_utilisateur, id_liste):
+        """
+        Supprimer la liste de mot de la base de donnée
+        return True si la suppression a reussit, faux sinon
+        """
+        try:
+            requete = (
+                """
+                DELETE FROM listes_utilisateur
+                WHERE id_utilisateur = %s AND id_liste = %s;
+                """
+            )
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (id_utilisateur, id_liste))
+            requete = (
+                """
+                DELETE FROM listes_de_mots
+                WHERE id_liste = %s;
+                """
+            )
+
+            curseur.execute(requete, (id_liste, ))
+        except Exception as e:
+            self.connection.rollback()
+            return False
+
+        self.connection.commit()
+        self.deconnecter()
+        return True
+
     def ajouter_mot_liste(self, mot, type_mot, id_liste):
         """
-        Ajoute un mot a une liste de mots
+        Ajoute un mot a une liste de mots s'il est present dans la base de donnée
         Retourne True si l'operation à réussit
         """
         requete = (
@@ -288,7 +319,7 @@ class BaseDeDonnees:
         """
         Retirer le mot d'une liste de mot
         """
-        requete =  (
+        requete = (
             """
             DELETE FROM mots_listes
             WHERE id_liste = %s AND type_mot = %s AND mot_francais = %s;
