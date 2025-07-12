@@ -42,7 +42,7 @@ def creer_table():
 
     curseur.execute("""
         CREATE TABLE listes_de_mots (
-            id_liste integer not null,
+            id_liste SERIAL not null,
             titre varchar(50),
             PRIMARY KEY (id_liste)
         );
