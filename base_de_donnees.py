@@ -1,5 +1,6 @@
 import psycopg2
 from mot import Mot
+from liste_mot import ListeMot
 
 
 def construire_mot(donnees):
@@ -206,5 +207,21 @@ class BaseDeDonnees:
         self.deconnecter()
         return construire_profil(donnees)
 
-    def obtenir_liste_mot(self):
-        return 0  # TODO
+    def obtenir_liste_mot_utilisateur(self, id_utilisateur):
+        """
+        Retourne les listes de mots qu'un utilisateur possède
+        """
+        requete = (
+            """
+            SELECT lm.id_liste, lm.title
+            FROM listes_de_mots lm
+            JOIN listes_utilisateur lu ON lm.id_liste = lu.id_liste
+            WHERE lu.id_user = %s
+            """
+        )
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(requete, (id_utilisateur, ))
+        donnees = curseur.fetchall()
+        self.deconnecter()
+        return [ListeMot(title, []) for (_id, title) in resultats]
