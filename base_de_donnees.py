@@ -225,3 +225,36 @@ class BaseDeDonnees:
         donnees = curseur.fetchall()
         self.deconnecter()
         return [ListeMot(title, []) for (_id, title) in resultats]
+
+    def creer_liste_mots(self, id_utilisateur, titre):
+        """
+        Creer une nouvelle liste de mot dans la base de donnée
+        return True si l'insertition a reussit, faux sinon
+        """
+        try:
+            requete = (
+                """
+                INSERT INTO listes_de_mots (titre)
+                VALUES (%s)
+                RETURNING id_liste;
+                """
+            )
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (titre, ))
+            id_liste = curseur.fetchone()[0]
+            requete = (
+                """
+                INSERT INTO listes_utilisateur (id_utilisateur, id_liste)
+                VALUES (%s, %s);
+                """
+            )
+
+            curseur.execute(requete, (id_utilisateur, id_liste))
+        except Exception as e:
+            self.connection.rollback()
+            return False
+
+        self.connection.commit()
+        self.deconnecter()
+        return True
