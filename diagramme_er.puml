@@ -22,7 +22,7 @@ entity "listes_utilisateur" as lu {
 }
 
 entity "listes_de_mots" as l {
-  * id_liste : integer <<PK>>
+  * id_liste : SERIAL <<PK>>
   * titre : varchar(50)
 }
 
