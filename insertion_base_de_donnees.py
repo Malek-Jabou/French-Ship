@@ -12,7 +12,7 @@
 from extracteur_mots import obtenir_ensemble_mots
 from extracteur_phrases import ajouter_exemples_phrases
 from base_de_donnees import BaseDeDonnees
-
+from mot import Mot
 
 def creer_table():
     bd = BaseDeDonnees()
@@ -309,7 +309,16 @@ def script_sql(ensemble_mots):
     bd.deconnecter()
 
 
-def creer_liste_mot_test(id_utilisateur)
+def creer_liste_mot_test(id_utilisateur):
+    b = BaseDeDonnees()
+    id_liste = b.creer_liste_mots(id_utilisateur, "test")
+    mots = [Mot(zygote, noun, None, None, None),
+            Mot(sport, noun, None, None, None),
+            Mot(éventail, noun, None, None, None)]
+    for mot in mots:
+        c = BaseDeDonnees()
+        if (not c.ajouter_mot_liste(mot.mot, mot.type_mot, id_liste)):
+            print(f"Erreur lors de ajout du mot {mot.mot} dans la liste test")
 
 
 def ajouter_utilisateur_test():
