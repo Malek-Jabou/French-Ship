@@ -309,15 +309,21 @@ def script_sql(ensemble_mots):
     bd.deconnecter()
 
 
+def creer_liste_mot_test(id_utilisateur)
+
+
 def ajouter_utilisateur_test():
     b = BaseDeDonnees()
-    id_user = b.ajouter_utilisateur("test", "test@test.test", "test")
-    if id_user != -1:
+    id_test = b.ajouter_utilisateur("test", "test@test.test", "test")
+    if id_test != -1:
         p = Profil("Nom", "Prenom", "Pays", "/images/profil/test.png",
                    "Ici est placé une magnifique biographie.")
         c = BaseDeDonnees()
-        c.ajouter_profil(p)
-
+        c.ajouter_profil(id_test, p)
+        creer_liste_mot_test(id_test)
+    else:
+        print("Erreur lors de l'ajout du profil test")
+        exit(1)
 
 def main():
     ensemble_mots = obtenir_ensemble_mots("kaikki.org-dictionary-French.json")
