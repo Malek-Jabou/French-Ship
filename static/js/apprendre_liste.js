@@ -27,6 +27,7 @@ async function demarrerApprentissage(idListe) {
                 derriereCarte.style.display = 'flex';
 
             } else if ((caractere === 'ArrowRight' || caractere === ' ') && indiceCarte < reponseMots.length) {
+                ajouterMotPourRevision(reponseMots[indiceCarte]);
                 indiceCarte++;
                 barreProgression.style.width = ((indiceCarte) / reponseMots.length * 100) + "%";
                 barreProgression.innerText = (((indiceCarte) / reponseMots.length * 100)).toFixed(1) + "%";
@@ -57,4 +58,16 @@ function convertirTabVersChaine(tabChaines) {
     }
     console.log(chaineResultante);
     return chaineResultante.substring(0, chaineResultante.length - 2);
+}
+
+async function ajouterMotPourRevision(reponseMot) {
+    const reponseSoumission = await fetch("/list/learn/submit_new_word_learned", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(reponseMot),
+    })
+
+    return reponseSoumission;
 }
