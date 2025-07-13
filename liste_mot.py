@@ -1,5 +1,4 @@
 from mot import Mot
-from base_de_donnee import BaseDeDonnee
 
 
 class ListeMot:
@@ -18,6 +17,7 @@ class ListeMot:
         return f'{self.title}:\n{str_mots}'
 
     def ajouter_mot(self, mot):
+        from base_de_donnees import BaseDeDonnees
         bd = BaseDeDonnee()
         if (bd.ajouter_mot_liste(mot.mot, mot.type_mot, self.id)):
             self.mots.append(mot)
@@ -25,6 +25,7 @@ class ListeMot:
         return False
 
     def retirer_mot(self, mot):
+        from base_de_donnees import BaseDeDonnees
         bd = BaseDeDonnee()
         if bd.supprimer_mot_liste(mot.mot, mot.type_mot, self.id):
             self.mots.remove(mot)
