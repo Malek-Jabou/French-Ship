@@ -337,3 +337,48 @@ class BaseDeDonnees:
             return False
         finally:
             self.deconnecter()
+
+    def ajouter_utilisateur(self, nom_utilisateur, email, mot_passe):
+        """
+        Ajoute un utilisateur a la base de données. Retourne le id créé ou bien
+        -1 en cas d'échec
+        """
+        requete = (
+            """
+            INSERT INTO utilisateurs (nom_utilisateur, email, mot_passe)
+            VALUES (%s, %s, %s) RETURNING id_utilisateur;
+            """
+        )
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (nom_utilisateur, email, mot_passe))
+            id_utilisateur = curseur.fetchone()[0]
+            self.connection.commit()
+            return id_utilisateur
+
+        except Exception as e:
+            self.connection.rollback()
+            return -1
+        finally:
+            self.deconnecter()
+
+    def ajouter_profil(self, profil):
+        requete = (
+            """
+            INSERT INTO profil (id_utilisateur, nom, prenom, pays, photo, biographie)
+            VALUES ( %s, %s, %s, %s, %s, %s);
+            """
+        )
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (id_utilisateur, nom, prenom, pays, photo, biographie))
+            self.connection.commit()
+            return True
+
+        except Exception as e:
+            self.connection.rollback()
+            return False
+        finally:
+            self.deconnecter()

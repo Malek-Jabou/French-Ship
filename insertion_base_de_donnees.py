@@ -20,7 +20,7 @@ def creer_table():
     curseur = connection.cursor()
     curseur.execute("""
         CREATE TABLE utilisateurs (
-            id_utilisateur integer not null,
+            id_utilisateur SERIAL not null,
             nom_utilisateur varchar(50) not null unique,
             email varchar(50) not null unique,
             mot_passe varchar(50) not null,
@@ -309,10 +309,26 @@ def script_sql(ensemble_mots):
     bd.deconnecter()
 
 
+def ajouter_user_test():
+    b = BaseDeDonnees()
+    id_user = b.ajouter_utilisateur("test", "test@test.test", "test")
+    if id_user != -1:
+        p = Profil()
+        c = BaseDeDonnees()
+        c.ajouter_profil(p)
+
+    """
+                INSERT INTO profil (id_utilisateur, nom, prenom, pays, photo, biographie)
+            VALUES ( 1, 'Nom', 'Prenom','Pays', '/images/profils/test.png',
+                     'Ici est placé une magnifique biographie.'
+                   );
+    """
+
 def main():
     ensemble_mots = obtenir_ensemble_mots("kaikki.org-dictionary-French.json")
     ajouter_exemples_phrases("fra_sentences.tsv", ensemble_mots)
     script_sql(ensemble_mots)
+    ajouter_user_test()
 
 
 main()

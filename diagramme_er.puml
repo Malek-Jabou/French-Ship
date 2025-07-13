@@ -1,7 +1,7 @@
 @startuml
 
 entity "utilisateurs" as u {
-  * id_utilisateur : integer <<PK>>
+  * id_utilisateur : SERIAL <<PK>>
   * nom_utilisateur : varchar(50) <<PK>>
   * email : varchar(50) <<PK>>
   * mot_passe : varchar(50)
@@ -102,25 +102,25 @@ m ||--o{ me: a pour exemple
 
 entity "phrase_exemples" {
   +id_phrase_exemple : SERIAL <<PK>>
-  phrase : TEXT
+  phrase : text
 }
 
 entity "elements_phrase" {
   +id_element : SERIAL <<PK>>
-  id_phrase_exemple : INTEGER <<FK>>
-  position : INTEGER
+  id_phrase_exemple : integer <<FK>>
+  position : integer
 }
 
 entity "choix_phrases" {
   +id_choix : SERIAL <<PK>>
-  id_element : INTEGER <<FK>>
-  choix : TEXT
+  id_element : integer <<FK>>
+  choix : text
 }
 
 entity "reponses_phrases" {
   +id_reponse : SERIAL <<PK>>
-  id_element : INTEGER <<FK>>
-  reponse : TEXT
+  id_element : integer <<FK>>
+  reponse : text
 }
 
 phrase_exemples ||--o{ elements_phrase : contient
