@@ -44,8 +44,11 @@ def creer_table():
     curseur.execute("""
         CREATE TABLE listes_de_mots (
             id_liste SERIAL not null,
+            id_utilisateur integer NOT NULL,
             titre varchar(50),
-            PRIMARY KEY (id_liste)
+            PRIMARY KEY (id_liste),
+            FOREIGN KEY (id_utilisateur) REFERENCES utilisateurs(id_utilisateur) ON DELETE CASCADE,
+            UNIQUE (id_utilisateur, titre)
         );
     """)
 
