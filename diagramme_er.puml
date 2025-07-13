@@ -16,13 +16,9 @@ entity "profil" as p {
   * biographie : varchar (255)
 }
 
-entity "listes_utilisateur" as lu {
-  * id_utilisateur : integer <<PK>> <<FK>>
-  * id_liste : integer <<PK>> <<FK>>
-}
-
 entity "listes_de_mots" as l {
   * id_liste : SERIAL <<PK>>
+  * id_utilisateur: integer <<FK>>
   * titre : varchar(50)
 }
 
@@ -82,8 +78,7 @@ entity "mots_liste" as ml {
 }
 
 
-u ||--o{ lu: possède
-l ||--|{ lu: appartient
+u ||--o{ l: possède
 m ||--o{ ml: est contenu
 ml }o--|| l : contient
 u ||--|| p : dispose
