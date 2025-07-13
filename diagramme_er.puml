@@ -96,26 +96,26 @@ e ||--o{ me: est l'exemple de
 m ||--o{ me: a pour exemple
 
 entity "phrase_exemples" {
-  +id_phrase_exemple : SERIAL <<PK>>
-  phrase : text
+  * id_phrase_exemple : SERIAL <<PK>>
+  * phrase : text
 }
 
 entity "elements_phrase" {
-  +id_element : SERIAL <<PK>>
-  id_phrase_exemple : integer <<FK>>
-  position : integer
+  * id_element : SERIAL <<PK>>
+  * id_phrase_exemple : integer <<FK>>
+  * position : integer
 }
 
 entity "choix_phrases" {
-  +id_choix : SERIAL <<PK>>
-  id_element : integer <<FK>>
-  choix : text
+  *id_choix : SERIAL <<PK>>
+  * id_element : integer <<FK>>
+  * choix : text
 }
 
 entity "reponses_phrases" {
-  +id_reponse : SERIAL <<PK>>
-  id_element : integer <<FK>>
-  reponse : text
+  * id_reponse : SERIAL <<PK>>
+  * id_element : integer <<FK>>
+  * reponse : text
 }
 
 phrase_exemples ||--o{ elements_phrase : contient
