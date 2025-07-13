@@ -100,4 +100,33 @@ m ||--o{ ma: a pour antonyme
 e ||--o{ me: est l'exemple de
 m ||--o{ me: a pour exemple
 
+entity "phrase_exemples" {
+  +id_phrase_exemple : SERIAL <<PK>>
+  phrase : TEXT
+}
+
+entity "elements_phrase" {
+  +id_element : SERIAL <<PK>>
+  id_phrase_exemple : INTEGER <<FK>>
+  position : INTEGER
+}
+
+entity "choix_phrases" {
+  +id_choix : SERIAL <<PK>>
+  id_element : INTEGER <<FK>>
+  choix : TEXT
+}
+
+entity "reponses_phrases" {
+  +id_reponse : SERIAL <<PK>>
+  id_element : INTEGER <<FK>>
+  reponse : TEXT
+}
+
+phrase_exemples ||--o{ elements_phrase : contient
+elements_phrase ||--o{ choix_phrases : possède
+elements_phrase ||--o{ reponses_phrases : possède
+
+
+
 @enduml
