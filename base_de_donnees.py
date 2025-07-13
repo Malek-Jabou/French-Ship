@@ -229,7 +229,7 @@ class BaseDeDonnees:
     def creer_liste_mots(self, id_utilisateur, titre):
         """
         Creer une nouvelle liste de mot dans la base de donnée
-        return True si l'insertition a reussit, faux sinon
+        return le id de la liste si l'insertition a reussit, -1 sinon
         """
         try:
             requete = (
@@ -253,11 +253,11 @@ class BaseDeDonnees:
             curseur.execute(requete, (id_utilisateur, id_liste))
         except Exception as e:
             self.connection.rollback()
-            return False
+            return -1
 
         self.connection.commit()
         self.deconnecter()
-        return True
+        return id_liste
 
     def supprimer_liste_mots(self, id_utilisateur, id_liste):
         """
@@ -292,7 +292,7 @@ class BaseDeDonnees:
 
     def ajouter_mot_liste(self, mot, type_mot, id_liste):
         """
-        Ajoute un mot a une liste de mots s'il est present dans la base de donnée
+        Ajoute un mot a une liste de mots s'il est present dans la base de données
         Retourne True si l'operation à réussit
         """
         requete = (
@@ -309,6 +309,7 @@ class BaseDeDonnees:
             return True
 
         except Exception as e:
+            print(f"[ERREUR] Impossible d'ajouter le mot '{mot}' ({type_mot}) à la liste {id_liste} : {e}")
             self.connection.rollback()
             return False
 
