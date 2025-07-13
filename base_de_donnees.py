@@ -263,7 +263,7 @@ class BaseDeDonnees:
             )
             self.obtenir_connection()
             curseur = self.connection.cursor()
-            curseur.execute(requete, (id_utilsateur, titre, ))
+            curseur.execute(requete, (id_utilisateur, titre, ))
             id_liste = curseur.fetchone()[0]
 
         except Exception as e:
