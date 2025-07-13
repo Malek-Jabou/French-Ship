@@ -17,3 +17,13 @@ class Mot:
     
     def __str__(self):
         return f'{self.mot}|{self.type_mot}|{self.traductions}|{self.synonymes}|{self.antonymes}'
+    
+    def convertir_vers_dictionnaire(self):
+        return {
+            "mot": self.mot,
+            "type_mot": self.type_mot,
+            "traductions": list(self.traductions),
+            "synonymes": list(self.synonymes),
+            "antonymes": list(self.antonymes),
+            "exemples_phrase": list(self.exemples_phrase)
+        }
