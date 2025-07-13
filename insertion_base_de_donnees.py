@@ -334,6 +334,7 @@ def ajouter_utilisateur_test():
         print("Erreur lors de l'ajout du profil test")
         exit(1)
 
+
 def main():
     ensemble_mots = obtenir_ensemble_mots("kaikki.org-dictionary-French.json")
     ajouter_exemples_phrases("fra_sentences.tsv", ensemble_mots)
