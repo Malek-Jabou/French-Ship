@@ -5,6 +5,8 @@ from flask_session import Session
 import psycopg2
 import mot_en_folie
 from base_de_donnees import BaseDeDonnees
+from mot import Mot
+from revision_mot import RevisionMot
 import json
 from pathlib import Path
 
@@ -216,6 +218,64 @@ def research():
                            results=results,
                            offset=offset,
                            has_more=has_more)
+
+@app.route('/login')
+def login():
+
+    session["authentification"] = {
+        "id_utilisateur": 1,
+        "authentifie": True
+    }
+
+    return app.redirect('/')
+
+@app.route('/list/<int:id_liste>/learn')
+def learn_list(id_liste):
+
+    authentification = session.get("authentification")
+
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    
+    return render_template('list_learning.html', id_liste=id_liste)
+
+@app.route('/list/<int:id_liste>/data')
+def get_list_data(id_liste):
+
+    bd = BaseDeDonnees()
+    liste_mots = []
+    liste_mots.append(bd.obtenir_mot("manger", "verb"))
+    liste_mots.append(bd.obtenir_mot("boire", "verb"))
+    liste_mots.append(bd.obtenir_mot("avancer", "verb"))
+    return jsonify([mot.convertir_vers_dictionnaire() for mot in liste_mots])
+
+@app.route('/list/learn/submit_new_word_learned', methods=['POST'])
+def submit_new_word_learned():
+
+    authentification = session.get("authentification")
+
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+
+    donnees_mot_appris = request.get_json()
+
+    bd = BaseDeDonnees()
+
+    if donnees_mot_appris:
+        mot_recu = Mot(
+            donnees_mot_appris["mot"], donnees_mot_appris["type_mot"],
+            set(donnees_mot_appris["traductions"]), set(donnees_mot_appris["synonymes"]),
+            set(donnees_mot_appris["antonymes"]), set(donnees_mot_appris["exemples_phrase"])
+        )
+
+        nouveau_mot_revision = RevisionMot(mot_recu)
+        bd.ajouter_mot_pour_revision(authentification.get("id_utilisateur"), nouveau_mot_revision)
+
+        return jsonify({"status": "ok"})
+    
+    return jsonify({})
+
+
 
 
 #@app.errorhandler(400)

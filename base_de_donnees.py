@@ -1,7 +1,7 @@
 import psycopg2
 from mot import Mot
+from datetime import datetime, timedelta
 from liste_mot import ListeMot
-
 
 def construire_mot(donnees):
     """
@@ -77,8 +77,8 @@ class BaseDeDonnees:
         if self.connection is None:
             self.connection = psycopg2.connect(
                 database="Test_french_ship",
-                user="Nicolas",
-                password="Nicolas",
+                user="Malek",
+                password="Malek",
                 host="127.0.0.1",
                 port=5432
             )
@@ -90,6 +90,7 @@ class BaseDeDonnees:
         """
         if self.connection is not None:
             self.connection.close()
+            self.connection = None
 
     def obtenir_mots(self):
         """
@@ -206,6 +207,28 @@ class BaseDeDonnees:
         donnees = curseur.fetchall()
         self.deconnecter()
         return construire_profil(donnees)
+    
+    def ajouter_mot_pour_revision(self, id_utilisateur, revision_mot):
+
+        requete = ("""
+            INSERT INTO revision_mots VALUES (%s, %s, %s, %s, %s, %s)
+            ON CONFLICT (id_utilisateur, mot_francais, type_mot)
+            DO NOTHING
+        """)
+    
+        date_prochaine_revision = datetime.now() + timedelta(days=revision_mot.intervalle_revision)
+        timestamp_prochaine_revision = date_prochaine_revision.strftime('%Y-%m-%d %H:%M:%S')
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(
+            requete, 
+            (id_utilisateur, revision_mot.obj_mot.mot, 
+            revision_mot.obj_mot.type_mot, revision_mot.facteur_aisance,
+            revision_mot.intervalle_revision, timestamp_prochaine_revision)
+        )
+        
+        self.connection.commit()
+        self.deconnecter()
 
     def obtenir_liste_mot_utilisateur(self, id_utilisateur):
         """
