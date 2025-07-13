@@ -13,6 +13,7 @@ from extracteur_mots import obtenir_ensemble_mots
 from extracteur_phrases import ajouter_exemples_phrases
 from base_de_donnees import BaseDeDonnees
 from mot import Mot
+from profil import Profil
 
 def creer_table():
     bd = BaseDeDonnees()
@@ -312,23 +313,29 @@ def script_sql(ensemble_mots):
 def creer_liste_mot_test(id_utilisateur):
     b = BaseDeDonnees()
     id_liste = b.creer_liste_mots(id_utilisateur, "test")
-    mots = [Mot(zygote, noun, None, None, None),
-            Mot(sport, noun, None, None, None),
-            Mot(éventail, noun, None, None, None)]
+    mots = [Mot('zygote', 'noun', None, None, None),
+            Mot('sport', 'noun', None, None, None),
+            Mot('éventail', 'noun', None, None, None)]
     for mot in mots:
         c = BaseDeDonnees()
         if (not c.ajouter_mot_liste(mot.mot, mot.type_mot, id_liste)):
             print(f"Erreur lors de ajout du mot {mot.mot} dans la liste test")
+        else:
+            print(f'-- Ajout du mot {mot.mot} dans la liste test -- OK')
 
 
 def ajouter_utilisateur_test():
     b = BaseDeDonnees()
     id_test = b.ajouter_utilisateur("test", "test@test.test", "test")
+    print(id_test)
     if id_test != -1:
+        print("-- Ajout du l'utilisateur test -- OK")
+
         p = Profil("Nom", "Prenom", "Pays", "/images/profil/test.png",
                    "Ici est placé une magnifique biographie.")
         c = BaseDeDonnees()
         c.ajouter_profil(id_test, p)
+        print("-- Création du profil test -- OK")
         creer_liste_mot_test(id_test)
     else:
         print("Erreur lors de l'ajout du profil test")
