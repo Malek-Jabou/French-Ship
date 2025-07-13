@@ -363,7 +363,7 @@ class BaseDeDonnees:
         finally:
             self.deconnecter()
 
-    def ajouter_profil(self, profil):
+    def ajouter_profil(self, id, profil):
         requete = (
             """
             INSERT INTO profil (id_utilisateur, nom, prenom, pays, photo, biographie)
@@ -373,7 +373,9 @@ class BaseDeDonnees:
         try:
             self.obtenir_connection()
             curseur = self.connection.cursor()
-            curseur.execute(requete, (id_utilisateur, nom, prenom, pays, photo, biographie))
+            curseur.execute(requete, (id, profil.nom, profil.prenom,
+                            profil.pays, profil.chemin_photo,
+                            profil.biographie))
             self.connection.commit()
             return True
 
