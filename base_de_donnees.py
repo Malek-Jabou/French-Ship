@@ -213,10 +213,9 @@ class BaseDeDonnees:
         """
         requete = (
             """
-            SELECT lm.id_liste, lm.titre
-            FROM listes_de_mots lm
-            JOIN listes_utilisateur lu ON lm.id_liste = lu.id_liste
-            WHERE lu.id_utilisateur = %s
+            SELECT id_liste, titre
+            FROM listes_de_mots
+            WHERE id_utilisateur = %s
             """
         )
         self.obtenir_connection()
@@ -234,23 +233,16 @@ class BaseDeDonnees:
         try:
             requete = (
                 """
-                INSERT INTO listes_de_mots (titre)
-                VALUES (%s)
+                INSERT INTO listes_de_mots (id_utilisateur, titre)
+                VALUES (%s, %s)
                 RETURNING id_liste;
                 """
             )
             self.obtenir_connection()
             curseur = self.connection.cursor()
-            curseur.execute(requete, (titre, ))
+            curseur.execute(requete, (id_utilsateur, titre, ))
             id_liste = curseur.fetchone()[0]
-            requete = (
-                """
-                INSERT INTO listes_utilisateur (id_utilisateur, id_liste)
-                VALUES (%s, %s);
-                """
-            )
 
-            curseur.execute(requete, (id_utilisateur, id_liste))
         except Exception as e:
             self.connection.rollback()
             return -1
@@ -267,21 +259,14 @@ class BaseDeDonnees:
         try:
             requete = (
                 """
-                DELETE FROM listes_utilisateur
+                DELETE FROM listes_de_mots
                 WHERE id_utilisateur = %s AND id_liste = %s;
                 """
             )
             self.obtenir_connection()
             curseur = self.connection.cursor()
             curseur.execute(requete, (id_utilisateur, id_liste))
-            requete = (
-                """
-                DELETE FROM listes_de_mots
-                WHERE id_liste = %s;
-                """
-            )
 
-            curseur.execute(requete, (id_liste, ))
         except Exception as e:
             self.connection.rollback()
             return False
