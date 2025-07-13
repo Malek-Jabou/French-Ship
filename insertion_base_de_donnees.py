@@ -148,16 +148,6 @@ def creer_table():
     """)
 
     curseur.execute("""
-        CREATE TABLE listes_utilisateur (
-            id_utilisateur integer not null,
-            id_liste integer not null,
-            PRIMARY KEY (id_utilisateur, id_liste),
-            FOREIGN KEY (id_utilisateur) references utilisateurs(id_utilisateur) ON DELETE CASCADE,
-            FOREIGN KEY (id_liste) references listes_de_mots(id_liste) ON DELETE CASCADE
-        );
-    """)
-
-    curseur.execute("""
         CREATE TABLE phrase_exemples (
             id_phrase_exemple SERIAL,
             phrase TEXT NOT NULL,
