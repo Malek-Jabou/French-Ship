@@ -91,6 +91,7 @@ class BaseDeDonnees:
         """
         if self.connection is not None:
             self.connection.close()
+            self.connection = None
 
     def obtenir_mots(self):
         """
