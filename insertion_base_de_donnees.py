@@ -309,26 +309,21 @@ def script_sql(ensemble_mots):
     bd.deconnecter()
 
 
-def ajouter_user_test():
+def ajouter_utilisateur_test():
     b = BaseDeDonnees()
     id_user = b.ajouter_utilisateur("test", "test@test.test", "test")
     if id_user != -1:
-        p = Profil()
+        p = Profil("Nom", "Prenom", "Pays", "/images/profil/test.png",
+                   "Ici est placé une magnifique biographie.")
         c = BaseDeDonnees()
         c.ajouter_profil(p)
 
-    """
-                INSERT INTO profil (id_utilisateur, nom, prenom, pays, photo, biographie)
-            VALUES ( 1, 'Nom', 'Prenom','Pays', '/images/profils/test.png',
-                     'Ici est placé une magnifique biographie.'
-                   );
-    """
 
 def main():
     ensemble_mots = obtenir_ensemble_mots("kaikki.org-dictionary-French.json")
     ajouter_exemples_phrases("fra_sentences.tsv", ensemble_mots)
     script_sql(ensemble_mots)
-    ajouter_user_test()
+    ajouter_utilisateur_test()
 
 
 main()
