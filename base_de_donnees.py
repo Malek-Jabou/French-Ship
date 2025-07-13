@@ -213,10 +213,9 @@ class BaseDeDonnees:
         """
         requete = (
             """
-            SELECT lm.id_liste, lm.titre
-            FROM listes_de_mots lm
-            JOIN listes_utilisateur lu ON lm.id_liste = lu.id_liste
-            WHERE lu.id_utilisateur = %s
+            SELECT id_liste, titre
+            FROM listes_de_mots
+            WHERE id_utilisateur = %s
             """
         )
         self.obtenir_connection()
@@ -229,35 +228,28 @@ class BaseDeDonnees:
     def creer_liste_mots(self, id_utilisateur, titre):
         """
         Creer une nouvelle liste de mot dans la base de donnée
-        return True si l'insertition a reussit, faux sinon
+        return le id de la liste si l'insertition a reussit, -1 sinon
         """
         try:
             requete = (
                 """
-                INSERT INTO listes_de_mots (titre)
-                VALUES (%s)
+                INSERT INTO listes_de_mots (id_utilisateur, titre)
+                VALUES (%s, %s)
                 RETURNING id_liste;
                 """
             )
             self.obtenir_connection()
             curseur = self.connection.cursor()
-            curseur.execute(requete, (titre, ))
+            curseur.execute(requete, (id_utilsateur, titre, ))
             id_liste = curseur.fetchone()[0]
-            requete = (
-                """
-                INSERT INTO listes_utilisateur (id_utilisateur, id_liste)
-                VALUES (%s, %s);
-                """
-            )
 
-            curseur.execute(requete, (id_utilisateur, id_liste))
         except Exception as e:
             self.connection.rollback()
-            return False
+            return -1
 
         self.connection.commit()
         self.deconnecter()
-        return True
+        return id_liste
 
     def supprimer_liste_mots(self, id_utilisateur, id_liste):
         """
@@ -267,21 +259,14 @@ class BaseDeDonnees:
         try:
             requete = (
                 """
-                DELETE FROM listes_utilisateur
+                DELETE FROM listes_de_mots
                 WHERE id_utilisateur = %s AND id_liste = %s;
                 """
             )
             self.obtenir_connection()
             curseur = self.connection.cursor()
             curseur.execute(requete, (id_utilisateur, id_liste))
-            requete = (
-                """
-                DELETE FROM listes_de_mots
-                WHERE id_liste = %s;
-                """
-            )
 
-            curseur.execute(requete, (id_liste, ))
         except Exception as e:
             self.connection.rollback()
             return False
@@ -292,7 +277,7 @@ class BaseDeDonnees:
 
     def ajouter_mot_liste(self, mot, type_mot, id_liste):
         """
-        Ajoute un mot a une liste de mots s'il est present dans la base de donnée
+        Ajoute un mot a une liste de mots s'il est present dans la base de données
         Retourne True si l'operation à réussit
         """
         requete = (
@@ -309,6 +294,7 @@ class BaseDeDonnees:
             return True
 
         except Exception as e:
+            print(f"[ERREUR] Impossible d'ajouter le mot '{mot}' ({type_mot}) à la liste {id_liste} : {e}")
             self.connection.rollback()
             return False
 
@@ -329,6 +315,53 @@ class BaseDeDonnees:
             self.obtenir_connection()
             curseur = self.connection.cursor()
             curseur.execute(requete, (id_liste, type_mot, mot))
+            self.connection.commit()
+            return True
+
+        except Exception as e:
+            self.connection.rollback()
+            return False
+        finally:
+            self.deconnecter()
+
+    def ajouter_utilisateur(self, nom_utilisateur, email, mot_passe):
+        """
+        Ajoute un utilisateur a la base de données. Retourne le id créé ou bien
+        -1 en cas d'échec
+        """
+        requete = (
+            """
+            INSERT INTO utilisateurs (nom_utilisateur, email, mot_passe)
+            VALUES (%s, %s, %s) RETURNING id_utilisateur;
+            """
+        )
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (nom_utilisateur, email, mot_passe))
+            id_utilisateur = curseur.fetchone()[0]
+            self.connection.commit()
+            return id_utilisateur
+
+        except Exception as e:
+            self.connection.rollback()
+            return -1
+        finally:
+            self.deconnecter()
+
+    def ajouter_profil(self, id, profil):
+        requete = (
+            """
+            INSERT INTO profil (id_utilisateur, nom, prenom, pays, photo, biographie)
+            VALUES ( %s, %s, %s, %s, %s, %s);
+            """
+        )
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (id, profil.nom, profil.prenom,
+                            profil.pays, profil.chemin_photo,
+                            profil.biographie))
             self.connection.commit()
             return True
 
