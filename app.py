@@ -235,7 +235,19 @@ def learn_list(id_liste):
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
     
-    return render_template('list_learning.html')
+    return render_template('list_learning.html', id_liste=id_liste)
+
+@app.route('/list/<int:id_liste>/data')
+def get_list_data(id_liste):
+
+    bd = BaseDeDonnees()
+    liste_mots = []
+    liste_mots.append(bd.obtenir_mot("manger", "verb"))
+    liste_mots.append(bd.obtenir_mot("boire", "verb"))
+    liste_mots.append(bd.obtenir_mot("avancer", "verb"))
+    return jsonify([mot.convertir_vers_dictionnaire() for mot in liste_mots])
+
+
 
 
 #@app.errorhandler(400)
