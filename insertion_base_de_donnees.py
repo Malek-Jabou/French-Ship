@@ -152,6 +152,39 @@ def creer_table():
             FOREIGN KEY (id_liste) references listes_de_mots(id_liste) ON DELETE CASCADE
         );
     """)
+
+    curseur.execute("""
+        CREATE TABLE phrase_exemples (
+            id_phrase_exemple SERIAL,
+            phrase TEXT NOT NULL,
+            PRIMARY KEY (id_phrase_exemple)
+        );
+    """)
+
+    curseur.execute("""
+        CREATE TABLE elements_phrase (
+            id_element SERIAL PRIMARY KEY,
+            id_phrase_exemple INTEGER NOT NULL REFERENCES phrase_exemples(id_phrase_exemple),
+            position INTEGER NOT NULL
+        );
+    """)
+
+    curseur.execute("""
+        CREATE TABLE choix_phrases (
+            id_choix SERIAL PRIMARY KEY,
+            id_element INTEGER NOT NULL REFERENCES elements_phrase(id_element),
+            choix TEXT NOT NULL
+        );
+    """)
+
+    curseur.execute("""
+        CREATE TABLE reponses_phrases (
+            id_reponse SERIAL PRIMARY KEY,
+            id_element INTEGER NOT NULL REFERENCES elements_phrase(id_element),
+            reponse TEXT NOT NULL
+        );
+    """)
+
     connection.commit()
     print("-- Insertion des tables --> OK")
     bd.deconnecter()
