@@ -1,6 +1,6 @@
 async function load_questions() {
-  const res = await fetch("/load_sentences");
-  const data = await res.json();
+  const exemples = await fetch("/load_sentences");
+  const data = await exemples.json();
 
   const container = document.getElementById("questions");
   container.innerHTML = "";
@@ -38,7 +38,7 @@ window.onload = load_questions;
         const result = q.querySelector('.result');
 
         if (selected === "") {
-          result.textContent = "Veuillez faire un choix.";
+          result.textContent = "Choose an option.";
           result.style.color = "orange";
         } else if (selected === correct) {
           score++;
