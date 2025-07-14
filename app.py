@@ -258,8 +258,6 @@ def exercices():
 
 @app.route("/load_sentences")
 def load_sentences():
-    print("Type of sentences:", type(sentences))
-    print("Length of sentences:", len(sentences))
     sample_exercices = random.sample(sentences, 5)
     questions = []
     for sentence, choices, correct in sample_exercices:
