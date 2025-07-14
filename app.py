@@ -286,7 +286,9 @@ def get_letters():
 def ajouter_liste_bd():
     donnees = request.get_json()
     nom_liste = donnees.get("nom_liste")
-    id_utilisateur = 1 # session.get("id_utilisateur")
+    id_utilisateur = session.get("authentification")
+    if not id_utilisateur:
+        redirect('/login')
     if not nom_liste:
         return jsonify({
                 "message": "Le nom de la liste est requis.",
