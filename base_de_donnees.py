@@ -298,9 +298,8 @@ class BaseDeDonnees:
             )
             self.obtenir_connection()
             curseur = self.connection.cursor()
-            curseur.execute(requete, (id_utilsateur, titre, ))
+            curseur.execute(requete, (id_utilisateur, titre, ))
             id_liste = curseur.fetchone()[0]
-
         except Exception as e:
             self.connection.rollback()
             return -1
@@ -462,7 +461,3 @@ class BaseDeDonnees:
             return False
         finally:
             self.deconnecter()
-
-b = BaseDeDonnees()
-liste = b.obtenir_liste_complete(1)
-print(liste)
