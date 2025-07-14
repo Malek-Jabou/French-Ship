@@ -269,14 +269,16 @@ class BaseDeDonnees:
         requete = (
             """
             SELECT mot_francais, type_mot
-            FROM mots_liste
+            FROM mots_listes
             WHERE id_liste = %s
             """
         )
+        curseur.execute(requete, (id_liste, ))
         mots_info = curseur.fetchall()
         mots = []
         for mot, type_mot in mots_info:
-            mot_obj = self.obtenir_mot(mot, type_mot)
+            b = BaseDeDonnees()
+            mot_obj = b.obtenir_mot(mot, type_mot)
             if mot_obj:
                 mots.append(mot_obj)
         return ListeMot(id_liste, titre, mots)
@@ -460,3 +462,7 @@ class BaseDeDonnees:
             return False
         finally:
             self.deconnecter()
+
+b = BaseDeDonnees()
+liste = b.obtenir_liste_complete(1)
+print(liste)
