@@ -1,0 +1,66 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}List Learning{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/apprendre_liste.css') }}" />
+{% endblock%}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="espace-apprendre-reviser">
+
+
+    <div id="conteneur-espace-gauche">
+        <div id="conteneur-barre-progression">
+            <div id="etat-barre">0%</div>
+        </div>
+    
+        <div id="carte-memoire">
+    
+            <div id="devant-carte">
+                <h2 id="mot"></h2>
+                <span id="type-mot"></span>
+            </div>
+            
+            <div id="derriere-carte">
+                <hr>
+                <span id="traductions"></span>
+                <span id="synonymes"></span>
+                <span id="antonymes"></span>
+                <div>
+                    <span id="sentence-examples-title">Sentence examples: </span>
+                    <ul id="exemples-phrase"></ul>
+                </div>
+
+                <div class="boutons-qualite-evaluation">
+                    <button type="button" id="bouton-oublie">Forgotten</button>
+                    <button type="button" id="bouton-difficile">Hard</button>
+                    <button type="button" id="bouton-difficile">Medium</button>
+                    <button type="button" id="bouton-difficile">Easy</button>
+                </div>
+                
+            </div>
+
+        </div>
+    </div>
+
+    <div id="conteneur-espace-droit">
+
+        <span>Review completed!</span>
+
+        <div class="boutons-fin-apprentissage">
+            <button type="button" id="bouton-revenir-arriere" onclick="location.replace('/')">Go back</button>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
