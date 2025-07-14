@@ -250,6 +250,37 @@ class BaseDeDonnees:
         self.deconnecter()
         return [ListeMot(id, titre, []) for (id, titre) in donnees]
 
+    def obtenir_liste_complete(self, id_liste):
+        # Get le titre
+        requete = (
+            """
+            SELECT titre
+            FROM listes_de_mots
+            WHERE id_liste = %s
+            """
+        )
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(requete, (id_liste, ))
+        resultat = curseur.fetchone()
+        if not resultat:
+            return None
+        titre = resultat[0]
+        requete = (
+            """
+            SELECT mot_francais, type_mot
+            FROM mots_liste
+            WHERE id_liste = %s
+            """
+        )
+        mots_info = curseur.fetchall()
+        mots = []
+        for mot, type_mot in mots_info:
+            mot_obj = self.obtenir_mot(mot, type_mot)
+            if mot_obj:
+                mots.append(mot_obj)
+        return ListeMot(id_liste, titre, mots)
+
     def creer_liste_mots(self, id_utilisateur, titre):
         """
         Creer une nouvelle liste de mot dans la base de donnée
