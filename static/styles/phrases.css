@@ -1,0 +1,19 @@
+
+    .question {
+      margin-bottom: 20px;
+      margin-left: 20px;
+    }
+    select {
+      padding: 5px;
+      margin: 0 5px;
+    }
+    button {
+      padding: 8px 16px;
+      margin-top: 20px;
+    }
+    .resultat {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+   
