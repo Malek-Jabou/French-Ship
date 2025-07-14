@@ -2,6 +2,7 @@ import psycopg2
 from mot import Mot
 from datetime import datetime, timedelta
 from liste_mot import ListeMot
+from revision_mot import RevisionMot
 
 def construire_mot(donnees):
     """
@@ -230,6 +231,40 @@ class BaseDeDonnees:
         self.connection.commit()
         self.deconnecter()
 
+    def existe_pret_a_reviser(self, id_utilisateur):
+        requete = ("""
+            SELECT EXISTS (
+	            SELECT mot_francais, type_mot, facteur_aisance, intervalle_revision FROM revision_mots 
+                WHERE id_utilisateur = %s and LOCALTIMESTAMP > date_prochaine_revision
+            );
+        """)
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(requete, (id_utilisateur, ))
+        resultat = (curseur.fetchone())[0]
+        self.deconnecter() 
+        return resultat
+
+
+    def obtenir_mots_a_reviser(self, id_utilisateur):
+        requete = ("""
+            SELECT mot_francais, type_mot, facteur_aisance, intervalle_revision FROM revision_mots 
+            WHERE id_utilisateur = %s and LOCALTIMESTAMP > date_prochaine_revision
+        """)
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(requete, (id_utilisateur, ))
+        donnees = curseur.fetchall()
+        self.deconnecter()
+        mots_revision = []
+        for (mot_fr, type_mot, facteur_aisance, intervalle_revision) in donnees:
+            obj_mot = self.obtenir_mot(mot_fr, type_mot)
+            mots_revision.append(RevisionMot(obj_mot, facteur_aisance, intervalle_revision))
+        return mots_revision 
+        
+
+
+
     def obtenir_liste_mot_utilisateur(self, id_utilisateur):
         """
         Retourne les listes de mots qu'un utilisateur possède
@@ -393,3 +428,7 @@ class BaseDeDonnees:
             return False
         finally:
             self.deconnecter()
+
+
+bd = BaseDeDonnees()
+bd.obtenir_mots_a_reviser(1)
