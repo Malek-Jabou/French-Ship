@@ -1,0 +1,28 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}Welcome!{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_tableau_listes.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_ajouter_listes.css') }}" />
+{% endblock%}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/script_ajout_liste.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+<main class="lists-page">
+   <div class="#lists-ajouter-title">
+      <h1 class="lists-title">Create a blank list</h1>
+      <h2 class="lists-sub-title">Create a blank list to store your own words. Have your own way to learn French.</h2>
+   </div>
+   <form>
+      <label for="name">List name:</label><br>
+      <input type="text" id="name" name="fname"><br>
+      <button type="submit" id="bouton-ajouter-liste">Submit</button>
+   </form>
+   <div id="message-resultat"></div>
+</main>
+{% endblock %}
