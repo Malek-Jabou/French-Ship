@@ -17,33 +17,57 @@
 
 <section class="espace-apprendre-reviser">
 
-    <div id="conteneur-barre-progression">
-        <div id="etat-barre">0%</div>
-      </div>
 
-    <div id="carte-memoire">
-
-        <div id="devant-carte">
-            <h2 id="mot"></h2>
-            <span id="type-mot"></span>
+    <div id="conteneur-espace-gauche">
+        <div id="conteneur-barre-progression">
+            <div id="etat-barre">0%</div>
         </div>
-        
-        <div id="derriere-carte">
-            <hr>
-            <span id="traductions"></span>
-            <span id="synonymes"></span>
-            <span id="antonymes"></span>
-            <ul id="exemples-phrase"></ul>
+    
+        <div id="carte-memoire">
+    
+            <div id="devant-carte">
+                <h2 id="mot"></h2>
+                <span id="type-mot"></span>
+            </div>
+            
+            <div id="derriere-carte">
+                <hr>
+                <span id="traductions"></span>
+                <span id="synonymes"></span>
+                <span id="antonymes"></span>
+                <div>
+                    <span id="sentence-examples-title">Sentence examples: </span>
+                    <ul id="exemples-phrase"></ul>
+                </div>
+                
+            </div>
+
         </div>
     </div>
+
+    <div id="conteneur-espace-droit">
+
+        <span>Learning completed! What next?</span>
+
+        <div class="boutons-fin-apprentissage">
+            <button type="button" id="bouton-reapprendre" onclick="location.reload()">Relearn</button>
+
+            <button type="button" id="bouton-revenir-arriere" onclick="location.replace('/')">Go back</button>
+        </div>
+
+
+
+        
+
+    </div>
+
+    
 </section>
 
 
 <script>
-    const idListe = {{ id_liste }};
-
     document.addEventListener("DOMContentLoaded", () => {
-    demarrerApprentissage(idListe);
+        demarrerApprentissage({{ id_liste }});
     });
 </script>
 {% endblock %}
