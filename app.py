@@ -229,7 +229,7 @@ def login():
 
     return app.redirect('/')
 
-@app.route('/list/<int:id_liste>/learn')
+@app.route('/learn/list/<int:id_liste>')
 def learn_list(id_liste):
 
     authentification = session.get("authentification")
@@ -239,7 +239,7 @@ def learn_list(id_liste):
     
     return render_template('list_learning.html', id_liste=id_liste)
 
-@app.route('/list/<int:id_liste>/data')
+@app.route('/list/<int:id_liste>/data', methods=['GET'])
 def get_list_data(id_liste):
 
     authentification = session.get("authentification")
@@ -254,7 +254,7 @@ def get_list_data(id_liste):
     liste_mots.append(bd.obtenir_mot("avancer", "verb"))
     return jsonify([mot.convertir_vers_dictionnaire() for mot in liste_mots])
 
-@app.route('/list/learn/submit_new_word_learned', methods=['POST'])
+@app.route('/learn/list/submit_new_word_learned', methods=['POST'])
 def submit_new_word_learned():
 
     authentification = session.get("authentification")
@@ -279,6 +279,30 @@ def submit_new_word_learned():
         return jsonify({"status": "ok"})
     
     return jsonify({})
+
+@app.route('/learn/review_words_seen')
+def review_words_seen():
+
+    authentification = session.get("authentification")
+
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    
+    return render_template("word_reviews.html")
+    
+@app.route('/learn/review/data', methods=['GET'])
+def get_word_reviews_data():
+
+    authentification = session.get("authentification")
+
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+
+    bd = BaseDeDonnees
+    mots_a_reviser = bd.obtenir_mots_a_reviser(authentification.get("id_utilisateur"))
+
+    return jsonify([revision_mot.convertir_vers_dictionnaire() for revision_mot in mots_a_reviser])
+
 
 
 
