@@ -82,7 +82,7 @@ function ajouterExemplesAListe(listeExemples, exemplesPhrase) {
 }
 
 async function ajouterMotPourRevision(reponseMot) {
-    const reponseSoumission = await fetch("/list/learn/submit_new_word_learned", {
+    const reponseSoumission = await fetch("/learn/list/submit_new_word_learned", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
