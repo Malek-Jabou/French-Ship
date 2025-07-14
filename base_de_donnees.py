@@ -207,7 +207,7 @@ class BaseDeDonnees:
         self.deconnecter()
         return construire_profil(donnees)
 
-    def obtenir_liste_mot_utilisateur(self, id_utilisateur):
+    def obtenir_listes_mot_utilisateur(self, id_utilisateur):
         """
         Retourne les listes de mots qu'un utilisateur possède
         """
