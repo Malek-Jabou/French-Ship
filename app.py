@@ -8,6 +8,7 @@ import psycopg2
 from . import mot_en_folie
 import json
 from pathlib import Path
+from . import base_de_donnees
 
 
 app = Flask(__name__)
@@ -280,6 +281,39 @@ def get_letters():
     letters = random.sample(string.ascii_lowercase, 5)
     return jsonify({'letters': letters})
 
+
+@app.route('/bd/ajouter_liste', methods=['POST'])
+def ajouter_liste_bd():
+    donnees = request.get_json()
+    nom_liste = donnees.get("nom_liste")
+    id_utilisateur = 1 # session.get("id_utilisateur")
+    if not nom_liste:
+        return jsonify({
+                "message": "Le nom de la liste est requis.",
+                "valide": False
+            }), 400
+    bd = base_de_donnees.BaseDeDonnees()
+    resultat = bd.creer_liste_mots(id_utilisateur, nom_liste)
+    if resultat == -2:
+        return jsonify({
+            "message": "Vous avez déjà une liste avec ce nom.",
+            "valide": False
+        }), 409
+    if resultat == -1:
+        return jsonify({
+            "message": "Une erreur est survenue lors de la création de la liste.",
+            "valide": False
+        }), 500
+    return jsonify({
+        "message": f"La liste '{nom_liste}' a été ajoutée avec succès.",
+        "valide": True,
+        "id_liste": resultat
+    }), 200
+
+
+@app.route('/ajouter_liste', methods=['GET'])
+def ajouter_liste():
+    return render_template("ajouter_liste.html")
 
 """
 def get_db():
