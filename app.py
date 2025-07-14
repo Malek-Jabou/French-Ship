@@ -242,6 +242,11 @@ def learn_list(id_liste):
 @app.route('/list/<int:id_liste>/data')
 def get_list_data(id_liste):
 
+    authentification = session.get("authentification")
+
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+
     bd = BaseDeDonnees()
     liste_mots = []
     liste_mots.append(bd.obtenir_mot("manger", "verb"))
