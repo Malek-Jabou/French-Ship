@@ -1,0 +1,28 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}French-ship - supprimer liste{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_tableau_listes.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_ajouter_listes.css') }}" />
+{% endblock%}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+<main class="lists-page">
+   <div class="#lists-ajouter-title">
+      <h1 class="lists-title">Remove {{ liste.title }}?</h1>
+      <h2 class="lists-sub-title">Are you sure you want to proceed? This action is irreversible.</h2>
+   </div>
+   <form action="{{ url_for('supprimer_liste', liste_id=liste.id) }}" method="post">
+      <div class="lists-actions">
+         <button type="submit" id="bouton-retirer-liste">Remove list</button>
+         <a href="{{ url_for('consulter_liste', list_id=liste.id) }}" class="btn btn-secondary">Go back</a>
+      </div>
+   </form>
+   <div id="message-resultat"></div>
+</main>
+{% endblock %}

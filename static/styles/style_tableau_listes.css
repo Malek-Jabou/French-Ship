@@ -1,0 +1,254 @@
+/*--------------------------------------------------
+  HEADER & BUTTONS
+--------------------------------------------------*/
+.lists-page {
+    padding: 3rem 4rem;
+    background: #faf9f7;
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+.lists-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.lists-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.lists-actions a {
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    margin-left: 0.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #0055a4;
+    color: #fff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #004080;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #0055a4;
+    border: 1px solid #0055a4;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(0,85,164,0.1);
+}
+
+.btn-supprimer {
+    background-color: transparent;
+    color: #a40000;
+    border: 1px solid #a40000;
+}
+
+.btn-supprimer:hover {
+    background-color: rgba(0,85,164,0.1);
+}
+
+#title_add_word_header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#title_add_word_header h2{
+    font-size: 1.0rem;
+    margin: 0;
+}
+
+/*--------------------------------------------------
+  SEARCH BAR
+--------------------------------------------------*/
+.lists-searchbar {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #e1e4e8;
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+    gap: 0.5rem;
+}
+
+.lists-searchbar .search-icon,
+.lists-searchbar .search-clear {
+    font-size: 1.2rem;
+    color: #6a737d;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.lists-searchbar .input-filter {
+    flex: 1;
+    border: none;
+    font-size: 1rem;
+    padding: 0.5rem 0;
+}
+
+.lists-searchbar .input-filter:focus {
+    outline: none;
+}
+
+/*--------------------------------------------------
+  SEPARATORS
+--------------------------------------------------*/
+.section-separator,
+.item-separator {
+    border: none;
+    height: 1px;
+    background: #e1e4e8;
+}
+
+/*--------------------------------------------------
+  LIST CONTAINER
+--------------------------------------------------*/
+.project-list {
+    background: #fff;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+/*--------------------------------------------------
+  COLUMN LAYOUT: icon • title/creator • likes • date • actions
+--------------------------------------------------*/
+.project-item {
+    display: grid;
+    grid-template-columns:
+        32px
+        1fr
+        auto
+        auto
+        32px;
+    grid-column-gap: 0.75rem;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    transition: background-color 0.2s;
+}
+
+.project-item:hover {
+    background-color: #f6f8fa;
+}
+
+/*--------------------------------------------------
+  ICON (folder initial)
+--------------------------------------------------*/
+.folder-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background-color: #eef0f7;
+    color: #4a4f69;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 4px;
+}
+
+/*--------------------------------------------------
+  TITLE & CREATOR
+--------------------------------------------------*/
+.project-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.project-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #31353f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.project-creator {
+    font-size: 0.85rem;
+    color: #6a737d;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 0.2rem;
+}
+
+/*--------------------------------------------------
+  LIKES COLUMN
+--------------------------------------------------*/
+.project-likes {
+    font-size: 0.85rem;
+    color: #6a737d;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/*--------------------------------------------------
+  DATE COLUMN
+--------------------------------------------------*/
+.project-date {
+    font-size: 0.85rem;
+    color: #6a737d;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/*--------------------------------------------------
+  ACTIONS MENU
+--------------------------------------------------*/
+.project-actions {
+    display: flex;
+    justify-content: flex-end;
+    text-align: center;
+    color: #6a737d;
+    cursor: pointer;
+}
+
+/*--------------------------------------------------
+  EMPTY STATE
+--------------------------------------------------*/
+.empty-state {
+    padding: 2rem;
+    text-align: center;
+}
+
+.empty-state p {
+    margin-bottom: 1rem;
+    color: #555;
+}
+
+/*--------------------------------------------------
+  Apercu liste de mot
+--------------------------------------------------*/
+.liste-mot-apercu {
+    display: flex;
+}
+
+.liste-mot-apercu p {
+    font-size: 0.85rem;
+    color: #6a737d;
+    white-space: nowrap;
+    margin: 0;
+}
+
+.utiliter-checkbox p {
+    margin: 0;
+}

@@ -317,9 +317,10 @@ def script_sql(ensemble_mots):
     bd.deconnecter()
 
 
-def creer_liste_mot_test(id_utilisateur):
+def creer_liste_mot_test(id_test):
     b = BaseDeDonnees()
-    id_liste = b.creer_liste_mots(id_utilisateur, "test")
+    id_liste = b.creer_liste_mots(id_test, "test")
+    print(id_liste)
     mots = [Mot('zygote', 'noun', None, None, None),
             Mot('sport', 'noun', None, None, None),
             Mot('éventail', 'noun', None, None, None)]
