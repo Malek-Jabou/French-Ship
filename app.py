@@ -387,15 +387,15 @@ def consulter_liste(list_id):
 
 
 @app.route('/gerer_liste/<int:liste_id>', methods=['GET'])
-def consulter_liste(list_id):
+def gerer_liste(liste_id):
     #if not session.get('authentification'):
     #   return redirect('/login')
     id_utilisateur = 1
     bd = base_de_donnees.BaseDeDonnees()
     listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
-    if possede_liste(listes_utilisateur, id_utilisateur, list_id):
+    if possede_liste(listes_utilisateur, id_utilisateur, liste_id):
         b = base_de_donnees.BaseDeDonnees()
-        liste = b.obtenir_liste_complete(list_id)
+        liste = b.obtenir_liste_complete(liste_id)
         return render_template('gerer_liste.html', liste=liste)
     else:
         chaine = f'La liste demandée ne vous appartient pas'
@@ -403,21 +403,31 @@ def consulter_liste(list_id):
         return redirect('/tableau_listes')
 
 
-@app.route('/supprimer_liste/<int:liste_id>', methods=['GET'])
-def consulter_liste(list_id):
+@app.route('/supprimer_liste/<int:liste_id>', methods=['GET', 'POST'])
+def supprimer_liste(liste_id):
     #if not session.get('authentification'):
     #   return redirect('/login')
     id_utilisateur = 1
     bd = base_de_donnees.BaseDeDonnees()
     listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
-    if possede_liste(listes_utilisateur, id_utilisateur, list_id):
-        b = base_de_donnees.BaseDeDonnees()
-        liste = b.obtenir_liste_complete(list_id)
-        return render_template('supprimer_liste.html', liste=liste)
-    else:
+    if not possede_liste(listes_utilisateur, id_utilisateur, liste_id):
         chaine = f'La liste demandée ne vous appartient pas'
         flash(chaine)
         return redirect('/tableau_listes')
+
+    b = base_de_donnees.BaseDeDonnees()
+    if request.method == 'POST':
+        chaine = ""
+        if b.supprimer_liste_mots(id_utilisateur, liste_id):
+            chaine = f'La liste a bien été supprimée'
+        else:
+            chaine = f'Une erreur est survenue lors de la suppression de la liste de mot'
+        flash(chaine)
+        return redirect('/tableau_listes')
+    else: # get
+        liste = b.obtenir_liste_complete(liste_id)
+        return render_template('supprimer_liste.html', liste=liste)
+
 
 
 """
