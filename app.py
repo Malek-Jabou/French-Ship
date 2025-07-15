@@ -355,6 +355,10 @@ def traiter_ajout_mot(mot, type_mot):
     flash(chaine, "success")
     return redirect('/tableau_listes')
 
+@app.route('/consulter_liste/<int:list_id>', methods=['GET'])
+def consulter_liste(list_id):
+    return redirect('/tableau_listes')
+
 """
 def get_db():
     if 'db' not in g:
