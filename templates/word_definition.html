@@ -62,5 +62,8 @@
         </p>
         {% endif %}
     </div>
+    <div class="btn-add-list">
+        <a href="{{ url_for('ajouter_mot_liste', mot=(word|urlencode), type_mot=(definition_obj.type_mot|urlencode)) }}" class="ajouter_liste"> Add to a list </a>
+    </div>
 </main>
 {% endblock %}
