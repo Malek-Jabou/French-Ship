@@ -51,6 +51,17 @@
     background-color: rgba(0,85,164,0.1);
 }
 
+#title_add_word_header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#title_add_word_header h2{
+    font-size: 1.0rem;
+    margin: 0;
+}
+
 /*--------------------------------------------------
   SEARCH BAR
 --------------------------------------------------*/
