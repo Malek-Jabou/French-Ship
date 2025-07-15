@@ -348,17 +348,20 @@ def possede_liste(listes_utilisateur, id_utilisateur, list_id):
 def traiter_ajout_mot(mot, type_mot):
     #if not session.get('authentification'):
     #   return redirect('/login')
-    # TODO Check si la liste appartient à l'utilisateur
     id_utilisateur = 1
     id_listes = request.form.getlist('id_listes')
-    print(id_listes)
+
     mot = unquote(mot)
     type_mot = unquote(type_mot)
     i = 0
     for id_liste in id_listes:
+        try:
+            id_liste = int(id_liste)
+        except ValueError:
+            continue
         b = base_de_donnees.BaseDeDonnees()
         listes_utilisateur = b.obtenir_listes_mot_utilisateur(id_utilisateur)
-        if not possede_liste(listes_utilisateur, id_utilisateur, list_id):
+        if not possede_liste(listes_utilisateur, id_utilisateur, id_liste):
             continue
         bd = base_de_donnees.BaseDeDonnees()
         if bd.ajouter_mot_liste(mot.lower(), type_mot.lower(), id_liste):
