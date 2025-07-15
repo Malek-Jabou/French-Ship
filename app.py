@@ -431,6 +431,18 @@ def supprimer_liste(liste_id):
         liste = b.obtenir_liste_complete(liste_id)
         return render_template('supprimer_liste.html', liste=liste)
 
+@app.route('/retirer_mots/<int:id_liste>', methods=['POST'])
+def retirer_mots(id_liste):
+    #if not session.get('authentification'):
+    #   return redirect('/login')
+    id_utilisateur = 1
+    for val in request.form.getlist("words"):
+        mot, type = val.split("|")
+        mot = unquote(mot)
+        type = unquote(type)
+        b = base_de_donnees.BaseDeDonnees()
+        b.supprimer_mot_liste(mot, type, id_liste)
+    return redirect(f'/gerer_liste/{id_liste}')
 
 
 """
