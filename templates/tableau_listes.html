@@ -53,17 +53,14 @@
       <!-- 2) Nom du createur a changer (maybe difficulte?) -->
       <div class="project-info">
         <span class="project-title">{{ lst.title }}</span>
-        <span class="project-creator">{{ lst.creator }}</span>
       </div>
 
       <!-- 3) Likes -->
       <div class="project-likes">
-        👍 {{ lst.likes }}
       </div>
 
       <!-- 4) date creation -->
       <div class="project-date">
-        {{ lst.created_at.strftime('%d/%m/%Y') }}
       </div>
 
       <!-- 5) menu -->
@@ -74,9 +71,9 @@
     {% endif %}
     {% endfor %}
     {% else %}
-    <div class="empty-state">
+    <div class="empty-state lists-actions">
       <p>You have no lists added yet...</p>
-      <a href="{{ url_for('new_list') }}" class="btn btn-primary">
+      <a href="{{ url_for('ajouter_liste') }}" class="btn btn-primary">
         Create a list
       </a>
     </div>
