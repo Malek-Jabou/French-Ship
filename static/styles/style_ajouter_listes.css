@@ -1,0 +1,74 @@
+#lists-ajouter-title {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0;
+    align-items: flex-start;
+    flex-direction: column;
+
+}
+
+.lists-sub-title {
+    font-size: 1.0rem;
+}
+
+#bouton-ajouter-liste {
+    background-color: #aa8604;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin-top: 1rem;
+    border-radius: 6px;
+}
+
+#bouton-retirer-liste {
+    background-color: #a40000;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin-top: 1rem;
+    border-radius: 6px;
+}
+
+.message {
+    color: green;
+}
+
+.message-erreur {
+    color: red;
+}
+
+.div-btn-ajouter-listes {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.div-btn-ajouter-listes button {
+    padding: 8px 16px;
+}
+
+#erreur-checkbox {
+    display: flex;
+    justify-content: center;
+    color: #EE1111;
+}
+
+
+.utiliter-checkbox {
+    display: flex;
+    margin: 0 2.5rem;
+    justify-content: flex-end;
+}
+
+.utiliter-checkbox p {
+    font-size: 1rem;
+    font-weight: 600;
+}

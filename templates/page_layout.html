@@ -23,13 +23,15 @@
     <!-- Header -->
     <header id="sticky-header" class="frenchship-header visible">
         <div class="header-inner">
-            <a href="#" class="header-logo">
-                <img src="/static/images/french_ship_letters.png" alt="French Ship Logo">
+            <a href="{{ url_for('home') }}" class="header-logo">
+                <img src="{{ url_for('static', filename='images/french_ship_letters.png') }}"
+                     alt="French Ship Logo">
             </a>
 
             <nav class="header-nav">
-                <a href="{{ url_for('home') }}">Home</a>
-                <a href="#">Community Lists</a>
+                <a href="{{ url_for('tableau_listes') }}">Lists</a>
+                <a href="#">Community</a>
+                <a href="#">Learning</a>
                 <a href="#">Word of the Day</a>
                 <div class="dropdown">
                     <a href="#" class="dropdown-toggle">Games ⌄</a>
@@ -73,7 +75,7 @@
     {% endblock %}
 
     <!-- Footer -->
-    <footer class="corporate-footer"></footer>
+    <footer class="corporate-footer">
 
         <div class="footer-socket-top">
             <div class="footer-social">
