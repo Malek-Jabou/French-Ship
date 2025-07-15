@@ -1,0 +1,62 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}French-ship - gerer liste{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_tableau_listes.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_ajouter_listes.css') }}" />
+
+{% endblock%}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/retirer_mot_liste.js') }}"></script>
+
+{% endblock %}
+{% block content %}
+<main class="lists-page">
+
+   <!-- HEADER -->
+   <div class="lists-header">
+      <h1 class="lists-title">{{ liste.title }}</h1>
+      <div class="lists-actions">
+         <a href="{{ url_for('consulter_liste', list_id=liste.id) }}" class="btn btn-secondary">Back to the list</a>
+         <a href="#" class="btn btn-primary">Change title</a>
+         <a href="{{ url_for('supprimer_liste', liste_id=liste.id) }}" class="btn btn-supprimer">Remove List</a>
+      </div>
+
+   </div>
+
+   <hr class="section-separator"/>
+   <div class="utiliter-checkbox">
+      <p>Check to remove</p>
+   </div>
+   <!-- PROJECT LIST -->
+   <div class="project-list">
+      {% if liste %}
+      <form id="form-retirer-mot-liste" action="{{ url_for('retirer_mots', id_liste=liste.id) }}" onsubmit="return validerChoixMot()" method="post">
+      {% for mot in liste.mots %}
+      <div class="project-item">
+         <div class="project-info">
+            <span class="word-title">{{ mot.mot }}, {{ mot.type_mot}}</span>
+         </div>
+         <!-- 5) menu -->
+         <div class="project-actions">
+            <input type="checkbox" name="mots-selection" value="{{ mot.mot | urlencode }}|{{ mot.type_mot | urlencode }}">
+         </div>
+      </div>
+
+      {% if not loop.last %}
+      <hr class="item-separator"/>
+      {% endif %}
+      {% endfor %}
+      </form>
+      {% endif %}
+   </div>
+   <div class="div-btn-ajouter-listes">
+      <button form="form-retirer-mot-liste" type="submit" class="btn btn-supprimer">Remove selected words</button>
+   </div>
+   <div id="erreur-checkbox"></div>
+</main>
+{% endblock %}

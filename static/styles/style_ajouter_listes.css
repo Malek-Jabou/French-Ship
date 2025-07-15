@@ -23,6 +23,20 @@
     margin-top: 1rem;
     border-radius: 6px;
 }
+
+#bouton-retirer-liste {
+    background-color: #a40000;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin-top: 1rem;
+    border-radius: 6px;
+}
+
 .message {
     color: green;
 }
@@ -45,4 +59,16 @@
     display: flex;
     justify-content: center;
     color: #EE1111;
+}
+
+
+.utiliter-checkbox {
+    display: flex;
+    margin: 0 2.5rem;
+    justify-content: flex-end;
+}
+
+.utiliter-checkbox p {
+    font-size: 1rem;
+    font-weight: 600;
 }

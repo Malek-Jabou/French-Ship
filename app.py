@@ -336,18 +336,33 @@ def ajouter_mot_liste(mot, type_mot):
     resultat = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
     return render_template("ajouter_mot_liste.html", mot=mot, type_mot=type_mot, lists=resultat)
 
+def possede_liste(listes_utilisateur, id_utilisateur, list_id):
+    possede_liste = False
+    for list in listes_utilisateur:
+        if list.id == list_id:
+            possede_liste = True
+            break
+    return possede_liste
+
 @app.route('/traiter_ajout_mot/<mot>/<type_mot>', methods=['POST'])
 def traiter_ajout_mot(mot, type_mot):
     #if not session.get('authentification'):
     #   return redirect('/login')
-    # TODO Check si la liste appartient à l'utilisateur
     id_utilisateur = 1
     id_listes = request.form.getlist('id_listes')
-    print(id_listes)
+
     mot = unquote(mot)
     type_mot = unquote(type_mot)
     i = 0
     for id_liste in id_listes:
+        try:
+            id_liste = int(id_liste)
+        except ValueError:
+            continue
+        b = base_de_donnees.BaseDeDonnees()
+        listes_utilisateur = b.obtenir_listes_mot_utilisateur(id_utilisateur)
+        if not possede_liste(listes_utilisateur, id_utilisateur, id_liste):
+            continue
         bd = base_de_donnees.BaseDeDonnees()
         if bd.ajouter_mot_liste(mot.lower(), type_mot.lower(), id_liste):
             i += 1
@@ -357,7 +372,113 @@ def traiter_ajout_mot(mot, type_mot):
 
 @app.route('/consulter_liste/<int:list_id>', methods=['GET'])
 def consulter_liste(list_id):
-    return redirect('/tableau_listes')
+    #if not session.get('authentification'):
+    #   return redirect('/login')
+    id_utilisateur = 1
+    bd = base_de_donnees.BaseDeDonnees()
+    listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
+
+
+    if possede_liste(listes_utilisateur, id_utilisateur, list_id):
+        b = base_de_donnees.BaseDeDonnees()
+        liste = b.obtenir_liste_complete(list_id)
+        return render_template('consulter_liste.html', liste=liste)
+    else:
+        chaine = f'La liste demandée ne vous appartient pas'
+        flash(chaine)
+        return redirect('/tableau_listes')
+
+
+@app.route('/gerer_liste/<int:liste_id>', methods=['GET'])
+def gerer_liste(liste_id):
+    #if not session.get('authentification'):
+    #   return redirect('/login')
+    id_utilisateur = 1
+    bd = base_de_donnees.BaseDeDonnees()
+    listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
+    if possede_liste(listes_utilisateur, id_utilisateur, liste_id):
+        b = base_de_donnees.BaseDeDonnees()
+        liste = b.obtenir_liste_complete(liste_id)
+        return render_template('gerer_liste.html', liste=liste)
+    else:
+        chaine = f'La liste demandée ne vous appartient pas'
+        flash(chaine)
+        return redirect('/tableau_listes')
+
+
+@app.route('/supprimer_liste/<int:liste_id>', methods=['GET', 'POST'])
+def supprimer_liste(liste_id):
+    #if not session.get('authentification'):
+    #   return redirect('/login')
+    id_utilisateur = 1
+    bd = base_de_donnees.BaseDeDonnees()
+    listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
+    if not possede_liste(listes_utilisateur, id_utilisateur, liste_id):
+        chaine = f'La liste demandée ne vous appartient pas'
+        flash(chaine)
+        return redirect('/tableau_listes')
+
+    b = base_de_donnees.BaseDeDonnees()
+    if request.method == 'POST':
+        chaine = ""
+        if b.supprimer_liste_mots(id_utilisateur, liste_id):
+            chaine = f'La liste a bien été supprimée'
+        else:
+            chaine = f'Une erreur est survenue lors de la suppression de la liste de mot'
+        flash(chaine)
+        return redirect('/tableau_listes')
+    else: # get
+        liste = b.obtenir_liste_complete(liste_id)
+        return render_template('supprimer_liste.html', liste=liste)
+
+
+@app.route('/retirer_mots/<int:id_liste>', methods=['POST'])
+def retirer_mots(id_liste):
+    #if not session.get('authentification'):
+    #   return redirect('/login')
+    id_utilisateur = 1
+    for val in request.form.getlist("mots-selection"):
+        mot, type = val.split("|")
+        mot = unquote(mot)
+        type = unquote(type)
+        b = base_de_donnees.BaseDeDonnees()
+        b.supprimer_mot_liste(mot, type, id_liste)
+    return redirect(f'/gerer_liste/{id_liste}')
+
+
+@app.route('/manager_listes')
+def manager_listes():
+    id_utilisateur = 1 # session.get('authentification')
+    #if id_utilisateur == None:
+    #    return redirect('/login')
+    # tab par defaut ouverte
+    tab = request.args.get('tab', 'personal')
+    b = base_de_donnees.BaseDeDonnees()
+    lists_for_tab = b.obtenir_listes_mot_utilisateur(id_utilisateur)
+    return render_template(
+        'manager_listes.html',
+        lists=lists_for_tab
+    )
+
+
+@app.route('/retirer_listes', methods=['POST'])
+def retirer_listes():
+     #if not session.get('authentification'):
+     #   return redirect('/login')
+     id_utilisateur = 1
+     for id_liste in request.form.getlist("liste-selection"):
+         try:
+            id_liste = int(id_liste)
+         except ValueError:
+            continue
+
+         bd = base_de_donnees.BaseDeDonnees()
+         listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
+         if possede_liste(listes_utilisateur, id_utilisateur, id_liste):
+             b = base_de_donnees.BaseDeDonnees()
+             b.supprimer_liste_mots(id_utilisateur, id_liste)
+     return redirect('/manager_listes')
+
 
 """
 def get_db():
