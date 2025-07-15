@@ -108,9 +108,9 @@ def make_fake_lists():
 
 @app.route('/tableau_listes')
 def tableau_listes():
-    id_utilisateur = 1 # session.get('authentification')
-    #if id_utilisateur == None:
-    #    return redirect('/login')
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
     # tab par defaut ouverte
     tab = request.args.get('tab', 'personal')
 
@@ -408,9 +408,9 @@ def get_letters():
 def ajouter_liste_bd():
     donnees = request.get_json()
     nom_liste = donnees.get("nom_liste")
-    id_utilisateur = session.get("authentification")
-    if not id_utilisateur:
-        redirect('/login')
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
     if not nom_liste:
         return jsonify({
                 "message": "Le nom de la liste est requis.",
@@ -443,9 +443,9 @@ def ajouter_liste():
 
 @app.route('/ajouter_mot_liste/<mot>/<type_mot>', methods=['GET'])
 def ajouter_mot_liste(mot, type_mot):
-    #if not session.get('authentification'):
-    #    return redirect('/login')
-    id_utilisateur = 1
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
     bd = base_de_donnees.BaseDeDonnees()
     mot = unquote(mot)
     type_mot = unquote(type_mot)
@@ -462,9 +462,9 @@ def possede_liste(listes_utilisateur, id_utilisateur, list_id):
 
 @app.route('/traiter_ajout_mot/<mot>/<type_mot>', methods=['POST'])
 def traiter_ajout_mot(mot, type_mot):
-    #if not session.get('authentification'):
-    #   return redirect('/login')
-    id_utilisateur = 1
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
     id_listes = request.form.getlist('id_listes')
 
     mot = unquote(mot)
@@ -488,9 +488,9 @@ def traiter_ajout_mot(mot, type_mot):
 
 @app.route('/consulter_liste/<int:list_id>', methods=['GET'])
 def consulter_liste(list_id):
-    #if not session.get('authentification'):
-    #   return redirect('/login')
-    id_utilisateur = 1
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
     bd = base_de_donnees.BaseDeDonnees()
     listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
 
@@ -507,9 +507,9 @@ def consulter_liste(list_id):
 
 @app.route('/gerer_liste/<int:liste_id>', methods=['GET'])
 def gerer_liste(liste_id):
-    #if not session.get('authentification'):
-    #   return redirect('/login')
-    id_utilisateur = 1
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
     bd = base_de_donnees.BaseDeDonnees()
     listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
     if possede_liste(listes_utilisateur, id_utilisateur, liste_id):
@@ -524,8 +524,9 @@ def gerer_liste(liste_id):
 
 @app.route('/supprimer_liste/<int:liste_id>', methods=['GET', 'POST'])
 def supprimer_liste(liste_id):
-    #if not session.get('authentification'):
-    #   return redirect('/login')
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
     id_utilisateur = 1
     bd = base_de_donnees.BaseDeDonnees()
     listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
@@ -550,9 +551,9 @@ def supprimer_liste(liste_id):
 
 @app.route('/retirer_mots/<int:id_liste>', methods=['POST'])
 def retirer_mots(id_liste):
-    #if not session.get('authentification'):
-    #   return redirect('/login')
-    id_utilisateur = 1
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
     for val in request.form.getlist("mots-selection"):
         mot, type = val.split("|")
         mot = unquote(mot)
@@ -564,10 +565,9 @@ def retirer_mots(id_liste):
 
 @app.route('/manager_listes')
 def manager_listes():
-    id_utilisateur = 1 # session.get('authentification')
-    #if id_utilisateur == None:
-    #    return redirect('/login')
-    # tab par defaut ouverte
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+             return redirect('/login')
+         id_utilisateur = authentification.get("id_utilisateur")
     tab = request.args.get('tab', 'personal')
     b = base_de_donnees.BaseDeDonnees()
     lists_for_tab = b.obtenir_listes_mot_utilisateur(id_utilisateur)
@@ -579,9 +579,9 @@ def manager_listes():
 
 @app.route('/retirer_listes', methods=['POST'])
 def retirer_listes():
-     #if not session.get('authentification'):
-     #   return redirect('/login')
-     id_utilisateur = 1
+     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+         return redirect('/login')
+     id_utilisateur = authentification.get("id_utilisateur")
      for id_liste in request.form.getlist("liste-selection"):
          try:
             id_liste = int(id_liste)
