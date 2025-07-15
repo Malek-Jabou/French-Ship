@@ -29,6 +29,20 @@
     </div>
   </div>
 
+  <!-- Confirmation ajout dans les listes-->
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-messages">
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }}">
+      {{ message }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
   <!-- SEARCH BAR -->
   <div class="lists-searchbar">
     <span class="search-icon">🔍</span>
