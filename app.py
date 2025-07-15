@@ -288,7 +288,10 @@ def review_words_seen():
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
     
-    return render_template("word_reviews.html")
+    bd = BaseDeDonnees()
+    pret_pour_revision = bd.existe_pret_a_reviser(authentification.get("id_utilisateur"))
+    
+    return render_template("word_reviews.html", pret_pour_revision=pret_pour_revision)
     
 @app.route('/learn/review/data', methods=['GET'])
 def get_word_reviews_data():
