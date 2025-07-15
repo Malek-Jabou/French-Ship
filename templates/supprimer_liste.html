@@ -18,7 +18,10 @@
       <h2 class="lists-sub-title">Are you sure you want to proceed? This action is irreversible.</h2>
    </div>
    <form action="{{ url_for('supprimer_liste', liste_id=liste.id) }}" method="post">
-      <button type="submit" id="bouton-retirer-liste">Remove list</button>
+      <div class="lists-actions">
+         <button type="submit" id="bouton-retirer-liste">Remove list</button>
+         <a href="{{ url_for('consulter_liste', list_id=liste.id) }}" class="btn btn-secondary">Go back</a>
+      </div>
    </form>
    <div id="message-resultat"></div>
 </main>
