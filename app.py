@@ -357,7 +357,26 @@ def traiter_ajout_mot(mot, type_mot):
 
 @app.route('/consulter_liste/<int:list_id>', methods=['GET'])
 def consulter_liste(list_id):
-    return redirect('/tableau_listes')
+    #if not session.get('authentification'):
+    #   return redirect('/login')
+    # TODO Check si la liste appartient à l'utilisateur
+    id_utilisateur = 1
+    bd = base_de_donnees.BaseDeDonnees()
+    listes_utilisateur = bd.obtenir_listes_mot_utilisateur()
+    possede_liste = False
+    for list in listes_utilisateur:
+        if list.id == list_id:
+            possede_liste = True
+            break
+
+    if possede_liste:
+        b base_de_donnees.BaseDeDonnees()
+        liste = b.obtenir_liste_complete(list_id)
+        return render_template('consulter_liste.html', liste=liste)
+    else:
+        chaine = f'La liste demandée ne vous appartient pas'
+        flash(chaine)
+        return redirect('/tableau_listes')
 
 """
 def get_db():
