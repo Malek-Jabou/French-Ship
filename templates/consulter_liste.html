@@ -29,19 +29,29 @@
 
    <!-- PROJECT LIST -->
    <div class="project-list">
-      {% if liste %}
+      {% if liste and liste.mots %}
       {% for mot in liste.mots %}
+      <a href="{{ url_for('word_definition', word=mot.mot, type=mot.type_mot) }}">
          <div class="project-item">
-            <div class="project-info">
-               <span class="word-title">{{ mot.mot }}, {{ mot.type_mot}}</span>
+            <div class="liste-mot-apercu">
+                  <p>{{ mot.mot }} </p>
+                  <p>, {{ mot.type_mot }}</p>
             </div>
-            <!-- 5) menu -->
             <div class="project-actions">⋯</div>
          </div>
+      </a>
+
       {% if not loop.last %}
       <hr class="item-separator"/>
       {% endif %}
       {% endfor %}
+      {% else %}
+      <div class="empty-state lists-actions">
+         <p>Your list is empty</p>
+         <a href="{{ url_for('research') }}" class="btn btn-primary">
+            Discover new words to add
+         </a>
+      </div>
       {% endif %}
    </div>
 </main>

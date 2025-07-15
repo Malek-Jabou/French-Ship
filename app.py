@@ -374,23 +374,23 @@ def ajouter_liste_bd():
     id_utilisateur = authentification.get("id_utilisateur")
     if not nom_liste:
         return jsonify({
-                "message": "Le nom de la liste est requis.",
+                "message": "List name is required.",
                 "valide": False
             }), 400
     bd = base_de_donnees.BaseDeDonnees()
     resultat = bd.creer_liste_mots(id_utilisateur, nom_liste)
     if resultat == -2:
         return jsonify({
-            "message": "Vous avez déjà une liste avec ce nom.",
+            "message": "You already have a list with this name.",
             "valide": False
         }), 409
     if resultat == -1:
         return jsonify({
-            "message": "Une erreur est survenue lors de la création de la liste.",
+            "message": "An error occurred while creating the list.",
             "valide": False
         }), 500
     return jsonify({
-        "message": f"La liste '{nom_liste}' a été ajoutée avec succès.",
+        "message": f"The list '{nom_liste}' has been successfully created.",
         "valide": True,
         "id_liste": resultat
     }), 200
@@ -549,7 +549,7 @@ def manager_listes():
 @app.route('/retirer_listes', methods=['POST'])
 def retirer_listes():
     authentification = session.get("authentification")
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
     for id_liste in request.form.getlist("liste-selection"):

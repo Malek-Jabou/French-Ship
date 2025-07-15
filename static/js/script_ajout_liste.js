@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (resultat.valide) {
             setTimeout(() => {
                 window.location.href = `/tableau_listes`;
-            }, 2000);
+            }, 1250);
         }
 
         messageResultat.appendChild(message);

@@ -38,8 +38,9 @@
       <form id="form-retirer-mot-liste" action="{{ url_for('retirer_mots', id_liste=liste.id) }}" onsubmit="return validerChoixMot()" method="post">
       {% for mot in liste.mots %}
       <div class="project-item">
-         <div class="project-info">
-            <span class="word-title">{{ mot.mot }}, {{ mot.type_mot}}</span>
+         <div class="liste-mot-apercu">
+            <p>{{ mot.mot }} </p>
+            <p>, {{ mot.type_mot }}</p>
          </div>
          <!-- 5) menu -->
          <div class="project-actions">
