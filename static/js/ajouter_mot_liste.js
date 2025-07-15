@@ -10,6 +10,5 @@ function validerChoixListe() {
         message.textContent = "You need to choose at least one list to insert the word"
         messageErreur.appendChild(message);
     }
-    console.log("valide = ", valide);
     return valide;
 }
