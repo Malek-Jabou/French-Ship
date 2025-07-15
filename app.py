@@ -431,18 +431,53 @@ def supprimer_liste(liste_id):
         liste = b.obtenir_liste_complete(liste_id)
         return render_template('supprimer_liste.html', liste=liste)
 
+
 @app.route('/retirer_mots/<int:id_liste>', methods=['POST'])
 def retirer_mots(id_liste):
     #if not session.get('authentification'):
     #   return redirect('/login')
     id_utilisateur = 1
-    for val in request.form.getlist("words"):
+    for val in request.form.getlist("mots-selection"):
         mot, type = val.split("|")
         mot = unquote(mot)
         type = unquote(type)
         b = base_de_donnees.BaseDeDonnees()
         b.supprimer_mot_liste(mot, type, id_liste)
     return redirect(f'/gerer_liste/{id_liste}')
+
+
+@app.route('/manager_listes')
+def manager_listes():
+    id_utilisateur = 1 # session.get('authentification')
+    #if id_utilisateur == None:
+    #    return redirect('/login')
+    # tab par defaut ouverte
+    tab = request.args.get('tab', 'personal')
+    b = base_de_donnees.BaseDeDonnees()
+    lists_for_tab = b.obtenir_listes_mot_utilisateur(id_utilisateur)
+    return render_template(
+        'manager_listes.html',
+        lists=lists_for_tab
+    )
+
+
+@app.route('/retirer_listes', methods=['POST'])
+def retirer_listes():
+     #if not session.get('authentification'):
+     #   return redirect('/login')
+     id_utilisateur = 1
+     for id_liste in request.form.getlist("liste-selection"):
+         try:
+            id_liste = int(id_liste)
+         except ValueError:
+            continue
+
+         bd = base_de_donnees.BaseDeDonnees()
+         listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
+         if possede_liste(listes_utilisateur, id_utilisateur, id_liste):
+             b = base_de_donnees.BaseDeDonnees()
+             b.supprimer_liste_mots(id_utilisateur, id_liste)
+     return redirect('/manager_listes')
 
 
 """
