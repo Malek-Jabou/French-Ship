@@ -336,6 +336,14 @@ def ajouter_mot_liste(mot, type_mot):
     resultat = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
     return render_template("ajouter_mot_liste.html", mot=mot, type_mot=type_mot, lists=resultat)
 
+def possede_liste(listes_utilisateur, id_utilisateur, list_id):
+    possede_liste = False
+    for list in listes_utilisateur:
+        if list.id == list_id:
+            possede_liste = True
+            break
+    return possede_liste
+
 @app.route('/traiter_ajout_mot/<mot>/<type_mot>', methods=['POST'])
 def traiter_ajout_mot(mot, type_mot):
     #if not session.get('authentification'):
@@ -348,6 +356,10 @@ def traiter_ajout_mot(mot, type_mot):
     type_mot = unquote(type_mot)
     i = 0
     for id_liste in id_listes:
+        b = base_de_donnees.BaseDeDonnees()
+        listes_utilisateur = b.obtenir_listes_mot_utilisateur(id_utilisateur)
+        if not possede_liste(listes_utilisateur, id_utilisateur, list_id):
+            continue
         bd = base_de_donnees.BaseDeDonnees()
         if bd.ajouter_mot_liste(mot.lower(), type_mot.lower(), id_liste):
             i += 1
@@ -359,18 +371,13 @@ def traiter_ajout_mot(mot, type_mot):
 def consulter_liste(list_id):
     #if not session.get('authentification'):
     #   return redirect('/login')
-    # TODO Check si la liste appartient à l'utilisateur
     id_utilisateur = 1
     bd = base_de_donnees.BaseDeDonnees()
-    listes_utilisateur = bd.obtenir_listes_mot_utilisateur()
-    possede_liste = False
-    for list in listes_utilisateur:
-        if list.id == list_id:
-            possede_liste = True
-            break
+    listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
 
-    if possede_liste:
-        b base_de_donnees.BaseDeDonnees()
+
+    if possede_liste(listes_utilisateur, id_utilisateur, list_id):
+        b = base_de_donnees.BaseDeDonnees()
         liste = b.obtenir_liste_complete(list_id)
         return render_template('consulter_liste.html', liste=liste)
     else:
