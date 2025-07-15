@@ -60,3 +60,15 @@
     justify-content: center;
     color: #EE1111;
 }
+
+
+.utiliter-checkbox {
+    display: flex;
+    margin: 0 2.5rem;
+    justify-content: flex-end;
+}
+
+.utiliter-checkbox p {
+    font-size: 1rem;
+    font-weight: 600;
+}
