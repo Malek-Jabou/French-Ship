@@ -1,6 +1,7 @@
 import psycopg2
 from mot import Mot
-
+from datetime import datetime, timedelta
+from liste_mot import ListeMot
 
 def construire_mot(donnees):
     """
@@ -76,8 +77,8 @@ class BaseDeDonnees:
         if self.connection is None:
             self.connection = psycopg2.connect(
                 database="Test_french_ship",
-                user="Nicolas",
-                password="Nicolas",
+                user="Malek",
+                password="Malek",
                 host="127.0.0.1",
                 port=5432
             )
@@ -89,6 +90,7 @@ class BaseDeDonnees:
         """
         if self.connection is not None:
             self.connection.close()
+            self.connection = None
 
     def obtenir_mots(self):
         """
@@ -111,6 +113,23 @@ class BaseDeDonnees:
         self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(requete)
+        donnees = curseur.fetchall()
+        self.deconnecter()
+        return [[mot[0], mot[1]] for mot in donnees]
+
+    def obtenir_apercu_mots_recherche(self,  mot):
+        """
+        Retourne une liste d'au maximum 10 éléments
+        contenant [mot, type_mot] des mots de la base de données
+        """
+        requete = (
+            "SELECT mot_francais, type_mot from "
+            "mots where mot_francais like %s LIMIT 10"
+            )
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        pattern = mot + '%'
+        curseur.execute(requete, (pattern, ))
         donnees = curseur.fetchall()
         self.deconnecter()
         return [[mot[0], mot[1]] for mot in donnees]
@@ -188,6 +207,189 @@ class BaseDeDonnees:
         donnees = curseur.fetchall()
         self.deconnecter()
         return construire_profil(donnees)
+    
+    def ajouter_mot_pour_revision(self, id_utilisateur, revision_mot):
 
-    def obtenir_liste_mot(self):
-        return 0 # TODO
+        requete = ("""
+            INSERT INTO revision_mots VALUES (%s, %s, %s, %s, %s, %s)
+            ON CONFLICT (id_utilisateur, mot_francais, type_mot)
+            DO NOTHING
+        """)
+    
+        date_prochaine_revision = datetime.now() + timedelta(days=revision_mot.intervalle_revision)
+        timestamp_prochaine_revision = date_prochaine_revision.strftime('%Y-%m-%d %H:%M:%S')
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(
+            requete, 
+            (id_utilisateur, revision_mot.obj_mot.mot, 
+            revision_mot.obj_mot.type_mot, revision_mot.facteur_aisance,
+            revision_mot.intervalle_revision, timestamp_prochaine_revision)
+        )
+        
+        self.connection.commit()
+        self.deconnecter()
+
+    def obtenir_liste_mot_utilisateur(self, id_utilisateur):
+        """
+        Retourne les listes de mots qu'un utilisateur possède
+        """
+        requete = (
+            """
+            SELECT id_liste, titre
+            FROM listes_de_mots
+            WHERE id_utilisateur = %s
+            """
+        )
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(requete, (id_utilisateur, ))
+        donnees = curseur.fetchall()
+        self.deconnecter()
+        return [ListeMot(id, titre, []) for (id, titre) in donnees]
+
+    def creer_liste_mots(self, id_utilisateur, titre):
+        """
+        Creer une nouvelle liste de mot dans la base de donnée
+        return le id de la liste si l'insertition a reussit, -1 sinon
+        """
+        try:
+            requete = (
+                """
+                INSERT INTO listes_de_mots (id_utilisateur, titre)
+                VALUES (%s, %s)
+                RETURNING id_liste;
+                """
+            )
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (id_utilisateur, titre, ))
+            id_liste = curseur.fetchone()[0]
+
+        except Exception as e:
+            self.connection.rollback()
+            return -1
+
+        self.connection.commit()
+        self.deconnecter()
+        return id_liste
+
+    def supprimer_liste_mots(self, id_utilisateur, id_liste):
+        """
+        Supprimer la liste de mot de la base de donnée
+        return True si la suppression a reussit, faux sinon
+        """
+        try:
+            requete = (
+                """
+                DELETE FROM listes_de_mots
+                WHERE id_utilisateur = %s AND id_liste = %s;
+                """
+            )
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (id_utilisateur, id_liste))
+
+        except Exception as e:
+            self.connection.rollback()
+            return False
+
+        self.connection.commit()
+        self.deconnecter()
+        return True
+
+    def ajouter_mot_liste(self, mot, type_mot, id_liste):
+        """
+        Ajoute un mot a une liste de mots s'il est present dans la base de données
+        Retourne True si l'operation à réussit
+        """
+        requete = (
+            """
+            INSERT INTO mots_listes (mot_francais, type_mot, id_liste)
+            VALUES (%s, %s, %s);
+            """
+        )
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (mot, type_mot, id_liste))
+            self.connection.commit()
+            return True
+
+        except Exception as e:
+            print(f"[ERREUR] Impossible d'ajouter le mot '{mot}' ({type_mot}) à la liste {id_liste} : {e}")
+            self.connection.rollback()
+            return False
+
+        finally:
+            self.deconnecter()
+
+    def supprimer_mot_liste(self, mot, type_mot, id_liste):
+        """
+        Retirer le mot d'une liste de mot
+        """
+        requete = (
+            """
+            DELETE FROM mots_listes
+            WHERE id_liste = %s AND type_mot = %s AND mot_francais = %s;
+            """
+        )
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (id_liste, type_mot, mot))
+            self.connection.commit()
+            return True
+
+        except Exception as e:
+            self.connection.rollback()
+            return False
+        finally:
+            self.deconnecter()
+
+    def ajouter_utilisateur(self, nom_utilisateur, email, mot_passe):
+        """
+        Ajoute un utilisateur a la base de données. Retourne le id créé ou bien
+        -1 en cas d'échec
+        """
+        requete = (
+            """
+            INSERT INTO utilisateurs (nom_utilisateur, email, mot_passe)
+            VALUES (%s, %s, %s) RETURNING id_utilisateur;
+            """
+        )
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (nom_utilisateur, email, mot_passe))
+            id_utilisateur = curseur.fetchone()[0]
+            self.connection.commit()
+            return id_utilisateur
+
+        except Exception as e:
+            self.connection.rollback()
+            return -1
+        finally:
+            self.deconnecter()
+
+    def ajouter_profil(self, id, profil):
+        requete = (
+            """
+            INSERT INTO profil (id_utilisateur, nom, prenom, pays, photo, biographie)
+            VALUES ( %s, %s, %s, %s, %s, %s);
+            """
+        )
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (id, profil.nom, profil.prenom,
+                            profil.pays, profil.chemin_photo,
+                            profil.biographie))
+            self.connection.commit()
+            return True
+
+        except Exception as e:
+            self.connection.rollback()
+            return False
+        finally:
+            self.deconnecter()

@@ -19,28 +19,25 @@
         <p class="definition-type">
             <strong>Type:</strong> {{ definition_obj.type_mot }}
         </p>
-        <p class="definition-text">
-            <strong>Definition:</strong> {{ definition_obj.definition }}
-        </p>
 
         {% if definition_obj.traductions %}
         <p class="definition-translations">
             <strong>Translations:</strong>
-            {{ definition_obj.traductions | join(", ") }}
+            {{ definition_obj.traductions | join(', ') }}
         </p>
         {% endif %}
 
         {% if definition_obj.synonymes %}
         <p class="definition-synonyms">
             <strong>Synonyms:</strong>
-            {{ definition_obj.synonymes | join(", ") }}
+            {{ definition_obj.synonymes | join(', ') }}
         </p>
         {% endif %}
 
         {% if definition_obj.antonymes %}
         <p class="definition-antonyms">
             <strong>Antonyms:</strong>
-            {{ definition_obj.antonymes | join(", ") }}
+            {{ definition_obj.antonymes | join(', ') }}
         </p>
         {% endif %}
 

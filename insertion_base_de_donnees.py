@@ -12,7 +12,8 @@
 from extracteur_mots import obtenir_ensemble_mots
 from extracteur_phrases import ajouter_exemples_phrases
 from base_de_donnees import BaseDeDonnees
-
+from mot import Mot
+from profil import Profil
 
 def creer_table():
     bd = BaseDeDonnees()
@@ -20,7 +21,7 @@ def creer_table():
     curseur = connection.cursor()
     curseur.execute("""
         CREATE TABLE utilisateurs (
-            id_utilisateur integer not null,
+            id_utilisateur SERIAL not null,
             nom_utilisateur varchar(50) not null unique,
             email varchar(50) not null unique,
             mot_passe varchar(50) not null,
@@ -42,9 +43,12 @@ def creer_table():
 
     curseur.execute("""
         CREATE TABLE listes_de_mots (
-            id_liste integer not null,
+            id_liste SERIAL not null,
+            id_utilisateur integer NOT NULL,
             titre varchar(50),
-            PRIMARY KEY (id_liste)
+            PRIMARY KEY (id_liste),
+            FOREIGN KEY (id_utilisateur) REFERENCES utilisateurs(id_utilisateur) ON DELETE CASCADE,
+            UNIQUE (id_utilisateur, titre)
         );
     """)
 
@@ -144,14 +148,51 @@ def creer_table():
     """)
 
     curseur.execute("""
-        CREATE TABLE listes_utilisateur (
-            id_utilisateur integer not null,
-            id_liste integer not null,
-            PRIMARY KEY (id_utilisateur, id_liste),
-            FOREIGN KEY (id_utilisateur) references utilisateurs(id_utilisateur) ON DELETE CASCADE,
-            FOREIGN KEY (id_liste) references listes_de_mots(id_liste) ON DELETE CASCADE
+        CREATE TABLE phrase_exemples (
+            id_phrase_exemple SERIAL,
+            phrase TEXT NOT NULL,
+            PRIMARY KEY (id_phrase_exemple)
         );
     """)
+
+    curseur.execute("""
+        CREATE TABLE revision_mots (
+            id_utilisateur integer not null,
+            mot_francais varchar(50) not null,
+            type_mot varchar(10) not null,
+            facteur_aisance real not null,
+            intervalle_revision real not null,
+            date_prochaine_revision timestamp not null,
+            PRIMARY KEY (id_utilisateur, mot_francais, type_mot),
+            FOREIGN KEY (id_utilisateur) references utilisateurs(id_utilisateur) ON DELETE CASCADE,
+            FOREIGN KEY (mot_francais, type_mot) REFERENCES mots(mot_francais, type_mot) ON DELETE CASCADE
+        );
+    """)           
+
+    curseur.execute("""
+        CREATE TABLE elements_phrase (
+            id_element SERIAL PRIMARY KEY,
+            id_phrase_exemple INTEGER NOT NULL REFERENCES phrase_exemples(id_phrase_exemple),
+            position INTEGER NOT NULL
+        );
+    """)
+
+    curseur.execute("""
+        CREATE TABLE choix_phrases (
+            id_choix SERIAL PRIMARY KEY,
+            id_element INTEGER NOT NULL REFERENCES elements_phrase(id_element),
+            choix TEXT NOT NULL
+        );
+    """)
+
+    curseur.execute("""
+        CREATE TABLE reponses_phrases (
+            id_reponse SERIAL PRIMARY KEY,
+            id_element INTEGER NOT NULL REFERENCES elements_phrase(id_element),
+            reponse TEXT NOT NULL
+        );
+    """)
+
     connection.commit()
     print("-- Insertion des tables --> OK")
     bd.deconnecter()
@@ -276,10 +317,43 @@ def script_sql(ensemble_mots):
     bd.deconnecter()
 
 
+def creer_liste_mot_test(id_utilisateur):
+    b = BaseDeDonnees()
+    id_liste = b.creer_liste_mots(id_utilisateur, "test")
+    mots = [Mot('zygote', 'noun', None, None, None),
+            Mot('sport', 'noun', None, None, None),
+            Mot('éventail', 'noun', None, None, None)]
+    for mot in mots:
+        c = BaseDeDonnees()
+        if (not c.ajouter_mot_liste(mot.mot, mot.type_mot, id_liste)):
+            print(f"Erreur lors de ajout du mot {mot.mot} dans la liste test")
+        else:
+            print(f'-- Ajout du mot {mot.mot} dans la liste test -- OK')
+
+
+def ajouter_utilisateur_test():
+    b = BaseDeDonnees()
+    id_test = b.ajouter_utilisateur("test", "test@test.test", "test")
+    print(id_test)
+    if id_test != -1:
+        print("-- Ajout du l'utilisateur test -- OK")
+
+        p = Profil("Nom", "Prenom", "Pays", "/images/profil/test.png",
+                   "Ici est placé une magnifique biographie.")
+        c = BaseDeDonnees()
+        c.ajouter_profil(id_test, p)
+        print("-- Création du profil test -- OK")
+        creer_liste_mot_test(id_test)
+    else:
+        print("Erreur lors de l'ajout du profil test")
+        exit(1)
+
+
 def main():
     ensemble_mots = obtenir_ensemble_mots("kaikki.org-dictionary-French.json")
     ajouter_exemples_phrases("fra_sentences.tsv", ensemble_mots)
     script_sql(ensemble_mots)
+    ajouter_utilisateur_test()
 
 
 main()

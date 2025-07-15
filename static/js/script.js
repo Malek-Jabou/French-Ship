@@ -1,20 +1,12 @@
 ;(function(){
-    document.addEventListener('DOMContentLoaded', async () => {
-
-        const WORDS = await fetch('/static/test/fake_bd.json')
-            .then(res => res.json())
-            .catch(err => {
-                console.error('Failed to load word list:', err);
-                return [];
-            });
-
-
+    document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.search-wrapper').forEach(wrapper => {
             const input = wrapper.querySelector('input');
             const list  = wrapper.querySelector('.suggestions');
             if (!input || !list) return;
 
-            // On Enter →  search
+            let debounceTimer;
+
             input.addEventListener('keydown', e => {
                 if (e.key === 'Enter') {
                     e.preventDefault();
@@ -24,28 +16,32 @@
                 }
             });
 
-
             input.addEventListener('input', () => {
+                clearTimeout(debounceTimer);
                 const q = input.value.trim().toLowerCase();
                 list.innerHTML = '';
                 if (!q) return;
 
-                WORDS
-                    .filter(item => item.mot.toLowerCase().startsWith(q))
-                    .slice(0, 10)
-                    .forEach(item => {
-                        const li = document.createElement('li');
-                        li.innerHTML = `
-              <span class="suggestion-word">${item.mot}</span>
-              <span class="suggestion-type">${item.type_mot}</span>
-            `;
-
-                        li.addEventListener('click', () => {
-                            window.location.href =
-                                `/word_definition?word=${encodeURIComponent(item.mot)}`;
-                        });
-                        list.appendChild(li);
-                    });
+                debounceTimer = setTimeout(() => {
+                    fetch(`/suggest?q=${encodeURIComponent(q)}`)
+                        .then(res => res.json())
+                        .then(data => {
+                            data.slice(0, 10).forEach(item => {
+                                const li = document.createElement('li');
+                                li.innerHTML = `
+                  <span class="suggestion-word">${item.mot}</span>
+                  <span class="suggestion-type">${item.type_mot}</span>
+                `;
+                                li.addEventListener('click', () => {
+                                    const url = `/word_definition?word=${encodeURIComponent(item.mot)}`
+                                        + `&type=${encodeURIComponent(item.type_mot)}`;
+                                    window.location.href = url;
+                                });
+                                list.appendChild(li);
+                            });
+                        })
+                        .catch(err => console.error('Error fetching suggestions:', err));
+                }, 300);
             });
 
             document.addEventListener('click', e => {
