@@ -87,6 +87,8 @@ def make_fake_lists():
 
 @app.route('/tableau_listes')
 def tableau_listes():
+    if not session.get('authentification'):
+        redirect('/login')
     # tab par defaut ouverte
     tab = request.args.get('tab', 'personal')
 
@@ -99,7 +101,8 @@ def tableau_listes():
         'inactive':    1
     }
 
-    lists_for_tab = make_fake_lists()
+    b = base_de_donnees.BaseDeDonnees()
+    lists_for_tab = b.obtenir_listes_mot_utilisateur(session.get('authentification'))
 
     return render_template(
         'tableau_listes.html',
