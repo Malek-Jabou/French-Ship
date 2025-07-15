@@ -549,7 +549,7 @@ def manager_listes():
 @app.route('/retirer_listes', methods=['POST'])
 def retirer_listes():
     authentification = session.get("authentification")
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
     for id_liste in request.form.getlist("liste-selection"):
