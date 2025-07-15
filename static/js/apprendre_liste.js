@@ -5,7 +5,7 @@ async function demarrerApprentissage(idListe) {
 
     function remplirCarte(contenuMot) {
         document.getElementById("mot").innerText = contenuMot.mot;
-        document.getElementById("type-mot").innerHTML = "<b>Type: </b>" + contenuMot.type_mot;
+        document.getElementById("type-mot").innerHTML = contenuMot.type_mot;
         document.getElementById("traductions").innerHTML = "<b>Translations: </b>" + convertirTabVersChaine(contenuMot.traductions);
 
         if (contenuMot.synonymes.length > 0) {
@@ -15,6 +15,11 @@ async function demarrerApprentissage(idListe) {
         if (contenuMot.antonymes.length > 0) {
             document.getElementById("antonymes").innerHTML = "<b>Antonyms: </b>" + convertirTabVersChaine(contenuMot.antonymes);
         }
+
+        if (contenuMot.exemples_phrase.length > 0) {
+            document.getElementById("exemples-phrase").innerHTML = '';
+            ajouterExemplesAListe(document.getElementById("exemples-phrase"), contenuMot.exemples_phrase); 
+        }
     }
 
     function initialiserEcoutePasserCarte() {
@@ -23,8 +28,10 @@ async function demarrerApprentissage(idListe) {
             derriereCarte = document.getElementById("derriere-carte");
             barreProgression = document.getElementById("etat-barre");
 
-            if ((caractere === 'ArrowRight' || caractere === ' ') && getComputedStyle(derriereCarte).display === 'none') {
-                derriereCarte.style.display = 'flex';
+            if ((caractere === 'ArrowRight' || caractere === ' ') && getComputedStyle(derriereCarte).visibility === 'hidden') {
+                derriereCarte.style.visibility = 'visible';
+                void derriereCarte.offsetWidth;
+                derriereCarte.classList.add("affichage");
 
             } else if ((caractere === 'ArrowRight' || caractere === ' ') && indiceCarte < reponseMots.length) {
                 ajouterMotPourRevision(reponseMots[indiceCarte]);
@@ -34,7 +41,12 @@ async function demarrerApprentissage(idListe) {
                 console.log(getComputedStyle(barreProgression).width);
                 if (indiceCarte < reponseMots.length) {
                     remplirCarte(reponseMots[indiceCarte]);
-                    derriereCarte.style.display = "none";
+                    derriereCarte.style.visibility = "hidden";
+                    derriereCarte.classList.remove("affichage");
+                } else {
+                    document.getElementById("conteneur-espace-droit").style.display = "flex";
+                    document.getElementById("carte-memoire").classList.add("fin-apprentissage");
+                    document.getElementById("conteneur-barre-progression").classList.add("fin-apprentissage");
                 }
             }
         });
@@ -60,8 +72,17 @@ function convertirTabVersChaine(tabChaines) {
     return chaineResultante.substring(0, chaineResultante.length - 2);
 }
 
+function ajouterExemplesAListe(listeExemples, exemplesPhrase) {
+ 
+    for (let i = 0; i < exemplesPhrase.length; i++) {
+        nouveauPoint = document.createElement("li");
+        nouveauPoint.innerText = exemplesPhrase[i];
+        listeExemples.appendChild(nouveauPoint);
+    }
+}
+
 async function ajouterMotPourRevision(reponseMot) {
-    const reponseSoumission = await fetch("/list/learn/submit_new_word_learned", {
+    const reponseSoumission = await fetch("/learn/list/submit_new_word_learned", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

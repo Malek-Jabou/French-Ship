@@ -315,7 +315,7 @@ def login():
 
     return app.redirect('/')
 
-@app.route('/list/<int:id_liste>/learn')
+@app.route('/learn/list/<int:id_liste>')
 def learn_list(id_liste):
 
     authentification = session.get("authentification")
@@ -325,8 +325,13 @@ def learn_list(id_liste):
     
     return render_template('list_learning.html', id_liste=id_liste)
 
-@app.route('/list/<int:id_liste>/data')
+@app.route('/list/<int:id_liste>/data', methods=['GET'])
 def get_list_data(id_liste):
+
+    authentification = session.get("authentification")
+
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
 
     bd = BaseDeDonnees()
     liste_mots = []
@@ -335,7 +340,7 @@ def get_list_data(id_liste):
     liste_mots.append(bd.obtenir_mot("avancer", "verb"))
     return jsonify([mot.convertir_vers_dictionnaire() for mot in liste_mots])
 
-@app.route('/list/learn/submit_new_word_learned', methods=['POST'])
+@app.route('/learn/list/submit_new_word_learned', methods=['POST'])
 def submit_new_word_learned():
 
     authentification = session.get("authentification")
@@ -360,6 +365,62 @@ def submit_new_word_learned():
         return jsonify({"status": "ok"})
     
     return jsonify({})
+
+@app.route('/learn/review_words_seen')
+def review_words_seen():
+
+    authentification = session.get("authentification")
+
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    
+    bd = BaseDeDonnees()
+    pret_pour_revision = bd.existe_pret_a_reviser(authentification.get("id_utilisateur"))
+    
+    return render_template("word_reviews.html", pret_pour_revision=pret_pour_revision)
+    
+@app.route('/learn/review/data', methods=['GET'])
+def get_word_reviews_data():
+
+    authentification = session.get("authentification")
+
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+
+    bd = BaseDeDonnees()
+    mots_a_reviser = bd.obtenir_mots_a_reviser(authentification.get("id_utilisateur"))
+
+    return jsonify([revision_mot.convertir_vers_dictionnaire() for revision_mot in mots_a_reviser])
+
+@app.route('/learn/review/submit_self_review', methods=['POST'])
+def submit_self_review():
+
+    authentification = session.get("authentification")
+
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    
+    donnees_mot_revise = request.get_json()
+
+    if (donnees_mot_revise):
+        mot_recu = Mot(
+            donnees_mot_revise["obj_mot"]["mot"], donnees_mot_revise["obj_mot"]["type_mot"],
+            set(donnees_mot_revise["obj_mot"]["traductions"]), set(donnees_mot_revise["obj_mot"]["synonymes"]),
+            set(donnees_mot_revise["obj_mot"]["antonymes"]), set(donnees_mot_revise["obj_mot"]["exemples_phrase"])
+        )
+        mot_revise_courant = RevisionMot(mot_recu, donnees_mot_revise["facteur_aisance"], 
+            donnees_mot_revise["intervalle_revision"]
+        )
+
+        nouvelle_intervalle = mot_revise_courant.obtenir_nouvelle_intervalle(donnees_mot_revise["qualite"])
+        prochaine_revision = RevisionMot(mot_revise_courant.obj_mot, nouvelle_intervalle[0], nouvelle_intervalle[1])
+        db = BaseDeDonnees()
+        db.mettre_a_jour_mot_revision(authentification.get("id_utilisateur"), prochaine_revision)
+
+        return jsonify({"status": "ok"})
+
+    return jsonify({})
+
 
 
 

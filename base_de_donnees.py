@@ -2,6 +2,7 @@ import psycopg2
 from mot import Mot
 from datetime import datetime, timedelta
 from liste_mot import ListeMot
+from revision_mot import RevisionMot
 
 def construire_mot(donnees):
     """
@@ -255,6 +256,65 @@ class BaseDeDonnees:
         self.connection.commit()
         self.deconnecter()
 
+    def mettre_a_jour_mot_revision(self, id_utilisateur, prochaine_revision):
+        requete = ("""
+            UPDATE revision_mots
+            SET facteur_aisance = %s,
+                intervalle_revision = %s,
+                date_prochaine_revision = %s
+            WHERE id_utilisateur = %s and mot_francais = %s 
+                and type_mot = %s and 
+                LOCALTIMESTAMP > date_prochaine_revision;
+        """)
+
+        date_prochaine_revision = datetime.now() + timedelta(days=prochaine_revision.intervalle_revision)
+        timestamp_prochaine_revision = date_prochaine_revision.strftime('%Y-%m-%d %H:%M:%S')
+
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(requete, ( 
+            prochaine_revision.facteur_aisance,
+            prochaine_revision.intervalle_revision,
+            timestamp_prochaine_revision,
+            id_utilisateur,
+            prochaine_revision.obj_mot.mot,
+            prochaine_revision.obj_mot.type_mot
+        ))
+        self.connection.commit()
+        self.deconnecter()
+
+
+    def existe_pret_a_reviser(self, id_utilisateur):
+        requete = ("""
+            SELECT EXISTS (
+	            SELECT mot_francais, type_mot, facteur_aisance, intervalle_revision FROM revision_mots 
+                WHERE id_utilisateur = %s and LOCALTIMESTAMP > date_prochaine_revision
+            );
+        """)
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(requete, (id_utilisateur, ))
+        resultat = (curseur.fetchone())[0]
+        self.deconnecter() 
+        return resultat
+
+    def obtenir_mots_a_reviser(self, id_utilisateur):
+        requete = ("""
+            SELECT mot_francais, type_mot, facteur_aisance, intervalle_revision FROM revision_mots 
+            WHERE id_utilisateur = %s and LOCALTIMESTAMP > date_prochaine_revision
+        """)
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(requete, (id_utilisateur, ))
+        donnees = curseur.fetchall()
+        self.deconnecter()
+        mots_revision = []
+        for (mot_fr, type_mot, facteur_aisance, intervalle_revision) in donnees:
+            obj_mot = self.obtenir_mot(mot_fr, type_mot)
+            mots_revision.append(RevisionMot(obj_mot, facteur_aisance, intervalle_revision))
+        return mots_revision 
+        
+
     def obtenir_listes_mot_utilisateur(self, id_utilisateur):
         """
         Retourne les listes de mots qu'un utilisateur possède
@@ -450,6 +510,7 @@ class BaseDeDonnees:
             return False
         finally:
             self.deconnecter()
+
 
     def obtenir_exercices_francais(self):
         """

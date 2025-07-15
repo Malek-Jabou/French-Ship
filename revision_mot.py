@@ -1,7 +1,7 @@
 
 
 class RevisionMot:
-    MIN_INTERVALLE_REVISION = 1
+    MIN_INTERVALLE_REVISION = 5 / (24 * 60) # 5 minutes en jours
 
     MIN_FACTEUR_AISANCE = 1.3
     MAX_FACTEUR_AISANCE = 3.0
@@ -36,6 +36,11 @@ class RevisionMot:
             nouveau_facteur = max(self.MIN_FACTEUR_AISANCE, min(self.MAX_FACTEUR_AISANCE, nouveau_facteur))
             nouvelle_intervalle = self.intervalle_revision * nouveau_facteur
 
-        nouveau_facteur = round(nouveau_facteur, 2)
-        nouvelle_intervalle = round(nouvelle_intervalle, 2)
         return nouveau_facteur, nouvelle_intervalle
+    
+    def convertir_vers_dictionnaire(self):
+        return {
+            "obj_mot": self.obj_mot.convertir_vers_dictionnaire(),
+            "facteur_aisance": self.facteur_aisance,
+            "intervalle_revision": self.intervalle_revision
+        }
