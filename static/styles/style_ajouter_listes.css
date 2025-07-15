@@ -30,3 +30,19 @@
 .message-erreur {
     color: red;
 }
+
+.div-btn-ajouter-listes {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.div-btn-ajouter-listes button {
+    padding: 8px 16px;
+}
+
+#erreur-checkbox {
+    display: flex;
+    justify-content: center;
+    color: #EE1111;
+}
