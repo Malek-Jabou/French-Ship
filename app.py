@@ -153,21 +153,6 @@ def liste(list_id):
     """
     return f"Page de détails pour la liste #{list_id}"
 
-@app.route('/word_definition')
-def word_definition():
-    word = request.args.get('word', '').strip()
-
-    # cherche le mot dans la liste
-    definition_obj = next(
-        (item for item in WORDS if item['mot'].lower() == word.lower()),
-        None
-    )
-
-    return render_template(
-        'word_definition.html',
-        word=word,
-        definition_obj=definition_obj or {}
-    )
 
 @app.route('/word_frenzy')
 def word_frenzy():
@@ -398,11 +383,6 @@ def submit_new_word_learned():
     })
 
 
-@app.route('/get_letters', methods=['GET'])
-def get_letters():
-    letters = random.sample(string.ascii_lowercase, 5)
-    return jsonify({'letters': letters})
-
 
 @app.route('/bd/ajouter_liste', methods=['POST'])
 def ajouter_liste_bd():
@@ -567,7 +547,7 @@ def retirer_mots(id_liste):
 def manager_listes():
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
              return redirect('/login')
-         id_utilisateur = authentification.get("id_utilisateur")
+    id_utilisateur = authentification.get("id_utilisateur")
     tab = request.args.get('tab', 'personal')
     b = base_de_donnees.BaseDeDonnees()
     lists_for_tab = b.obtenir_listes_mot_utilisateur(id_utilisateur)
