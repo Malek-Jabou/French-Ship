@@ -17,8 +17,9 @@
    <div class="lists-header">
       <h1 class="lists-title">{{ liste.title }}</h1>
       <div class="lists-actions">
-         <a href="#" class="btn btn-primary">Review Lists</a>
+         <a href="{{ url_for('tableau_listes') }}"  class="btn btn-secondary">Back to 'My Lists'</a>
          <a href="{{ url_for('gerer_liste', liste_id=liste.id) }}" class="btn btn-secondary">Manage List</a>
+         <a href="#" class="btn btn-primary">Review Lists</a>
          <a href="{{ url_for('supprimer_liste', liste_id=liste.id) }}" class="btn btn-supprimer">Remove List</a>
       </div>
 
