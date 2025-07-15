@@ -9,6 +9,7 @@
 
 {% block script %}
 <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/reviser_mots.js') }}" defer></script>
 {% endblock %}
 
 
@@ -42,8 +43,8 @@
                 <div class="boutons-qualite-evaluation">
                     <button type="button" id="bouton-oublie">Forgotten</button>
                     <button type="button" id="bouton-difficile">Hard</button>
-                    <button type="button" id="bouton-difficile">Medium</button>
-                    <button type="button" id="bouton-difficile">Easy</button>
+                    <button type="button" id="bouton-moyen">Medium</button>
+                    <button type="button" id="bouton-facile">Easy</button>
                 </div>
                 
             </div>
