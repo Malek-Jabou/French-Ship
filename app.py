@@ -1,6 +1,6 @@
 import random
 import string
-from flask import Flask, render_template, request, jsonify, g, session, redirect
+from flask import Flask, flash, render_template, request, jsonify, g, session, redirect
 from flask_session import Session
 from types import SimpleNamespace
 from datetime import datetime, timedelta
@@ -9,6 +9,7 @@ from . import mot_en_folie
 import json
 from pathlib import Path
 from . import base_de_donnees
+from urllib.parse import unquote
 
 
 app = Flask(__name__)
@@ -87,9 +88,9 @@ def make_fake_lists():
 
 @app.route('/tableau_listes')
 def tableau_listes():
-    id_utilisateur = session.get('authentification')
-    if id_utilisateur == None:
-        return redirect('/login')
+    id_utilisateur = 1 # session.get('authentification')
+    #if id_utilisateur == None:
+    #    return redirect('/login')
     # tab par defaut ouverte
     tab = request.args.get('tab', 'personal')
 
@@ -320,7 +321,39 @@ def ajouter_liste_bd():
 
 @app.route('/ajouter_liste', methods=['GET'])
 def ajouter_liste():
+    if not session.get('authentification'):
+        return redirect('/login')
     return render_template("ajouter_liste.html")
+
+@app.route('/ajouter_mot_liste/<mot>/<type_mot>', methods=['GET'])
+def ajouter_mot_liste(mot, type_mot):
+    #if not session.get('authentification'):
+    #    return redirect('/login')
+    id_utilisateur = 1
+    bd = base_de_donnees.BaseDeDonnees()
+    mot = unquote(mot)
+    type_mot = unquote(type_mot)
+    resultat = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
+    return render_template("ajouter_mot_liste.html", mot=mot, type_mot=type_mot, lists=resultat)
+
+@app.route('/traiter_ajout_mot/<mot>/<type_mot>', methods=['POST'])
+def traiter_ajout_mot(mot, type_mot):
+    #if not session.get('authentification'):
+    #   return redirect('/login')
+    # TODO Check si la liste appartient à l'utilisateur
+    id_utilisateur = 1
+    id_listes = request.form.getlist('id_listes')
+    print(id_listes)
+    mot = unquote(mot)
+    type_mot = unquote(type_mot)
+    i = 0
+    for id_liste in id_listes:
+        bd = base_de_donnees.BaseDeDonnees()
+        if bd.ajouter_mot_liste(mot.lower(), type_mot.lower(), id_liste):
+            i += 1
+    chaine = f'Le mot {mot} a été ajouté avec succès dans {i} listes'
+    flash(chaine, "success")
+    return redirect('/tableau_listes')
 
 """
 def get_db():
