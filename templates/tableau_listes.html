@@ -61,6 +61,7 @@
   <div class="project-list">
     {% if lists %}
     {% for lst in lists %}
+    <a href="{{ url_for('consulter_liste', list_id=lst.id) }}" class="list-item">
     <div class="project-item">
       <span class="folder-icon">{{ lst.title[0] | upper }}</span>
 
@@ -80,6 +81,7 @@
       <!-- 5) menu -->
       <div class="project-actions">⋯</div>
     </div>
+    </a>
     {% if not loop.last %}
     <hr class="item-separator"/>
     {% endif %}
