@@ -108,6 +108,7 @@ def make_fake_lists():
 
 @app.route('/tableau_listes')
 def tableau_listes():
+    authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
@@ -363,31 +364,11 @@ def submit_new_word_learned():
 
 
 
-    for w in mot_recus:
-        w_clean = w.strip().lower()
-        if w_clean not in VALID_WORDS:
-            continue
-        lettres_utilisees = set(w_clean) & set(lettres_imposees)
-        if len(lettres_utilisees) >= 3:
-            mots_valides.append(w_clean)
-
-    nb_mot = len(mots_valides)
-
-    print("Reçus:", mot_recus)
-    print("Lettres imposées:", lettres_imposees)
-
-    print("Valid words found:", mots_valides)
-    return jsonify({
-        'message': f"You submitted {nb_mot} valid word(s)!",
-        'valid_words': mots_valides
-    })
-
-
-
 @app.route('/bd/ajouter_liste', methods=['POST'])
 def ajouter_liste_bd():
     donnees = request.get_json()
     nom_liste = donnees.get("nom_liste")
+    authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
@@ -417,12 +398,14 @@ def ajouter_liste_bd():
 
 @app.route('/ajouter_liste', methods=['GET'])
 def ajouter_liste():
+    authentification = session.get("authentification")
     if not session.get('authentification'):
         return redirect('/login')
     return render_template("ajouter_liste.html")
 
 @app.route('/ajouter_mot_liste/<mot>/<type_mot>', methods=['GET'])
 def ajouter_mot_liste(mot, type_mot):
+    authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
@@ -442,6 +425,7 @@ def possede_liste(listes_utilisateur, id_utilisateur, list_id):
 
 @app.route('/traiter_ajout_mot/<mot>/<type_mot>', methods=['POST'])
 def traiter_ajout_mot(mot, type_mot):
+    authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
@@ -468,6 +452,7 @@ def traiter_ajout_mot(mot, type_mot):
 
 @app.route('/consulter_liste/<int:list_id>', methods=['GET'])
 def consulter_liste(list_id):
+    authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
@@ -487,6 +472,7 @@ def consulter_liste(list_id):
 
 @app.route('/gerer_liste/<int:liste_id>', methods=['GET'])
 def gerer_liste(liste_id):
+    authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
@@ -504,6 +490,7 @@ def gerer_liste(liste_id):
 
 @app.route('/supprimer_liste/<int:liste_id>', methods=['GET', 'POST'])
 def supprimer_liste(liste_id):
+    authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
@@ -531,6 +518,7 @@ def supprimer_liste(liste_id):
 
 @app.route('/retirer_mots/<int:id_liste>', methods=['POST'])
 def retirer_mots(id_liste):
+    authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
@@ -545,6 +533,7 @@ def retirer_mots(id_liste):
 
 @app.route('/manager_listes')
 def manager_listes():
+    authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
              return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
@@ -559,21 +548,22 @@ def manager_listes():
 
 @app.route('/retirer_listes', methods=['POST'])
 def retirer_listes():
-     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-         return redirect('/login')
-     id_utilisateur = authentification.get("id_utilisateur")
-     for id_liste in request.form.getlist("liste-selection"):
-         try:
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie")
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
+    for id_liste in request.form.getlist("liste-selection"):
+        try:
             id_liste = int(id_liste)
-         except ValueError:
+        except ValueError:
             continue
 
-         bd = base_de_donnees.BaseDeDonnees()
-         listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
-         if possede_liste(listes_utilisateur, id_utilisateur, id_liste):
-             b = base_de_donnees.BaseDeDonnees()
-             b.supprimer_liste_mots(id_utilisateur, id_liste)
-     return redirect('/manager_listes')
+        bd = base_de_donnees.BaseDeDonnees()
+        listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
+        if possede_liste(listes_utilisateur, id_utilisateur, id_liste):
+            b = base_de_donnees.BaseDeDonnees()
+            b.supprimer_liste_mots(id_utilisateur, id_liste)
+    return redirect('/manager_listes')
 
 
 """
