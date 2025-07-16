@@ -4,20 +4,21 @@
 
 {% block style %}
 <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
-<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_tableau_listes.css') }}" />
 <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_section_apprendre.css') }}" />
 {% endblock%}
 
 {% block script %}
 <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 {% endblock %}
+
+
 {% block content %}
 <main class="lists-page">
 
    <!-- HEADER -->
    <div class="learn-header">
       <h1 class="learn-title">Choose your way to</h1>
-      <pre> </pre>
+      <pre></pre>
       <span class="underline-title">learn</span>
    </div>
 
@@ -37,6 +38,7 @@
          <a href="#"> <!-- TODO:  url_for('exercices_fr') -->
          <div class="learn-option-box-img"></div>
          <img src="/static/images/book.png" alt="Picture of a book">
+            </div>
          <div class="learn-option-box-title">Do some exercices</div>
          </a>
       </div>
