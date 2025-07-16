@@ -633,6 +633,9 @@ def retirer_listes():
             b.supprimer_liste_mots(id_utilisateur, id_liste)
     return redirect('/manager_listes')
 
+@app.route('/section_apprendre', methods=['GET'])
+def section_apprendre():
+    return render_template('section_apprendre.html')
 
 """
 def get_db():
