@@ -20,7 +20,62 @@ app = Flask(__name__)
 DATA_PATH = Path(__file__).parent / 'static' / 'test' / 'fake_bd.json'
 with open(DATA_PATH, encoding='utf-8') as f:
     WORDS = json.load(f)
- 
+
+VALID_WORDS = {
+    "pomme", "banane", "chat", "chien", "oiseau", "voiture", "maison",
+    "école", "livre", "stylo", "fenêtre", "porte", "table", "chaise",
+    "fromage", "pain", "eau", "lait", "café", "thé", "ville", "village",
+    "route", "train", "avion", "vélo", "fleur", "arbre", "jardin",
+    "soleil", "lune", "étoile", "ciel", "nuage", "pluie", "neige",
+    "montagne", "rivière", "mer", "océan", "ordinateur", "clavier",
+    "souris", "écran", "portable", "téléphone", "musique", "chanson",
+    "amour", "joie", "peur", "colère", "travail", "étude", "jeu",
+    "famille", "ami", "enfant", "homme", "femme", "bébé", "professeur",
+    "élève", "langue", "français", "anglais", "heure", "minute",
+    "seconde", "matin", "soir", "nuit", "jour", "semaine", "mois",
+    "année", "main", "tête", "jambe", "bras", "pied", "ventre",
+    "yeux", "nez", "bouche", "oreille", "santé", "maladie", "médecin"
+}
+
+sentences = [
+    ["Je ___ à l'école.", ["vais", "va", "allez"], ["vais"]],
+    ["Elle ___ gentille.", ["suis", "es", "est"], ["est"]],
+    ["Nous ___ un chien.", ["ai", "avons", "avez"], ["avons"]],
+    ["Ils ___ fatigués.", ["sommes", "sont", "êtes"], ["sont"]],
+    ["Tu ___ bien ce livre.", ["lis", "lit", "lisez"], ["lis"]],
+    ["Vous ___ un bon repas.", ["fais", "faites", "fait"], ["faites"]],
+    ["On ___ au cinéma demain.", ["vas", "va", "allez"], ["va"]],
+    ["Marie ___ une robe bleue.", ["porte", "portons", "portez"], ["porte"]],
+    ["Je ___ mon ami.", ["vois", "voit", "voyez"], ["vois"]],
+    ["Nous ___ souvent au parc.", ["allons", "allez", "va"], ["allons"]],
+    ["Tu ___ une pomme.", ["mange", "manges", "mangent"], ["manges"]],
+    ["Ils ___ tard le soir.", ["dors", "dorment", "dormez"], ["dorment"]],
+    ["Elle ___ bien la chanson.", ["chante", "chantes", "chantons"], ["chante"]],
+    ["Vous ___ votre sac.", ["perds", "perdez", "perdu"], ["perdez"]],
+    ["Nous ___ la télévision.", ["regardons", "regarde", "regardent"], ["regardons"]],
+    ["Je ___ du piano.", ["joue", "joues", "jouent"], ["joue"]],
+    ["Ils ___ en France.", ["vivons", "vivent", "vive"], ["vivent"]],
+    ["Tu ___ très vite.", ["cours", "court", "courent"], ["cours"]],
+    ["Elle ___ souvent du café.", ["boit", "bois", "buvons"], ["boit"]],
+    ["Nous ___ un gâteau.", ["faisons", "faites", "font"], ["faisons"]],
+    ["Vous ___ bien le français.", ["parlez", "parlons", "parle"], ["parlez"]],
+    ["Il ___ la porte.", ["ouvre", "ouvres", "ouvrons"], ["ouvre"]],
+    ["Je ___ un film ce soir.", ["regarde", "regardes", "regardons"], ["regarde"]],
+    ["Tu ___ ton téléphone.", ["oublie", "oublies", "oubliez"], ["oublies"]],
+    ["Ils ___ à la plage.", ["allez", "vont", "vas"], ["vont"]],
+    ["Elle ___ son frère.", ["aime", "aimes", "aimons"], ["aime"]],
+    ["Nous ___ à Paris demain.", ["allons", "allez", "va"], ["allons"]],
+    ["Vous ___ bien les devoirs.", ["faites", "faisons", "fait"], ["faites"]],
+    ["Il ___ très tard.", ["rentre", "rentres", "rentrez"], ["rentre"]],
+    ["Je ___ mon café sans sucre.", ["prends", "prend", "prenez"], ["prends"]]
+]
+
+
+
+
+ # TODO replace with the data base of words
+mots_wordle = ["salut", "carte", "pomme", "sapin", "essai", "croix", "mange", "baise", "porno"]
+
 app.config["SECRET_KEY"] = "Mon-bide-est-remplit-de-joie"
 app.config["SESSION_TYPE"] = "filesystem"
 
@@ -322,10 +377,10 @@ def learn_list(id_liste):
 
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
-    
+
     bd = base_de_donnees.BaseDeDonnees()
 
-    if bd.utilisateur_possede_liste(id_liste, authentification.get("id_utilisateur")): 
+    if bd.utilisateur_possede_liste(id_liste, authentification.get("id_utilisateur")):
         liste_contient_mots = bd.liste_contient_mots(id_liste)
         return render_template('list_learning.html', id_liste=id_liste, liste_contient_mots=liste_contient_mots)
     else:
@@ -341,12 +396,12 @@ def get_list_data(id_liste):
 
     bd = BaseDeDonnees()
 
-    if bd.utilisateur_possede_liste(id_liste, authentification.get("id_utilisateur")): 
+    if bd.utilisateur_possede_liste(id_liste, authentification.get("id_utilisateur")):
         liste_mots = bd.obtenir_liste_complete(id_liste)
         return jsonify([mot.convertir_vers_dictionnaire() for mot in liste_mots.mots])
     else:
         return redirect('/')
-    
+
 @app.route('/learn/list/submit_new_word_learned', methods=['POST'])
 def submit_new_word_learned():
 
@@ -370,7 +425,7 @@ def submit_new_word_learned():
         bd.ajouter_mot_pour_revision(authentification.get("id_utilisateur"), nouveau_mot_revision)
 
         return jsonify({"status": "ok"})
-    
+
     return jsonify({})
 
 @app.route('/learn/review_words_seen')
@@ -380,12 +435,12 @@ def review_words_seen():
 
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
-    
+
     bd = BaseDeDonnees()
     pret_pour_revision = bd.existe_pret_a_reviser(authentification.get("id_utilisateur"))
-    
+
     return render_template("word_reviews.html", pret_pour_revision=pret_pour_revision)
-    
+
 @app.route('/learn/review/data', methods=['GET'])
 def get_word_reviews_data():
 
@@ -406,7 +461,7 @@ def submit_self_review():
 
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
-    
+
     donnees_mot_revise = request.get_json()
 
     if (donnees_mot_revise):
@@ -415,7 +470,7 @@ def submit_self_review():
             set(donnees_mot_revise["obj_mot"]["traductions"]), set(donnees_mot_revise["obj_mot"]["synonymes"]),
             set(donnees_mot_revise["obj_mot"]["antonymes"]), set(donnees_mot_revise["obj_mot"]["exemples_phrase"])
         )
-        mot_revise_courant = RevisionMot(mot_recu, donnees_mot_revise["facteur_aisance"], 
+        mot_revise_courant = RevisionMot(mot_recu, donnees_mot_revise["facteur_aisance"],
             donnees_mot_revise["intervalle_revision"]
         )
 
@@ -528,6 +583,21 @@ def consulter_liste(list_id):
     listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
 
 
+@app.route('/exercices_fr', methods=['GET'])
+def exercices():
+    return render_template("exercices_fr.html")
+
+@app.route("/load_sentences")
+def load_sentences():
+    sample_exercices = random.sample(sentences, 5)
+    questions = []
+    for sentence, choices, correct in sample_exercices:
+        questions.append({
+            "sentence": sentence,
+            "choices": choices,
+            "correct": correct
+        })
+    return jsonify(questions)
     if possede_liste(listes_utilisateur, id_utilisateur, list_id):
         b = base_de_donnees.BaseDeDonnees()
         liste = b.obtenir_liste_complete(list_id)
