@@ -3,7 +3,7 @@ import string
 from flask import Flask, render_template, request, jsonify, g, session, redirect
 from flask_session import Session
 import psycopg2
-import mot_en_folie
+from . import mot_en_folie
 import json
 from pathlib import Path
 

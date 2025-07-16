@@ -1,4 +1,6 @@
-async function load_questions() {
+async function loadQuestions() {
+  console.log("This message will appear in the browser's developer console.");      let score = 0;
+
   const exemples = await fetch("/load_sentences");
   const data = await exemples.json();
 
@@ -25,17 +27,17 @@ async function load_questions() {
   });
 }
 
-window.onload = load_questions;
+window.onload = loadQuestions;
 
 
-    function check_answers() {
+    function checkAnswers() {
       const questions = document.querySelectorAll('.question');
-      let score = 0;
+      console.log("This message will appear in the browser's developer console.");      let score = 0;
       questions.forEach(q => {
 
         const correct = q.dataset.answer;
         const selected = q.querySelector('select').value;
-        const result = q.querySelector('.result');
+        const result = q.querySelector('.resultat');
 
         if (selected === "") {
           result.textContent = "Choose an option.";
