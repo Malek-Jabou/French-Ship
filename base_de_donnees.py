@@ -315,7 +315,6 @@ class BaseDeDonnees:
         return mots_revision 
     
     def utilisateur_possede_liste(self, id_liste, id_utilisateur_donne):
-        
         requete = ("""
             SELECT id_utilisateur FROM listes_de_mots WHERE id_liste = %s
         """)
@@ -325,6 +324,19 @@ class BaseDeDonnees:
         id_utilisateur_liste = curseur.fetchone()[0]
         return id_utilisateur_donne == id_utilisateur_liste
         
+    def liste_contient_mots(self, id_liste):
+        requete = ("""
+            SELECT EXISTS (
+                SELECT * FROM mots_listes WHERE id_liste = %s
+            );
+        """)
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(requete, (id_liste, ))
+        resultat = curseur.fetchone()[0]
+        self.deconnecter()
+        return resultat   
+    
 
     def obtenir_listes_mot_utilisateur(self, id_utilisateur):
         """
