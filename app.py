@@ -581,6 +581,14 @@ def consulter_liste(list_id):
     id_utilisateur = authentification.get("id_utilisateur")
     bd = base_de_donnees.BaseDeDonnees()
     listes_utilisateur = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
+    if possede_liste(listes_utilisateur, id_utilisateur, list_id):
+        b = base_de_donnees.BaseDeDonnees()
+        liste = b.obtenir_liste_complete(list_id)
+        return render_template('consulter_liste.html', liste=liste)
+    else:
+        chaine = f'La liste demandée ne vous appartient pas'
+        flash(chaine)
+        return redirect('/tableau_listes')
 
 
 @app.route('/exercices_fr', methods=['GET'])
