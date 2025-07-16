@@ -326,7 +326,8 @@ def learn_list(id_liste):
     bd = base_de_donnees.BaseDeDonnees()
 
     if bd.utilisateur_possede_liste(id_liste, authentification.get("id_utilisateur")): 
-        return render_template('list_learning.html', id_liste=id_liste)
+        liste_contient_mots = bd.liste_contient_mots(id_liste)
+        return render_template('list_learning.html', id_liste=id_liste, liste_contient_mots=liste_contient_mots)
     else:
         return redirect('/')
 
