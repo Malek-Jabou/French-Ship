@@ -3,6 +3,9 @@ from mot import Mot
 from datetime import datetime, timedelta
 from liste_mot import ListeMot
 from revision_mot import RevisionMot
+from exercice_francais import ExerciceFrancais
+from collections import defaultdict
+
 
 def construire_mot(donnees):
     """
@@ -103,8 +106,8 @@ class BaseDeDonnees:
         if self.connection is None:
             self.connection = psycopg2.connect(
                 database="Test_french_ship",
-                user="Malek",
-                password="Malek",
+                user="Nicolas",
+                password="Nicolas",
                 host="127.0.0.1",
                 port=5432
             )
@@ -564,6 +567,7 @@ class BaseDeDonnees:
             return construire_exercice(donnees_exercice)
 
         except Exception as e:
+            print(e)
             self.connection.rollback()
             return False
         finally:

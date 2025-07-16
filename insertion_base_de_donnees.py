@@ -3,11 +3,8 @@
     Script générant le script sql nécessaire à la création
     de la base de données.
 
-    TODO: Actuellement, elle ne permet pas de créer les liste de mots
-          par défaut que le système devrait avoir.
-
     Auteur: Nicolas Roy
-    Dernière modification: 10 Juin 2025
+    Dernière modification: 16 Juillet 2025
 """
 from extracteur_mots import obtenir_ensemble_mots
 from extracteur_phrases import ajouter_exemples_phrases
@@ -350,11 +347,78 @@ def ajouter_utilisateur_test():
         exit(1)
 
 
+def ajouter_exercices(fichier_exercices):
+    """
+        Ajoute des exercices de francais dans la bd,
+        le fichier doit respecter le format suivant:
+        <phrase> || choix de réponse || réponse
+
+        ex:
+        Le ___ est ___ la table. || chat, tomate, cheval | sur, derrière, chez || chat | sur
+    """
+    with open(fichier_exercices, encoding="utf-8") as fichier:
+        bd = BaseDeDonnees()
+        connection = bd.obtenir_connection()
+        curseur = connection.cursor()
+        for ligne in fichier:
+            element = ligne.split('||')
+            phrase = element[0]
+            element_choix = element[1].split('|')
+            element_reponse = element[2].split('|')
+            phrase_trim = phrase.strip()
+            phrase_corrige = corriger_strings(phrase_trim)
+            requete = f"""
+                INSERT into phrase_exemples (phrase) values (%s)
+                returning id_phrase_exemple
+            """
+            curseur.execute(requete, (phrase_corrige, ))
+            id_phrase = curseur.fetchone()[0]
+            position = 0
+            for sous_element_choix in element_choix:
+                choix = sous_element_choix.split(',')
+                for c in choix:
+                    c_strip = c.strip()
+                    c_corrige = corriger_strings(c_strip)
+                    requete = f"""
+                        INSERT into elements_phrase (id_phrase_exemple, position) values (%s, %s)
+                        returning id_element
+                    """
+                    curseur.execute(requete, (id_phrase, position))
+                    id_element = curseur.fetchone()[0]
+                    requete = f"""
+                        INSERT into choix_phrases (id_element, choix) values (%s, %s)
+                    """
+                    curseur.execute(requete, (id_element, c_corrige))
+                position += 1
+
+            position = 0
+            for sous_element_reponse in element_reponse:
+                reponses = sous_element_reponse.split(',')
+                for r in reponses:
+                    r_strip = r.strip()
+                    r_corrige = corriger_strings(r_strip)
+                    requete = f"""
+                        INSERT into elements_phrase (id_phrase_exemple, position) values (%s, %s)
+                        returning id_element
+                    """
+                    curseur.execute(requete, (id_phrase, position))
+                    id_element = curseur.fetchone()[0]
+                    requete = f"""
+                        INSERT into reponses_phrases (id_element, reponse) values (%s, %s)
+                    """
+                    curseur.execute(requete, (id_element, r_corrige))
+                position += 1
+
+        connection.commit()
+        bd.deconnecter()
+
+
 def main():
     ensemble_mots = obtenir_ensemble_mots("kaikki.org-dictionary-French.json")
     ajouter_exemples_phrases("fra_sentences.tsv", ensemble_mots)
     script_sql(ensemble_mots)
     ajouter_utilisateur_test()
+    ajouter_exercices("exercice_francais.txt")
 
 
 main()
