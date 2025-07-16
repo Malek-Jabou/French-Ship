@@ -34,14 +34,12 @@
          <div class="learn-option-box-title">Review your viewed words</div>
          </a>
       </div>
-      <div class="learn-option-box">
-         <a href="{{ url_for('exercices') }}">
+      <a href="{{ url_for('exercices') }}" class="learn-option-box">
          <div class="learn-option-box-img">
-         <img src="/static/images/book.png" alt="Picture of a book">
-            </div>
-         <div class="learn-option-box-title">Do some exercices</div>
-         </a>
-      </div>
+            <img src="{{ url_for('static', filename='images/book.png') }}" alt="Book">
+         </div>
+         <div class="learn-option-box-title">Do some exercises</div>
+      </a>
    </div>
 </main>
 {% endblock %}
