@@ -313,6 +313,17 @@ class BaseDeDonnees:
             obj_mot = self.obtenir_mot(mot_fr, type_mot)
             mots_revision.append(RevisionMot(obj_mot, facteur_aisance, intervalle_revision))
         return mots_revision 
+    
+    def utilisateur_possede_liste(self, id_liste, id_utilisateur_donne):
+        
+        requete = ("""
+            SELECT id_utilisateur FROM listes_de_mots WHERE id_liste = %s
+        """)
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(requete, (id_liste, ))
+        id_utilisateur_liste = curseur.fetchone()[0]
+        return id_utilisateur_donne == id_utilisateur_liste
         
 
     def obtenir_listes_mot_utilisateur(self, id_utilisateur):
@@ -358,10 +369,10 @@ class BaseDeDonnees:
         )
         curseur.execute(requete, (id_liste, ))
         mots_info = curseur.fetchall()
+        self.deconnecter()
         mots = []
         for mot, type_mot in mots_info:
-            b = BaseDeDonnees()
-            mot_obj = b.obtenir_mot(mot, type_mot)
+            mot_obj = self.obtenir_mot(mot, type_mot)
             if mot_obj:
                 mots.append(mot_obj)
         return ListeMot(id_liste, titre, mots)
