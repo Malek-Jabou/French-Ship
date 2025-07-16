@@ -9,7 +9,6 @@
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_games.css') }}" />
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/phrases.css') }}" />
 
     <!-- JavaScript -->
@@ -74,23 +73,18 @@
 </header>
 
 
-<body>
-    
-<section class="game-section">
-    <div class="game-card">
-  <h1 style="margin-left: 20px;">Exercices de francais</h1>
+<!--<body>-->
+<section class="quiz-section">
+    <div class="quiz-card">
+        <h1>French exercises </h1>
+
+        <h2 class="instruction">
+            Complete the sentences with the correct words :
+        </h2>
 
   <div id="questions"></div>
 
-  <div  id="affichage_score" style="margin: 20px; font-weight: bold;"></div>
-
-  <button style="margin-left: 20px;" onclick="checkAnswers()">Vérifier</button>
-  <button onclick="location.reload()">Recommencer</button>
-
-</div class="game-card">
-</section class="game-section">
-
-</body>
+<!--</body>-->
 
 <footer class="corporate-footer">
 
