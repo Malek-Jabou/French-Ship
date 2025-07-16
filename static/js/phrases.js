@@ -25,10 +25,11 @@ async function loadQuestions() {
 
     container.appendChild(div);
   });
+  container.appendChild(ol);
 }
 
-window.onload = loadQuestions;
 
+window.onload = loadQuestions;
 
     function checkAnswers() {
       const questions = document.querySelectorAll('.question');
@@ -52,4 +53,6 @@ window.onload = loadQuestions;
         }
       });
     document.getElementById('affichage_score').textContent = `Score : ${score} / ${questions.length}`;
+      document.getElementById('verifyBtn').style.display  = 'none';
+      document.getElementById('restartBtn').style.display = 'inline-block';
     }
