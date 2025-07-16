@@ -323,7 +323,12 @@ def learn_list(id_liste):
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
     
-    return render_template('list_learning.html', id_liste=id_liste)
+    bd = base_de_donnees.BaseDeDonnees()
+
+    if bd.utilisateur_possede_liste(id_liste, authentification.get("id_utilisateur")): 
+        return render_template('list_learning.html', id_liste=id_liste)
+    else:
+        return redirect('/')
 
 @app.route('/list/<int:id_liste>/data', methods=['GET'])
 def get_list_data(id_liste):
@@ -334,12 +339,13 @@ def get_list_data(id_liste):
         return redirect('/login')
 
     bd = BaseDeDonnees()
-    liste_mots = []
-    liste_mots.append(bd.obtenir_mot("manger", "verb"))
-    liste_mots.append(bd.obtenir_mot("boire", "verb"))
-    liste_mots.append(bd.obtenir_mot("avancer", "verb"))
-    return jsonify([mot.convertir_vers_dictionnaire() for mot in liste_mots])
 
+    if bd.utilisateur_possede_liste(id_liste, authentification.get("id_utilisateur")): 
+        liste_mots = bd.obtenir_liste_complete(id_liste)
+        return jsonify([mot.convertir_vers_dictionnaire() for mot in liste_mots.mots])
+    else:
+        return redirect('/')
+    
 @app.route('/learn/list/submit_new_word_learned', methods=['POST'])
 def submit_new_word_learned():
 
