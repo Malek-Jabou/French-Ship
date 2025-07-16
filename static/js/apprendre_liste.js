@@ -9,16 +9,27 @@ async function demarrerApprentissage(idListe) {
         document.getElementById("traductions").innerHTML = "<b>Translations: </b>" + convertirTabVersChaine(contenuMot.traductions);
 
         if (contenuMot.synonymes.length > 0) {
+            document.getElementById("synonymes").style.display = "block";
             document.getElementById("synonymes").innerHTML = "<b>Synonyms: </b>" + convertirTabVersChaine(contenuMot.synonymes);
+        } else {
+            document.getElementById("synonymes").style.display = "none";
         }
 
         if (contenuMot.antonymes.length > 0) {
+            document.getElementById("antonymes").style.display = "block";
             document.getElementById("antonymes").innerHTML = "<b>Antonyms: </b>" + convertirTabVersChaine(contenuMot.antonymes);
+        } else {
+            document.getElementById("antonymes").style.display = "none";
         }
 
         if (contenuMot.exemples_phrase.length > 0) {
+            document.getElementById("sentence-examples-title").style.display = "block";
+            document.getElementById("exemples-phrase").style.display = "block";
             document.getElementById("exemples-phrase").innerHTML = '';
             ajouterExemplesAListe(document.getElementById("exemples-phrase"), contenuMot.exemples_phrase); 
+        } else {
+            document.getElementById("sentence-examples-title").style.display = "none";
+            document.getElementById("exemples-phrase").style.display = "none";
         }
     }
 

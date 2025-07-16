@@ -1,6 +1,6 @@
 {% extends "page_layout.html" %}
 
-{% block page_title %}Welcome!{% endblock %}
+{% block page_title %}User lists{% endblock %}
 
 {% block style %}
 <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
@@ -19,7 +19,7 @@
       <div class="lists-actions">
          <a href="{{ url_for('tableau_listes') }}"  class="btn btn-secondary">Back to 'My Lists'</a>
          <a href="{{ url_for('gerer_liste', liste_id=liste.id) }}" class="btn btn-secondary">Manage List</a>
-         <a href="#" class="btn btn-primary">Review Lists</a>
+         <a href="#" class="btn btn-primary" onclick="location.replace('/learn/list/{{liste.id}}')">Learn list</a>
          <a href="{{ url_for('supprimer_liste', liste_id=liste.id) }}" class="btn btn-supprimer">Remove List</a>
       </div>
 

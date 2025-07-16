@@ -17,6 +17,7 @@
 
 <section class="espace-apprendre-reviser">
 
+    {% if liste_contient_mots %}
 
     <div id="conteneur-espace-gauche">
         <div id="conteneur-barre-progression">
@@ -52,22 +53,35 @@
         <div class="boutons-fin-apprentissage">
             <button type="button" id="bouton-reapprendre" onclick="location.reload()">Relearn</button>
 
-            <button type="button" id="bouton-revenir-arriere" onclick="location.replace('/')">Go back</button>
+            <button type="button" id="bouton-revenir-arriere" onclick="history.back()">Go back</button>
         </div>
 
-
-
-        
-
     </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            demarrerApprentissage({{ id_liste }});
+        });
+    </script>
+
+    {% else %}
+
+    <div class="conteneur-elem-pas-revision">
+
+        <img src="{{ url_for('static', filename='images/favicon.png') }}" alt="website logo">
+
+        <span id="msg-aucun-mots-pret">
+            The list currently has no words to be learned
+        </span>
+    
+        <div class="boutons-fin-apprentissage">
+            <button type="button" id="bouton-revenir-arriere" onclick="history.back()">Go back</button>
+        </div>
+    </div>
+
+    {% endif %}
 
     
 </section>
 
-
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        demarrerApprentissage({{ id_liste }});
-    });
-</script>
 {% endblock %}
