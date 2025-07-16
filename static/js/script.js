@@ -52,3 +52,12 @@
         });
     });
 })();
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.learn-option-box').forEach((el, i) => {
+        setTimeout(() => {
+            el.classList.add('visible');
+        }, 200 * i);
+    });
+});
+
