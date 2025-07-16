@@ -1,0 +1,46 @@
+.learn-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.underline-title {
+    font-size: 2rem;
+    font-weight: 900;
+    text-decoration: underline;
+}
+
+.learning-options {
+    display: flex;
+    justify-content: space-evenly;
+    margin: 3rem 0;
+}
+
+.learn-option-box {
+    border: 2px solid #424242;
+    border-radius: 8px;
+    padding: 2rem 2rem;
+    min-width: 250px;
+    min-height: 325px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    gap: 3rem;
+}
+
+.learn-option-box:hover {
+    background: #96c9d6;
+    transform: scale(1.05);
+}
+
+.learn-option-box-img .learn-option-box-title {
+    display: flex;
+    justify-content: center;
+}
+
+.learn-option-box-title {
+    font-weight: 600;
+}
