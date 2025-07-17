@@ -144,7 +144,7 @@ main {
 
 .learn-option-box-img img {
     max-width: 70%;
-    height: auto;
+    height: 150px;
     object-fit: contain;
     transition: transform 0.3s;
 }
