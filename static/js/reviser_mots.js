@@ -1,5 +1,3 @@
-demarrerApprentissage();
-
 async function demarrerApprentissage() {
     const reponseRevisionMots = await obtenirDonneesRevision();
     let indiceCarte = 0;
