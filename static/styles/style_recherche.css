@@ -231,3 +231,94 @@
     outline: 2px solid #BBB;
     outline-offset: 2px;
 }
+
+/*──────────────────────────────────────────────────
+  PAGINATION
+──────────────────────────────────────────────────*/
+
+.pagination-container {
+    display: flex;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.pagination-list {
+    display: inline-flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 0.25rem;
+}
+
+.page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid #dfe2e5;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #24292f;
+    text-decoration: none;
+    font-size: 0.875rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.page-item:not(.active) .page-link:hover {
+    background-color: #f6f8fa;
+    border-color: #0366d6;
+}
+
+.page-item.active .page-link,
+.page-item.active .page-link:hover {
+    background-color: #C04E2D;
+    border-color:     #C04E2D;
+    color: #fff;
+    cursor: default;
+}
+
+.page-item.disabled .page-link {
+    background-color: #fafbfc;
+    border-color: #e1e4e8;
+    color: #959da5;
+    cursor: default;
+}
+
+.page-item.ellipsis .page-link {
+    background: none;
+    border: none;
+    color: #57606a;
+    cursor: default;
+}
+
+.pagination-select {
+    margin-left: auto;
+    position: relative;
+}
+
+.page-select {
+    margin-left: 1rem;
+    width: 3.5rem;
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    border: 1px solid #dfe2e5;
+    border-radius: 4px;
+    background-color: #fff;
+    font-size: 0.875rem;
+    color: #24292f;
+    cursor: pointer;
+}
+
+.pagination-select::after {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #57606a;
+    font-size: 0.75rem;
+}
+
