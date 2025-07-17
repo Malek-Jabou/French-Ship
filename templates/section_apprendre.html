@@ -1,6 +1,6 @@
 {% extends "page_layout.html" %}
 
-{% block page_title %}Welcome!{% endblock %}
+{% block page_title %}Learn!{% endblock %}
 
 {% block style %}
 <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
@@ -26,12 +26,12 @@
 
    <!-- PROJECT LIST -->
    <div class="learning-options">
-      <a href="{{ url_for('review_words_seen') }}" class="learn-option-box">
+         <a href="{{ url_for('review_words_seen') }}" class="learn-option-box">
          <div class="learn-option-box-img">
             <img src="/static/images/review_progress.png" alt="Sign with `In progress` written on it.">
          </div>
          <div class="learn-option-box-title">Review your viewed words</div>
-      </a>
+         </a>
       <a href="{{ url_for('exercices') }}" class="learn-option-box">
          <div class="learn-option-box-img">
             <img src="{{ url_for('static', filename='images/book.png') }}" alt="Book">
