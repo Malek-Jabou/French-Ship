@@ -61,3 +61,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+    const select = document.getElementById('page-select');
+    if (!select) return;
+
+    select.addEventListener('change', () => {
+        const page  = parseInt(select.value, 10);
+        const limit = parseInt(select.dataset.limit, 10);
+        const params = new URLSearchParams(window.location.search);
+        params.set('offset', (page - 1) * limit);
+        window.location.search = params.toString();
+    });
+});
