@@ -10,6 +10,7 @@ from base_de_donnees import BaseDeDonnees
 from mot import Mot
 from revision_mot import RevisionMot
 import json
+import math
 from pathlib import Path
 from . import base_de_donnees
 from urllib.parse import unquote
@@ -332,33 +333,61 @@ def suggest():
     suggestions = [{"mot": m, "type_mot": t} for m, t in results]
     return jsonify(suggestions)
 
+def make_pagination(current_page, total_pages, window=2):
+    pages = []
+    if total_pages <= 1:
+        return pages
+
+    pages.append(1)
+    start = max(2, current_page - window)
+    end   = min(total_pages - 1, current_page + window)
+
+    if start > 2:
+        pages.append(None)
+
+    for p in range(start, end + 1):
+        pages.append(p)
+
+    if end < total_pages - 1:
+        pages.append(None)
+
+    pages.append(total_pages)
+    return pages
 
 @app.route('/research')
 def research():
-    q      = request.args.get('q', '').strip().lower()
-    offset = int(request.args.get('offset', 0))
-    limit  = 10
-
-    results = []
-    has_more = False
+    q            = request.args.get('q', '').strip().lower()
+    offset       = int(request.args.get('offset', 0))
+    limit        = 10
+    results      = []
+    total        = 0
 
     if q:
-        bd = BaseDeDonnees()
+        bd        = BaseDeDonnees()
         all_apercus = bd.obtenir_apercu_mots()
-        filtered = [
-            (m, t) for m, t in all_apercus
-            if m.lower().startswith(q)
-        ]
-        total = len(filtered)
-        page = filtered[offset:offset + limit]
-        results = [{"mot": m, "type_mot": t} for m, t in page]
-        has_more = (offset + limit) < total
+        filtered  = [(m, t) for m, t in all_apercus if m.lower().startswith(q)]
+        total     = len(filtered)
+        slice_    = filtered[offset:offset + limit]
+        results   = [{"mot": m, "type_mot": t} for m, t in slice_]
 
-    return render_template('recherche.html',
-                           query=q,
-                           results=results,
-                           offset=offset,
-                           has_more=has_more)
+    total_pages  = math.ceil(total / limit) if total else 0
+    current_page = (offset // limit) + 1 if total else 0
+    pages        = make_pagination(current_page, total_pages)
+
+    return render_template(
+        'recherche.html',
+        query=current_page and q or '',
+        results=results,
+        offset=offset,
+        limit=limit,
+        total=total,
+        total_pages=total_pages,
+        current_page=current_page,
+        pages=pages
+    )
+
+if __name__ == '__main__':
+    app.run(debug=True)
 
 @app.route('/login')
 def login():
