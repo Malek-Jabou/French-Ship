@@ -1,12 +1,11 @@
 .profil{
     margin: 0 2rem;
-    gap: 1rem
+    gap: 3rem;
+    display: flex;
+    flex-direction: row;
 }
 
-/**
-    PROFIL : ZONE DE GAUCHE
- */
-.profil-left{
+.profil-zone{
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -15,6 +14,11 @@
     border-radius: 3%;
     overflow: hidden;
 }
+
+/**
+    PROFIL : ZONE DE GAUCHE
+ */
+
 
 .profil-color {
     min-height: 12rem;
@@ -59,3 +63,22 @@
 /**
     PROFIL : ZONE DE DROITE
  */
+
+.title-biography {
+    font-size: xx-large;
+    margin: 0;
+}
+
+.right-zone {
+    margin-top: 2rem;
+    flex: 1;
+    border-radius: 0;
+}
+
+.right-zone-info {
+    margin: 1rem;
+}
+
+.biography {
+
+}
