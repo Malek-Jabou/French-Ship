@@ -79,9 +79,6 @@
     margin: 1rem;
 }
 
-.biography {
-
-}
 
 
 /**
@@ -99,6 +96,7 @@
 .public-list-text {
     font-size: xx-large;
     margin: 4rem 0 0 0;
+    text-decoration: underline;
     text-align: center;
 }
 
