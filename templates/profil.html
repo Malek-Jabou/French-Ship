@@ -5,6 +5,8 @@
 {% block style %}
 <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
 <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_profil.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_tableau_listes.css') }}" />
+
 
 {% endblock%}
 
@@ -33,7 +35,35 @@
          </div>
       </div>
    </div>
-   <hr class="section-separator"/>
 
+   <!-- PUBLIC LIST -->
+   <h3 class="public-list-text">Latest published lists</h3>
+   <div class="public-list">
+      {% if lists %}
+      {% for lst in lists %}
+      <a href="{{ url_for('consulter_liste', list_id=lst.id) }}" class="list-item">
+         <div class="project-item">
+            <span class="folder-icon">{{ lst.title[0] | upper }}</span>
+
+            <div class="project-info">
+               <span class="project-title">{{ lst.title }}</span>
+            </div>
+
+            <div class="project-actions">⋯</div>
+         </div>
+      </a>
+      {% if not loop.last %}
+      <hr class="item-separator"/>
+      {% endif %}
+      {% endfor %}
+      {% else %}
+      <div class="empty-state lists-actions">
+         <p>You have no public lists added yet...</p> <!-- TODO Avoir une option si tu es l<utilisateur ou non -->
+      </div>
+      {% endif %}
+   </div>
+   <div class="center-btn-setting">
+      <a class="btn btn-primary btn-setting" href="#">Manage your account</a>
+   </div>
 </main>
 {% endblock %}

@@ -16,7 +16,7 @@
 }
 
 /**
-    PROFIL : ZONE DE GAUCHE
+    PROFIL : LEFT ZONE
  */
 
 
@@ -61,7 +61,7 @@
 }
 
 /**
-    PROFIL : ZONE DE DROITE
+    PROFIL : RIGHT ZONE
  */
 
 .title-biography {
@@ -81,4 +81,42 @@
 
 .biography {
 
+}
+
+
+/**
+    PUBLIC LISTS
+ */
+
+.public-list {
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+
+.public-list-text {
+    font-size: xx-large;
+    margin: 4rem 0 0 0;
+    text-align: center;
+}
+
+/**
+    SETTINGS BUTTON
+ */
+.btn-setting{
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    margin-left: 0.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.center-btn-setting {
+    display: flex;
+    justify-content: center;
+    margin: 1rem;
 }
