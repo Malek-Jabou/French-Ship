@@ -1,0 +1,35 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}Profil{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_profil.css') }}" />
+
+{% endblock%}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+{% endblock %}
+{% block content %}
+<main class="profil">
+   <div class="profil-left">
+      <div class="profil-color">
+      </div>
+      <div class="profil-info">
+         <img class="circle-img centre-profil-left" src="{{ url_for('static', filename='images/avatar_exemple.png') }}" alt="Image de profil de l'utilisateur">
+         <div class="profil-info-text">
+            <h3 class="centre-profil-left username">username</h3>
+            <h3 class="centre-profil-left country">pays</h3>
+         </div>
+      </div>
+   </div>
+   <div class="profil-right">
+
+   </div>
+
+   <hr class="section-separator"/>
+
+</main>
+{% endblock %}

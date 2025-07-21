@@ -1,0 +1,61 @@
+.profil{
+    margin: 0 2rem;
+    gap: 1rem
+}
+
+/**
+    PROFIL : ZONE DE GAUCHE
+ */
+.profil-left{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 40%;
+    border: #2C2C2C 4px solid;
+    border-radius: 3%;
+    overflow: hidden;
+}
+
+.profil-color {
+    min-height: 12rem;
+    background: #A84300;
+}
+
+.profil-info {
+    border-top: #2C2C2C 4px solid;
+    min-height: 12rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem
+}
+
+.circle-img {
+    border: #2C2C2C 4px solid;
+    border-radius: 50%;
+    width: 175px;
+    height: 175px;
+}
+
+.centre-profil-left {
+    transform: translateX(1rem) translateY(-6rem);
+}
+
+.profil-info-text {
+    display: flex;
+    gap: 0.5rem;
+    flex-direction: column;
+}
+
+.username {
+    font-size: xxx-large;
+    margin: 0;
+}
+
+.country {
+    font-size: x-large;
+    margin: 0;
+}
+
+/**
+    PROFIL : ZONE DE DROITE
+ */
