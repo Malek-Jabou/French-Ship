@@ -50,7 +50,13 @@
                <span class="project-title">{{ lst.title }}</span>
             </div>
 
-            <div class="project-actions">⋯</div>
+            <div class="project-actions">
+               {% if est_utilisateur %}
+               ⋯
+               {% else %}
+                <a class="btn btn-primary btn-add-to-list" href="#">Add to your lists</a>
+               {% endif %}
+            </div>
          </div>
       </a>
       {% if not loop.last %}
@@ -59,7 +65,12 @@
       {% endfor %}
       {% else %}
       <div class="empty-state lists-actions">
-         <p>You have no public lists added yet...</p> <!-- TODO Avoir une option si tu es l<utilisateur ou non -->
+         {% if est_utilisateur %}
+         <p>You have no public lists added yet...</p>
+         {% else %}
+         <p>This user has not shared any lists yet...</p> 
+         {% endif %}
+         }
       </div>
       {% endif %}
    </div>
