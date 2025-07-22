@@ -1,0 +1,46 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}Profil{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_profil.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_tableau_listes.css') }}" />
+
+
+{% endblock%}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+{% endblock %}
+{% block content %}
+<main>
+   <div class="profil">
+      <form id="save-changes" action="{{ url_for('modify_profile') }}" onsubmit="return validerChangement()" method="post">
+      <div class="profil-zone">
+         <div class="profil-color"></div>
+         <div class="profil-info">
+            <img class="circle-img centre-profil-left" src="{{ url_for('static', filename=profil.photo) }}" alt="Image de profil de l'utilisateur">
+            <div class="profil-info-text">
+               <h3 class="centre-profil-left username">{{ profil.prenom }} {{ profil.nom }}</h3>
+               <h3 class="centre-profil-left country">{{ profil.pays }}</h3>
+            </div>
+         </div>
+      </div>
+      <div class="profil-zone right-zone">
+         <div class="right-zone-info">
+            <h3 class="title-biography">About me:</h3>
+            <hr class="section-separator"/>
+            <h4 class="biography">{{ profil.biographie }}</h4>
+         </div>
+      </div>
+      </form>
+   </div>
+
+   <div class="center-btn-setting">
+      <a class="btn btn-primary btn-setting" href="{{ url_for('profil', id_utilisateur=id_utilisateur) }}">Save changes</a>
+      <a class="btn btn-primary btn-setting" href="{{ url_for('profil', id_utilisateur=id_utilisateur) }}">Return to profil</a>
+   </div>
+</main>
+{% endblock %}

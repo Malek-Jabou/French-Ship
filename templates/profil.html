@@ -50,6 +50,14 @@
                <span class="project-title">{{ lst.title }}</span>
             </div>
 
+            <!-- 3) Likes -->
+            <div class="project-likes">
+            </div>
+
+            <!-- 4) date creation -->
+            <div class="project-date">
+            </div>
+
             <div class="project-actions">
                {% if est_utilisateur %}
                ⋯
@@ -76,7 +84,7 @@
    </div>
    {% if est_utilisateur %}
    <div class="center-btn-setting">
-      <a class="btn btn-primary btn-setting" href="#">Manage your account</a>
+      <a class="btn btn-primary btn-setting" href="{{ url_for('manage_account') }}">Manage your account</a>
    </div>
    {% endif %}
 </main>
