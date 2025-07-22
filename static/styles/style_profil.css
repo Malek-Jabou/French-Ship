@@ -44,6 +44,10 @@
     transform: translateX(1rem) translateY(-6rem);
 }
 
+.centre-profil-left input {
+    margin-right: 2rem;
+}
+
 .profil-info-text {
     display: flex;
     gap: 0.5rem;
@@ -52,12 +56,12 @@
 
 .username {
     font-size: xxx-large;
-    margin: 0;
+    margin: 0 2rem 0 0;
 }
 
 .country {
     font-size: x-large;
-    margin: 0;
+    margin: 0 2rem 0 0;
 }
 
 /**
@@ -126,4 +130,17 @@
     display: flex;
     justify-content: center;
     margin: 1rem;
+}
+
+textarea {
+    resize: none;
+    width: 600px;
+    height: 425px;
+}
+
+.title-manage-account {
+    text-align: center;
+    font-size: xx-large;
+    margin: 0 0 2rem 0;
+    text-decoration: underline;
 }

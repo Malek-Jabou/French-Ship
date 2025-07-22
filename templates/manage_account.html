@@ -16,31 +16,36 @@
 {% endblock %}
 {% block content %}
 <main>
+   <h2 class="title-manage-account">Edit your profile information</h2>
    <div class="profil">
-      <form id="save-changes" action="{{ url_for('modify_profile') }}" onsubmit="return validerChangement()" method="post">
-      <div class="profil-zone">
-         <div class="profil-color"></div>
-         <div class="profil-info">
-            <img class="circle-img centre-profil-left" src="{{ url_for('static', filename=profil.photo) }}" alt="Image de profil de l'utilisateur">
-            <div class="profil-info-text">
-               <h3 class="centre-profil-left username">{{ profil.prenom }} {{ profil.nom }}</h3>
-               <h3 class="centre-profil-left country">{{ profil.pays }}</h3>
+         <div class="profil-zone">
+            <div class="profil-color"></div>
+            <div class="profil-info">
+               <img class="circle-img centre-profil-left" src="{{ url_for('static', filename=profil.photo) }}" alt="Image de profil de l'utilisateur">
+               <div class="profil-info-text">
+                  <input class="centre-profil-left username" type="text" name="prenom" value="{{ profil.prenom }}" />
+                  <input class="centre-profil-left username" type="text" name="nom" value="{{ profil.nom }}" />
+                  <input class="centre-profil-left country" type="text" name="pays" value="{{ profil.pays }}" />
+               </div>
             </div>
          </div>
-      </div>
-      <div class="profil-zone right-zone">
-         <div class="right-zone-info">
-            <h3 class="title-biography">About me:</h3>
-            <hr class="section-separator"/>
-            <h4 class="biography">{{ profil.biographie }}</h4>
+         <div class="profil-zone right-zone">
+            <div class="right-zone-info">
+               <h3 class="title-biography">About me:</h3>
+               <hr class="section-separator"/>
+               <textarea class="biography" name="biographie" rows="5">{{ profil.biographie }}</textarea>
+            </div>
          </div>
-      </div>
-      </form>
    </div>
-
    <div class="center-btn-setting">
       <a class="btn btn-primary btn-setting" href="{{ url_for('profil', id_utilisateur=id_utilisateur) }}">Save changes</a>
       <a class="btn btn-primary btn-setting" href="{{ url_for('profil', id_utilisateur=id_utilisateur) }}">Return to profil</a>
+   </div>
+   <hr class="section-separator"/>
+   <h2 class="title-manage-account">Advanced setting</h2>
+   <div class="center-btn-setting">
+      <a class="btn btn-primary btn-supprimer" href="{{ url_for('profil', id_utilisateur=id_utilisateur) }}">Reset the review list</a>
+      <a class="btn-setting btn-supprimer" href="{{ url_for('profil', id_utilisateur=id_utilisateur) }}">Remove the account</a>
    </div>
 </main>
 {% endblock %}
