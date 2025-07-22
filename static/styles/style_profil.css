@@ -89,9 +89,8 @@
     border: 1px solid #e1e4e8;
     border-radius: 6px;
     overflow: hidden;
-    margin-top: 1rem;
+    margin: 1rem 2rem;
 }
-
 
 .public-list-text {
     font-size: xx-large;
