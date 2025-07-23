@@ -130,6 +130,7 @@
     display: flex;
     justify-content: center;
     margin: 1rem;
+    gap: 1rem;
 }
 
 textarea {
@@ -143,4 +144,22 @@ textarea {
     font-size: xx-large;
     margin: 0 0 2rem 0;
     text-decoration: underline;
+}
+
+.btn-adv-setting {
+    background-color: #a40000;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin-top: 1rem;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-adv-setting:hover {
+    background-color: #800000;
 }
