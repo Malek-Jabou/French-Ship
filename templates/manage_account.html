@@ -34,7 +34,9 @@
             <div class="right-zone-info">
                <h3 class="title-biography">About me:</h3>
                <hr class="section-separator"/>
-               <textarea id="champs-biographie" class="biography" name="biographie" rows="5">{{ profil.biographie }}</textarea>
+               <div class="textarea-container">
+                  <textarea id="champs-biographie" class="biography" name="biographie" rows="5">{{ profil.biographie }}</textarea>
+               </div>
             </div>
          </div>
    </div>
@@ -49,11 +51,19 @@
       <button id="bouton-remove-account" class="btn btn-adv-setting">Remove the account</button>
    </div>
    <!-- CONFIRM DELETE -->
-   <div id="confirm-delete">
-      <div class="confirm-delete-content">
+   <div id="confirm-delete" class="confirm-windows">
+      <div class="confirm-windows-content">
          <p>Are you sure you want to delete your account?</p>
          <button id="delete-account" class="btn btn-adv-setting">Yes, I want to delete my account</button>
          <button id="cancel-delete-account" class="btn btn-primary btn-setting">Cancel</button>
+      </div>
+   </div>
+   <!-- CONFIRM DELETE -->
+   <div id="confirm-reset-lerning" class="confirm-windows">
+      <div class="confirm-windows-content">
+         <p>Are you sure you want to delete your account?</p>
+         <button id="reset-learning" class="btn btn-adv-setting">Yes, I want to delete my account</button>
+         <button id="cancel-reset-learning" class="btn btn-primary btn-setting">Cancel</button>
       </div>
    </div>
 </main>

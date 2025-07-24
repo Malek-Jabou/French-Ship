@@ -1,4 +1,5 @@
 const boutonResetLearning = document.getElementById('bouton-reset-learning');
+const boutonCancelResetLearning = document.getElementById('cancel-reset-learning');
 
 const boutonRemoveAccount = document.getElementById('bouton-remove-account');
 const boutonCancelRemoveAccount = document.getElementById('cancel-delete-account');
@@ -16,4 +17,12 @@ boutonRemoveAccount.addEventListener("click", function() {
 
 boutonCancelRemoveAccount.addEventListener("click", function() {
     document.getElementById("confirm-delete").style.display = "none";
+})
+
+boutonResetLearning.addEventListener("click", function() {
+    document.getElementById("confirm-reset-lerning").style.display = "block";
+});
+
+boutonCancelResetLearning.addEventListener("click", function() {
+    document.getElementById("confirm-reset-lerning").style.display = "none";
 })

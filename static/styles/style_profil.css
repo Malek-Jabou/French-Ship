@@ -3,6 +3,7 @@
     gap: 3rem;
     display: flex;
     flex-direction: row;
+    min-height: 0;
 }
 
 .profil-zone{
@@ -75,15 +76,24 @@
 
 .right-zone {
     margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
     flex: 1;
     border-radius: 0;
 }
 
 .right-zone-info {
     margin: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
-
+.textarea-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
 
 /**
     PUBLIC LISTS
@@ -134,8 +144,6 @@
 
 textarea {
     resize: none;
-    width: 600px;
-    height: 425px;
 }
 
 .title-manage-account {
@@ -167,7 +175,7 @@ textarea {
     DELETE CONFIRMATION
  */
 
-#confirm-delete {
+.confirm-windows {
     display: none; /* Cachée par défaut */
     position: fixed;
     z-index: 1000; /* Pour qu’elle soit au-dessus */
@@ -179,7 +187,7 @@ textarea {
     background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
 }
 
-.confirm-delete-content {
+.confirm-windows-content {
     background-color: #fff;
     margin: 15% auto;
     padding: 20px;
