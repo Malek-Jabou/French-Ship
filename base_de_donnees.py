@@ -632,7 +632,6 @@ class BaseDeDonnees:
         finally:
             self.deconnecter()
 
-
     def retirer_compte(self, id_utilisateur):
         """
         Retirer tous les données liées à un utilisateur
@@ -660,3 +659,19 @@ class BaseDeDonnees:
             return False
         finally:
             self.deconnecter()
+
+    def copier_liste_mots(self, id_nouvelle_liste, mots):
+          try:
+              self.obtenir_connection()
+              curseur = self.connection.cursor()
+              for m in mots:
+                  mot_str = m.mot
+                  type_mot = m.type_mot
+                  curseur.execute("INSERT INTO mots_listes (mot_francais, type_mot, id_liste) VALUES (%s, %s, %s);", (mot_str, type_mot, id_nouvelle_liste))
+              self.connection.commit()
+              return True
+          except Exception as e:
+              self.connection.rollback()
+              return False
+          finally:
+              self.deconnecter()

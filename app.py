@@ -862,6 +862,32 @@ def copier_liste(list_id):
     list = b.obtenir_liste_complete(list_id)
     return render_template('copier_liste.html', liste=list)
 
+
+@app.route('/bd/copier_liste')
+def bd_copier_liste():
+    # Check Authentification
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    # Get données et le id_utilisateur
+    id_utilisateur = authentification.get("id_utilisateur")
+    donnees_liste = request.get_json()
+    if donnees_liste is None
+        return jsonify({"valide": False, "message": "Invalid body sent"}), 400
+    title = donnees_liste.get("title", "").strip()
+    if len(title) == 0:
+        return jsonify({"valide": False, "message": "Error: cannot create a list with an empty name"}), 400
+    id_liste_a_copier = donnees_liste.get("id_liste", "").strip()
+    # créer la nouvelle liste de mot
+    b = BaseDeDonnees()
+    id_nouvelle_liste = b.creer_liste_mots(id_utilisateur, title)
+    if (id_nouvelle_liste == -1):
+        return jsonify({"valide": False, "message": "Error while creating a new list"}), 500
+    # obtenir les mots de la liste a copier
+    liste = b.obtenir_liste_complete(id_liste_a_copier)
+    b.copier_liste_mots(id_nouvelle_liste, liste.mots)
+
+
 @app.errorhandler(400)
 def bad_request_error(e):
     return render_template("400.html"), 400
