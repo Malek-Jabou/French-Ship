@@ -199,7 +199,21 @@ textarea {
     gap: 1rem;
 }
 
-.confirm-delete-content p {
+.confirm-windows-content p {
     margin: 0;
     font-weight: 600;
+}
+
+/**
+    REPONSE JS
+ */
+
+.resultat-valide {
+    color: green;
+    text-align: center;
+}
+
+.resultat-invalude {
+    color: red;
+    text-align: center;
 }

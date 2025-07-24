@@ -7,22 +7,63 @@ const boutonCancelRemoveAccount = document.getElementById('cancel-delete-account
 const boutonSave = document.getElementById('bouton-save');
 const boutonBack = document.getElementById('bouton-back');
 
+
+// fonction pour le retour à la page précédante
 boutonBack.addEventListener('click', function () {
-    window.history.back();
+    window.location.href = "/profil";
 })
 
+/**
+ * Affiche la fenêtre de confirmation de suprression de compte
+ */
 boutonRemoveAccount.addEventListener("click", function() {
     document.getElementById("confirm-delete").style.display = "block";
 });
 
+/**
+ * Retire la fenêtre de confirmation de suprression de compte
+ */
 boutonCancelRemoveAccount.addEventListener("click", function() {
     document.getElementById("confirm-delete").style.display = "none";
 })
 
+/**
+ * Affiche la fenêtre de confirmation de réinitialisation de la liste de mots vus
+ */
 boutonResetLearning.addEventListener("click", function() {
     document.getElementById("confirm-reset-lerning").style.display = "block";
 });
 
+/**
+ * Retire la fenêtre de confirmation de réinitialisation de la liste de mots vus
+ */
 boutonCancelResetLearning.addEventListener("click", function() {
     document.getElementById("confirm-reset-lerning").style.display = "none";
+})
+
+
+boutonSave.addEventListener("click", async function () {
+    const nom = document.getElementById('champs-nom').value;
+    const prenom = document.getElementById('champs-prenom').value;
+    const pays = document.getElementById('champs-pays').value;
+    const biographie = document.getElementById('champs-biographie').value;
+    const responseSauvegarde = await fetch("/bd/modifier_profil", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            nom: nom,
+            prenom: prenom,
+            pays: pays,
+            biographie: biographie
+        })
+    });
+    const resultat = await responseSauvegarde.json();
+    const messageResultat = document.getElementById("resultat-save");
+    messageResultat.innerHTML = "";
+    const message = document.createElement("p");
+    message.textContent = resultat.message
+    message.classList.add(resultat.valide ? "resultat-valide" : "resultat-invalide");
+    messageResultat.appendChild(message);
 })
