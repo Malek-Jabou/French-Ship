@@ -216,7 +216,7 @@ class BaseDeDonnees:
         self.deconnecter()
         return construire_mot(donnees)
 
-    def obtenir_profil(self, utilisateur):
+    def obtenir_profil(self, id_utilisateur):
         """
         Retourne le profil d'un utilisateur, on None si
         l'utilisateur n'est pas dans la base de données
@@ -227,16 +227,32 @@ class BaseDeDonnees:
                    p.photo, p.biographie
             FROM utilisateurs u
             JOIN profil p ON p.id_utilisateur = u.id_utilisateur
-            where nom_utilisateur = %s
+            where u.id_utilisateur = %s
             """
         )
         self.obtenir_connection()
         curseur = self.connection.cursor()
-        curseur.execute(requete, (utilisateur, ))
-        donnees = curseur.fetchall()
+        curseur.execute(requete, (id_utilisateur, ))
+        donnees = curseur.fetchone()
         self.deconnecter()
         return construire_profil(donnees)
-    
+
+    def obtenir_nombre_mot_revise(self, id_utilisateur):
+        """
+        Retourne le nombre de mot revisé par un utilisateur
+        """
+        requete = ("""
+            SELECT COUNT(id_utilisateur)
+            from revision_mots
+            where id_utilisateur = %s;
+        """)
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(requete, (id_utilisateur, ))
+        donnee = curseur.fetchone()
+        self.deconnecter()
+        return donnee[0]
+
     def ajouter_mot_pour_revision(self, id_utilisateur, revision_mot):
 
         requete = ("""
@@ -537,6 +553,27 @@ class BaseDeDonnees:
         finally:
             self.deconnecter()
 
+    def modifier_profil(self, id, profil):
+        requete = (
+            """
+            UPDATE profil
+            SET nom = %s, prenom = %s, pays = %s, biographie = %s
+            WHERE id_utilisateur = %s
+            """
+        )
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (profil.nom, profil.prenom,
+                            profil.pays, profil.biographie, id))
+            self.connection.commit()
+            return True
+
+        except Exception as e:
+            self.connection.rollback()
+            return False
+        finally:
+            self.deconnecter()
 
     def obtenir_exercices_francais(self):
         """

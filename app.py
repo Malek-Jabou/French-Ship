@@ -9,6 +9,7 @@ import mot_en_folie
 from base_de_donnees import BaseDeDonnees
 from mot import Mot
 from revision_mot import RevisionMot
+from profil import Profil
 import json
 import math
 from pathlib import Path
@@ -181,7 +182,6 @@ def tableau_listes():
     }
 
     b = base_de_donnees.BaseDeDonnees()
-    print(session.get('authentification'))
     lists_for_tab = b.obtenir_listes_mot_utilisateur(id_utilisateur)
 
     return render_template(
@@ -758,6 +758,67 @@ def close_db(exception=None):
 
 """
 
+@app.route('/profil/<id_utilisateur>')
+def profil(id_utilisateur):
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    est_utilisateur = int(authentification.get("id_utilisateur")) == int(id_utilisateur)
+    b = BaseDeDonnees()
+    profil = b.obtenir_profil(id_utilisateur)
+    b = BaseDeDonnees()
+    # TODO Obtenir listes publiques
+    lists = b.obtenir_listes_mot_utilisateur(id_utilisateur)
+    b = BaseDeDonnees()
+    mots_decouverts = b.obtenir_nombre_mot_revise(id_utilisateur)
+    return render_template('profil.html', profil=profil, est_utilisateur=est_utilisateur, lists=lists, discovered_words=mots_decouverts)
+
+@app.route('/profil')
+def profil_utilisateur():
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    est_utilisateur = True
+    b = BaseDeDonnees()
+    id_utilisateur = authentification.get("id_utilisateur")
+    profil = b.obtenir_profil(id_utilisateur)
+    b = BaseDeDonnees()
+    # TODO Obtenir listes publiques
+    lists = b.obtenir_listes_mot_utilisateur(id_utilisateur)
+    b = BaseDeDonnees()
+    mots_decouverts = b.obtenir_nombre_mot_revise(id_utilisateur)
+    return render_template('profil.html', profil=profil, est_utilisateur=est_utilisateur, lists=lists, discovered_words=mots_decouverts)
+
+@app.route('/manage_account')
+def manage_account():
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
+    b = BaseDeDonnees()
+    profil = b.obtenir_profil(id_utilisateur)
+    return render_template('manage_account.html', profil=profil, id_utilisateur=id_utilisateur)
+
+@app.route('/bd/modifier_profil', methods=['POST'])
+def modify_profil():
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
+
+    donnees_profil = request.get_json()
+    nom = donnees_profil.get("nom", "").strip()
+    prenom = donnees_profil.get("prenom", "").strip()
+    pays = donnees_profil.get("pays", "").strip()
+    biographie = donnees_profil.get("biographie", "").strip()
+    if len(nom) > 100 or len(prenom) > 100 or len(pays) > 100:
+        return jsonify({"valide": False, "message": "At least one field is too long"}), 400
+    profil = Profil(nom, prenom, pays, "", biographie)
+    b = BaseDeDonnees()
+    resultat = b.modifier_profil(id_utilisateur, profil)
+    if not resultat:
+        return jsonify({"valide": False, "message": "Error while saving changes"}), 500
+    return jsonify({"valide": True, "message": "Saved successfully"}), 200
 
 @app.errorhandler(400)
 def bad_request_error(e):
