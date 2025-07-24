@@ -820,6 +820,20 @@ def modify_profil():
         return jsonify({"valide": False, "message": "Error while saving changes"}), 500
     return jsonify({"valide": True, "message": "Saved successfully"}), 200
 
+
+@app.route('/bd/reset_learning', methods=['POST'])
+def reset_learning():
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
+    b = BaseDeDonnees()
+    resultat = b.reinitialiser_apprentissage(id_utilisateur)
+    if not resultat:
+        return jsonify({"valide": False, "message": "Error while resetting the list"}), 500
+    return jsonify({"valide": True, "message": "Learning has been reset successfully"}), 200
+
+
 @app.errorhandler(400)
 def bad_request_error(e):
     return render_template("400.html"), 400

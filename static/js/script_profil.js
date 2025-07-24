@@ -1,8 +1,10 @@
 const boutonResetLearning = document.getElementById('bouton-reset-learning');
 const boutonCancelResetLearning = document.getElementById('cancel-reset-learning');
+const boutonConfirmResetLearning = document.getElementById('reset-learning');
 
 const boutonRemoveAccount = document.getElementById('bouton-remove-account');
 const boutonCancelRemoveAccount = document.getElementById('cancel-delete-account');
+const boutonConfirmRemoveAccount = document.getElementById('delete-account');
 
 const boutonSave = document.getElementById('bouton-save');
 const boutonBack = document.getElementById('bouton-back');
@@ -63,6 +65,20 @@ boutonSave.addEventListener("click", async function () {
     });
     const resultat = await responseSauvegarde.json();
     const messageResultat = document.getElementById("resultat-save");
+    messageResultat.innerHTML = "";
+    const message = document.createElement("p");
+    message.textContent = resultat.message
+    message.classList.add(resultat.valide ? "resultat-valide" : "resultat-invalide");
+    messageResultat.appendChild(message);
+})
+
+boutonConfirmResetLearning.addEventListener("click", async function() {
+    const responseReset = await fetch("/bd/reset_learning", {
+        method: "POST"
+    });
+    document.getElementById("confirm-reset-lerning").style.display = "none";
+    const resultat = await responseReset.json();
+    const messageResultat = document.getElementById("resultat-advanced-settings");
     messageResultat.innerHTML = "";
     const message = document.createElement("p");
     message.textContent = resultat.message
