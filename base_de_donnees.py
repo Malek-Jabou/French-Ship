@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from liste_mot import ListeMot
 from revision_mot import RevisionMot
 from exercice_francais import ExerciceFrancais
+from profil import Profil
 from collections import defaultdict
 
 
@@ -235,7 +236,7 @@ class BaseDeDonnees:
         curseur.execute(requete, (id_utilisateur, ))
         donnees = curseur.fetchone()
         self.deconnecter()
-        return construire_profil(donnees)
+        return Profil(donnees[1], donnees[2], donnees[3], donnees[4], donnees[5]) if donnees is not None else None
 
     def obtenir_nombre_mot_revise(self, id_utilisateur):
         """

@@ -393,7 +393,7 @@ if __name__ == '__main__':
 def login():
 
     session["authentification"] = {
-        "id_utilisateur": 2,
+        "id_utilisateur": 1,
         "authentifie": True
     }
 
@@ -766,6 +766,8 @@ def profil(id_utilisateur):
     est_utilisateur = int(authentification.get("id_utilisateur")) == int(id_utilisateur)
     b = BaseDeDonnees()
     profil = b.obtenir_profil(id_utilisateur)
+    if profil == None:
+        return redirect('/') # Previent si le cookie possède un id_user invalide
     b = BaseDeDonnees()
     # TODO Obtenir listes publiques
     lists = b.obtenir_listes_mot_utilisateur(id_utilisateur)
@@ -782,6 +784,8 @@ def profil_utilisateur():
     b = BaseDeDonnees()
     id_utilisateur = authentification.get("id_utilisateur")
     profil = b.obtenir_profil(id_utilisateur)
+    if profil == None:
+        return redirect('/') # Previent si le cookie possède un id_user invalide
     b = BaseDeDonnees()
     # TODO Obtenir listes publiques
     lists = b.obtenir_listes_mot_utilisateur(id_utilisateur)
@@ -797,6 +801,8 @@ def manage_account():
     id_utilisateur = authentification.get("id_utilisateur")
     b = BaseDeDonnees()
     profil = b.obtenir_profil(id_utilisateur)
+    if profil == None:
+        return redirect('/') # Previent si le cookie possède un id_user invalide
     return render_template('manage_account.html', profil=profil, id_utilisateur=id_utilisateur)
 
 @app.route('/bd/modifier_profil', methods=['POST'])
