@@ -863,7 +863,7 @@ def copier_liste(list_id):
     return render_template('copier_liste.html', liste=list)
 
 
-@app.route('/bd/copier_liste')
+@app.route('/bd/copier_liste', methods=['POST'])
 def bd_copier_liste():
     # Check Authentification
     authentification = session.get("authentification")
@@ -872,7 +872,7 @@ def bd_copier_liste():
     # Get données et le id_utilisateur
     id_utilisateur = authentification.get("id_utilisateur")
     donnees_liste = request.get_json()
-    if donnees_liste is None
+    if donnees_liste is None:
         return jsonify({"valide": False, "message": "Invalid body sent"}), 400
     title = donnees_liste.get("title", "").strip()
     if len(title) == 0:
@@ -885,7 +885,12 @@ def bd_copier_liste():
         return jsonify({"valide": False, "message": "Error while creating a new list"}), 500
     # obtenir les mots de la liste a copier
     liste = b.obtenir_liste_complete(id_liste_a_copier)
-    b.copier_liste_mots(id_nouvelle_liste, liste.mots)
+    resultat = b.copier_liste_mots(id_nouvelle_liste, liste.mots)
+    if not resultat:
+        # retirer la liste qui a été créer
+        b.supprimer_liste_mots(id_utilisateur, id_nouvelle_liste)
+        return jsonify({"valide": False, "message": "Error while copying the words in your list"}), 500
+    return jsonify({"valide": True, "message": "The list has been copied successfully"}), 200
 
 
 @app.errorhandler(400)
