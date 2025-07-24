@@ -171,7 +171,6 @@ textarea {
     text-decoration: none;
     display: inline-block;
     font-size: 16px;
-    margin-top: 1rem;
     border-radius: 6px;
     transition: background-color 0.2s ease;
 }
@@ -211,6 +210,11 @@ textarea {
 .confirm-windows-content p {
     margin: 0;
     font-weight: 600;
+}
+
+.title-pop-up {
+    font-size: xx-large;
+    margin: 0;
 }
 
 /**
