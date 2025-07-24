@@ -393,7 +393,7 @@ if __name__ == '__main__':
 def login():
 
     session["authentification"] = {
-        "id_utilisateur": 1,
+        "id_utilisateur": 2,
         "authentifie": True
     }
 
@@ -851,6 +851,16 @@ def delete_account():
         return jsonify({"valide": False, "message": "Error while removing the account"}), 500
     return jsonify({"valide": True, "message": "Account has been removed successfully"}), 200
 
+@app.route('/copier_liste/<int:id_liste>')
+def copier_liste(id_liste):
+    # verifier que la liste soit publique
+    # Si pas public, ...
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    b = BaseDeDonnees()
+    list = b.obtenir_liste_complete(id_liste)
+    return render_template('copier_liste.html', list=list)
 
 @app.errorhandler(400)
 def bad_request_error(e):

@@ -42,8 +42,12 @@
    <div class="public-list">
       {% if lists %}
       {% for lst in lists %}
-      <a href="{{ url_for('consulter_liste', list_id=lst.id) }}" class="list-item">
-         <div class="project-item">
+         {% if est_utilisateur %}
+            <a href="{{ url_for('consulter_liste', list_id=lst.id) }}" class="list-item">
+         {% else %}
+            <a href="{{ url_for('copier_liste', list_id=lst.id) }}" class="list-item">
+         {% endif %}
+         <div class="public-project-item">
             <span class="folder-icon">{{ lst.title[0] | upper }}</span>
 
             <div class="project-info">
@@ -62,7 +66,7 @@
                {% if est_utilisateur %}
                ⋯
                {% else %}
-               <a class="btn btn-primary btn-add-to-list" href="#">Add to your lists</a>
+               <button class="btn btn-primary btn-add-to-list" data-list-id="{{ lst.id }}">Add to your lists</button>
                {% endif %}
             </div>
          </div>
