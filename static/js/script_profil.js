@@ -41,7 +41,9 @@ boutonCancelResetLearning.addEventListener("click", function() {
     document.getElementById("confirm-reset-lerning").style.display = "none";
 })
 
-
+/**
+ * Effectue la demande au backend pour la sauvegarde
+ */
 boutonSave.addEventListener("click", async function () {
     const nom = document.getElementById('champs-nom').value;
     const prenom = document.getElementById('champs-prenom').value;
