@@ -72,6 +72,9 @@ boutonSave.addEventListener("click", async function () {
     messageResultat.appendChild(message);
 })
 
+/**
+ * Effectue la demande au backend pour réinitialiser la progression de l'apprentissage dans la liste de mots vus
+ */
 boutonConfirmResetLearning.addEventListener("click", async function() {
     const responseReset = await fetch("/bd/reset_learning", {
         method: "POST"
@@ -84,4 +87,27 @@ boutonConfirmResetLearning.addEventListener("click", async function() {
     message.textContent = resultat.message
     message.classList.add(resultat.valide ? "resultat-valide" : "resultat-invalide");
     messageResultat.appendChild(message);
+})
+
+/**
+ * Effectue la demande au backend pour retirer un compte utilisateur
+ */
+boutonConfirmRemoveAccount.addEventListener("click", async function() {
+    const responseDelete = await fetch("/bd/delete_account", {
+        method: "POST"
+    });
+    document.getElementById("confirm-delete").style.display = "none";
+    const resultat = await responseDelete.json();
+    const messageResultat = document.getElementById("resultat-advanced-settings");
+    messageResultat.innerHTML = "";
+    const message = document.createElement("p");
+    message.textContent = resultat.message
+    message.classList.add(resultat.valide ? "resultat-valide" : "resultat-invalide");
+    messageResultat.appendChild(message);
+
+    if (resultat.valide) {
+        setTimeout(() => {
+            window.location.href = "/";
+        }, 1250);
+    }
 })

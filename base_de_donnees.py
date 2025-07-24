@@ -332,7 +332,28 @@ class BaseDeDonnees:
             obj_mot = self.obtenir_mot(mot_fr, type_mot)
             mots_revision.append(RevisionMot(obj_mot, facteur_aisance, intervalle_revision))
         return mots_revision 
-    
+
+    def reinitialiser_apprentissage(self, id_utilisateur):
+        requete = (
+            """
+            DELETE FROM revision_mots
+            WHERE id_utilisateur = %s
+            """
+        )
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (id_utilisateur, ))
+            self.connection.commit()
+            return True
+
+        except Exception as e:
+            print(e)
+            self.connection.rollback()
+            return False
+        finally:
+            self.deconnecter()
+
     def utilisateur_possede_liste(self, id_liste, id_utilisateur_donne):
         requete = ("""
             SELECT id_utilisateur FROM listes_de_mots WHERE id_liste = %s
@@ -605,6 +626,35 @@ class BaseDeDonnees:
 
         except Exception as e:
             print(e)
+            self.connection.rollback()
+            return False
+        finally:
+            self.deconnecter()
+
+
+    def retirer_compte(self, id_utilisateur):
+        """
+        Retirer tous les données liées à un utilisateur
+        """
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+
+            # retirer la liste de révision
+            curseur.execute("DELETE FROM revision_mots WHERE id_utilisateur = %s", (id_utilisateur,))
+
+            # retirer les listes
+            curseur.execute("DELETE FROM listes_de_mots WHERE id_utilisateur = %s", (id_utilisateur,))
+
+            # retirer profil
+            curseur.execute("DELETE FROM profil WHERE id_utilisateur = %s", (id_utilisateur, ))
+
+            # retirer utilisateur
+            curseur.execute("DELETE FROM utilisateurs WHERE id_utilisateur = %s", (id_utilisateur, ))
+
+            self.connection.commit()
+            return True
+        except Exception as e:
             self.connection.rollback()
             return False
         finally:

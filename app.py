@@ -393,7 +393,7 @@ if __name__ == '__main__':
 def login():
 
     session["authentification"] = {
-        "id_utilisateur": 1,
+        "id_utilisateur": 2,
         "authentifie": True
     }
 
@@ -832,6 +832,18 @@ def reset_learning():
     if not resultat:
         return jsonify({"valide": False, "message": "Error while resetting the list"}), 500
     return jsonify({"valide": True, "message": "Learning has been reset successfully"}), 200
+
+@app.route('/bd/delete_account', methods=['POST'])
+def delete_account():
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
+    b = BaseDeDonnees()
+    resultat = b.retirer_compte(id_utilisateur)
+    if not resultat:
+        return jsonify({"valide": False, "message": "Error while removing the account"}), 500
+    return jsonify({"valide": True, "message": "Account has been removed successfully"}), 200
 
 
 @app.errorhandler(400)
