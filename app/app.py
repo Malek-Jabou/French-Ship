@@ -7,9 +7,9 @@ from datetime import datetime, timedelta
 import psycopg2
 import mot_en_folie
 from database.base_de_donnees import BaseDeDonnees
-from database.requetes_mots import *
-from database.requetes_revision_mots import *
-from database.requetes_listes_mots import *
+import database.requetes_mots as rq_mots
+import database.requetes_revision_mots as rq_revision_mots
+import database.requetes_listes_mots as rq_listes_mots
 from mot import Mot
 from revision_mot import RevisionMot
 from profil import Profil
@@ -49,7 +49,7 @@ def letter_rush():
 @app.route('/submit_words', methods=['POST'])
 def submit_words():
     bd = obtenir_bd()
-    liste_mots_autorises = bd.obtenir_mots()
+    liste_mots_autorises = rq_mots.obtenir_mots(bd.connection)
 
     data = request.get_json()
     mot_recus = data.get('words', [])
@@ -104,7 +104,7 @@ def tableau_listes():
     }
 
     bd = obtenir_bd()
-    lists_for_tab = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
+    lists_for_tab = rq_listes_mots.obtenir_listes_mot_utilisateur(bd.connection, id_utilisateur)
 
     return render_template(
         'tableau_listes.html',
@@ -125,7 +125,7 @@ def liste(list_id):
 def word_frenzy():
     if not session.get("word_frenzy"):
         bd = obtenir_bd()
-        mots_cinq_caracteres = obtenir_mots_cinq_caracteres(bd.connection)
+        mots_cinq_caracteres = rq_mots.obtenir_mots_cinq_caracteres(bd.connection)
         solution = mot_en_folie.obtenir_mot_pour_jouer(mots_cinq_caracteres)
 
         session["word_frenzy"] = {
@@ -224,7 +224,7 @@ def word_definition():
         )
 
     bd = obtenir_bd()
-    mot_obj = bd.obtenir_mot(mot, type_mot)
+    mot_obj = rq_mots.obtenir_mot_complet(bd.connection, mot, type_mot)
     return render_template(
         'word_definition.html',
         word=mot,
@@ -239,7 +239,7 @@ def suggest():
     if not q:
         return jsonify([])
 
-    results = bd.obtenir_apercu_mots_recherche(q)
+    results = rq_mots.obtenir_apercu_mots_recherche(bd.connection, q)
     suggestions = [{"mot": m, "type_mot": t} for m, t in results]
     return jsonify(suggestions)
 
@@ -274,7 +274,7 @@ def research():
 
     if q:
         bd        = obtenir_bd()
-        all_apercus = bd.obtenir_apercu_mots()
+        all_apercus = rq_mots.obtenir_apercu_mots(bd.connection)
         filtered  = [(m, t) for m, t in all_apercus if m.lower().startswith(q)]
         total     = len(filtered)
         slice_    = filtered[offset:offset + limit]
@@ -319,8 +319,8 @@ def learn_list(id_liste):
 
     bd = obtenir_bd()
 
-    if bd.utilisateur_possede_liste(id_liste, authentification.get("id_utilisateur")):
-        liste_contient_mots = bd.liste_contient_mots(id_liste)
+    if rq_listes_mots.utilisateur_possede_liste(bd.connection, id_liste, authentification.get("id_utilisateur")):
+        liste_contient_mots = rq_listes_mots.liste_contient_mots(bd.connection, id_liste)
         return render_template('list_learning.html', id_liste=id_liste, liste_contient_mots=liste_contient_mots)
     else:
         return redirect('/')
@@ -335,8 +335,8 @@ def get_list_data(id_liste):
 
     bd = obtenir_bd()
 
-    if bd.utilisateur_possede_liste(id_liste, authentification.get("id_utilisateur")):
-        liste_mots = bd.obtenir_liste_complete(id_liste)
+    if rq_listes_mots.utilisateur_possede_liste(bd.connection, id_liste, authentification.get("id_utilisateur")):
+        liste_mots = rq_listes_mots.obtenir_liste_complete(bd.connection, id_liste)
         return jsonify([mot.convertir_vers_dictionnaire() for mot in liste_mots.mots])
     else:
         return redirect('/')
@@ -361,7 +361,7 @@ def submit_new_word_learned():
         )
 
         nouveau_mot_revision = RevisionMot(mot_recu)
-        bd.ajouter_mot_pour_revision(authentification.get("id_utilisateur"), nouveau_mot_revision)
+        rq_revision_mots.ajouter_mot_pour_revision(bd.connection, authentification.get("id_utilisateur"), nouveau_mot_revision)
 
         return jsonify({"status": "ok"})
 
@@ -376,7 +376,7 @@ def review_words_seen():
         return redirect('/login')
 
     bd = obtenir_bd()
-    pret_pour_revision = bd.existe_pret_a_reviser(authentification.get("id_utilisateur"))
+    pret_pour_revision = rq_revision_mots.existe_pret_a_reviser(bd.connection, authentification.get("id_utilisateur"))
 
     return render_template("word_reviews.html", pret_pour_revision=pret_pour_revision)
 
@@ -389,7 +389,7 @@ def get_word_reviews_data():
         return redirect('/login')
 
     bd = obtenir_bd()
-    mots_a_reviser = bd.obtenir_mots_a_reviser(authentification.get("id_utilisateur"))
+    mots_a_reviser = rq_revision_mots.obtenir_mots_a_reviser(bd.connection, authentification.get("id_utilisateur"))
 
     return jsonify([revision_mot.convertir_vers_dictionnaire() for revision_mot in mots_a_reviser])
 
@@ -415,8 +415,8 @@ def submit_self_review():
 
         nouvelle_intervalle = mot_revise_courant.obtenir_nouvelle_intervalle(donnees_mot_revise["qualite"])
         prochaine_revision = RevisionMot(mot_revise_courant.obj_mot, nouvelle_intervalle[0], nouvelle_intervalle[1])
-        db = obtenir_bd()
-        db.mettre_a_jour_mot_revision(authentification.get("id_utilisateur"), prochaine_revision)
+        bd = obtenir_bd()
+        rq_revision_mots.mettre_a_jour_mot_revision(bd.connection, authentification.get("id_utilisateur"), prochaine_revision)
 
         return jsonify({"status": "ok"})
 
@@ -440,7 +440,7 @@ def ajouter_liste_bd():
                 "valide": False
             }), 400
     bd = obtenir_bd()
-    resultat = bd.creer_liste_mots(id_utilisateur, nom_liste)
+    resultat = rq_listes_mots.creer_liste_mots(bd.connection, id_utilisateur, nom_liste)
     if resultat == -2:
         return jsonify({
             "message": "You already have a list with this name.",
@@ -474,7 +474,7 @@ def ajouter_mot_liste(mot, type_mot):
     bd = obtenir_bd()
     mot = unquote(mot)
     type_mot = unquote(type_mot)
-    resultat = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
+    resultat = rq_listes_mots.obtenir_listes_mot_utilisateur(bd.connection, id_utilisateur)
     return render_template("ajouter_mot_liste.html", mot=mot, type_mot=type_mot, lists=resultat)
 
 def possede_liste(listes_utilisateur, id_utilisateur, list_id):
@@ -503,9 +503,9 @@ def traiter_ajout_mot(mot, type_mot):
             continue
         bd = obtenir_bd()
         
-        if not bd.utilisateur_possede_liste(id_liste, id_utilisateur):
+        if not rq_listes_mots.utilisateur_possede_liste(bd.connection, id_liste, id_utilisateur):
             continue
-        if bd.ajouter_mot_liste(mot.lower(), type_mot.lower(), id_liste):
+        if rq_listes_mots.ajouter_mot_liste(bd.connection, mot.lower(), type_mot.lower(), id_liste):
             i += 1
     chaine = f'Le mot {mot} a été ajouté avec succès dans {i} listes'
     flash(chaine, "success")
@@ -518,8 +518,8 @@ def consulter_liste(list_id):
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
     bd = obtenir_bd()
-    if bd.utilisateur_possede_liste(list_id, id_utilisateur):
-        liste = bd.obtenir_liste_complete(list_id)
+    if rq_listes_mots.utilisateur_possede_liste(bd.connection, list_id, id_utilisateur):
+        liste = rq_listes_mots.obtenir_liste_complete(bd.connection, list_id)
         return render_template('consulter_liste.html', liste=liste)
     else:
         chaine = f'La liste demandée ne vous appartient pas'
@@ -550,8 +550,8 @@ def gerer_liste(liste_id):
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
     bd = obtenir_bd()
-    if bd.utilisateur_possede_liste(liste_id, id_utilisateur):
-        liste = bd.obtenir_liste_complete(liste_id)
+    if rq_listes_mots.utilisateur_possede_liste(bd.connection, liste_id, id_utilisateur):
+        liste = rq_listes_mots.obtenir_liste_complete(bd.connection, liste_id)
         return render_template('gerer_liste.html', liste=liste)
     else:
         chaine = f'La liste demandée ne vous appartient pas'
@@ -567,21 +567,21 @@ def supprimer_liste(liste_id):
     id_utilisateur = authentification.get("id_utilisateur")
     id_utilisateur = 1
     bd = obtenir_bd()
-    if not bd.utilisateur_possede_liste(liste_id, id_utilisateur):
+    if not rq_listes_mots.utilisateur_possede_liste(bd.connection, liste_id, id_utilisateur):
         chaine = f'La liste demandée ne vous appartient pas'
         flash(chaine)
         return redirect('/tableau_listes')
 
     if request.method == 'POST':
         chaine = ""
-        if bd.supprimer_liste_mots(id_utilisateur, liste_id):
+        if rq_listes_mots.supprimer_liste_mots(bd.connection, id_utilisateur, liste_id):
             chaine = f'La liste a bien été supprimée'
         else:
             chaine = f'Une erreur est survenue lors de la suppression de la liste de mot'
         flash(chaine)
         return redirect('/tableau_listes')
     else: # get
-        liste = bd.obtenir_liste_complete(liste_id)
+        liste = rq_listes_mots.obtenir_liste_complete(bd.connection, liste_id)
         return render_template('supprimer_liste.html', liste=liste)
 
 
@@ -596,7 +596,7 @@ def retirer_mots(id_liste):
         mot = unquote(mot)
         type = unquote(type)
         bd = obtenir_bd()
-        bd.supprimer_mot_liste(mot, type, id_liste)
+        rq_listes_mots.supprimer_mot_liste(bd.connection, mot, type, id_liste)
     return redirect(f'/gerer_liste/{id_liste}')
 
 
@@ -608,7 +608,7 @@ def manager_listes():
     id_utilisateur = authentification.get("id_utilisateur")
     tab = request.args.get('tab', 'personal')
     bd = obtenir_bd()
-    lists_for_tab = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
+    lists_for_tab = rq_listes_mots.obtenir_listes_mot_utilisateur(bd.connection, id_utilisateur)
     return render_template(
         'manager_listes.html',
         lists=lists_for_tab
@@ -628,8 +628,8 @@ def retirer_listes():
             continue
 
         bd = obtenir_bd()
-        if bd.utilisateur_possede_liste(id_liste, id_utilisateur):
-            bd.supprimer_liste_mots(id_utilisateur, id_liste)
+        if rq_listes_mots.utilisateur_possede_liste(bd.connection, id_liste, id_utilisateur):
+            rq_listes_mots.supprimer_liste_mots(bd.connection, id_utilisateur, id_liste)
     return redirect('/manager_listes')
 
 @app.route('/section_apprendre', methods=['GET'])
@@ -647,8 +647,8 @@ def profil(id_utilisateur):
     if profil == None:
         return redirect('/') # Previent si le cookie possède un id_user invalide
     # TODO Obtenir listes publiques
-    lists = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
-    mots_decouverts = bd.obtenir_nombre_mot_revise(id_utilisateur)
+    lists = rq_listes_mots.obtenir_listes_mot_utilisateur(bd.connection, id_utilisateur)
+    mots_decouverts = rq_revision_mots.obtenir_nombre_mot_revise(bd.connection, id_utilisateur)
     return render_template('profil.html', profil=profil, est_utilisateur=est_utilisateur, lists=lists, discovered_words=mots_decouverts)
 
 @app.route('/profil')
@@ -663,8 +663,8 @@ def profil_utilisateur():
     if profil == None:
         return redirect('/') # Previent si le cookie possède un id_user invalide
     # TODO Obtenir listes publiques
-    lists = bd.obtenir_listes_mot_utilisateur(id_utilisateur)
-    mots_decouverts = bd.obtenir_nombre_mot_revise(id_utilisateur)
+    lists = rq_listes_mots.obtenir_listes_mot_utilisateur(bd.connection, id_utilisateur)
+    mots_decouverts = rq_revision_mots.obtenir_nombre_mot_revise(bd.connection, id_utilisateur)
     return render_template('profil.html', profil=profil, est_utilisateur=est_utilisateur, lists=lists, discovered_words=mots_decouverts)
 
 @app.route('/manage_account')
@@ -708,7 +708,7 @@ def reset_learning():
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
     bd = obtenir_bd()
-    resultat = bd.reinitialiser_apprentissage(id_utilisateur)
+    resultat = rq_revision_mots.reinitialiser_apprentissage(bd.connection, id_utilisateur)
     if not resultat:
         return jsonify({"valide": False, "message": "Error while resetting the list"}), 500
     return jsonify({"valide": True, "message": "Learning has been reset successfully"}), 200
@@ -733,7 +733,7 @@ def copier_liste(list_id):
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect('/login')
     bd = obtenir_bd()
-    list = bd.obtenir_liste_complete(list_id)
+    list = rq_listes_mots.obtenir_liste_complete(bd.connection, list_id)
     return render_template('copier_liste.html', liste=list)
 
 
@@ -754,15 +754,15 @@ def bd_copier_liste():
     id_liste_a_copier = donnees_liste.get("id_liste", "").strip()
     # créer la nouvelle liste de mot
     bd = obtenir_bd()
-    id_nouvelle_liste = bd.creer_liste_mots(id_utilisateur, title)
+    id_nouvelle_liste = rq_listes_mots.creer_liste_mots(bd.connection, id_utilisateur, title)
     if (id_nouvelle_liste == -1):
         return jsonify({"valide": False, "message": "Error while creating a new list"}), 500
     # obtenir les mots de la liste a copier
-    liste = bd.obtenir_liste_complete(id_liste_a_copier)
-    resultat = bd.copier_liste_mots(id_nouvelle_liste, liste.mots)
+    liste = rq_listes_mots.obtenir_liste_complete(bd.connection, id_liste_a_copier)
+    resultat = rq_listes_mots.copier_liste_mots(bd.connection, id_nouvelle_liste, liste.mots)
     if not resultat:
         # retirer la liste qui a été créer
-        bd.supprimer_liste_mots(id_utilisateur, id_nouvelle_liste)
+        rq_listes_mots.supprimer_liste_mots(bd.connection, id_utilisateur, id_nouvelle_liste)
         return jsonify({"valide": False, "message": "Error while copying the words in your list"}), 500
     return jsonify({"valide": True, "message": "The list has been copied successfully"}), 200
 
