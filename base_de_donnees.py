@@ -107,8 +107,8 @@ class BaseDeDonnees:
         if self.connection is None:
             self.connection = psycopg2.connect(
                 database="Test_french_ship",
-                user="Nicolas",
-                password="Nicolas",
+                user="Malek",
+                password="Malek",
                 host="127.0.0.1",
                 port=5432
             )
@@ -127,11 +127,9 @@ class BaseDeDonnees:
         Retourne une liste des mots de la base de données
         """
         requete = "SELECT mot_francais FROM mots"
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(requete)
         donnees = curseur.fetchall()
-        self.deconnecter()
         return [mot[0] for mot in donnees]
 
     def obtenir_apercu_mots(self):
@@ -140,11 +138,9 @@ class BaseDeDonnees:
         des mots de la base de données
         """
         requete = "SELECT mot_francais, type_mot FROM mots"
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(requete)
         donnees = curseur.fetchall()
-        self.deconnecter()
         return [[mot[0], mot[1]] for mot in donnees]
 
     def obtenir_apercu_mots_recherche(self,  mot):
@@ -156,12 +152,10 @@ class BaseDeDonnees:
             "SELECT mot_francais, type_mot from "
             "mots where mot_francais like %s LIMIT 10"
             )
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         pattern = mot + '%'
         curseur.execute(requete, (pattern, ))
         donnees = curseur.fetchall()
-        self.deconnecter()
         return [[mot[0], mot[1]] for mot in donnees]
 
     def obtenir_mots_cinq_caracteres(self):
@@ -174,11 +168,9 @@ class BaseDeDonnees:
             "FROM mots "
             "WHERE LENGTH(mot_francais) = 5"
         )
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(requete)
         donnees = curseur.fetchall()
-        self.deconnecter()
         return [mot[0] for mot in donnees]
 
     def obtenir_mot(self, mot, type):
@@ -210,11 +202,9 @@ class BaseDeDonnees:
             WHERE m.mot_francais = %s AND m.type_mot = %s
             """
         )
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(requete, (mot, type))
         donnees = curseur.fetchall()
-        self.deconnecter()
         return construire_mot(donnees)
 
     def obtenir_profil(self, id_utilisateur):
@@ -231,11 +221,9 @@ class BaseDeDonnees:
             where u.id_utilisateur = %s
             """
         )
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(requete, (id_utilisateur, ))
         donnees = curseur.fetchone()
-        self.deconnecter()
         return Profil(donnees[1], donnees[2], donnees[3], donnees[4], donnees[5]) if donnees is not None else None
 
     def obtenir_nombre_mot_revise(self, id_utilisateur):
@@ -247,11 +235,9 @@ class BaseDeDonnees:
             from revision_mots
             where id_utilisateur = %s;
         """)
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(requete, (id_utilisateur, ))
         donnee = curseur.fetchone()
-        self.deconnecter()
         return donnee[0]
 
     def ajouter_mot_pour_revision(self, id_utilisateur, revision_mot):
@@ -264,7 +250,6 @@ class BaseDeDonnees:
     
         date_prochaine_revision = datetime.now() + timedelta(days=revision_mot.intervalle_revision)
         timestamp_prochaine_revision = date_prochaine_revision.strftime('%Y-%m-%d %H:%M:%S')
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(
             requete, 
@@ -274,7 +259,6 @@ class BaseDeDonnees:
         )
         
         self.connection.commit()
-        self.deconnecter()
 
     def mettre_a_jour_mot_revision(self, id_utilisateur, prochaine_revision):
         requete = ("""
@@ -290,7 +274,6 @@ class BaseDeDonnees:
         date_prochaine_revision = datetime.now() + timedelta(days=prochaine_revision.intervalle_revision)
         timestamp_prochaine_revision = date_prochaine_revision.strftime('%Y-%m-%d %H:%M:%S')
 
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(requete, ( 
             prochaine_revision.facteur_aisance,
@@ -301,7 +284,6 @@ class BaseDeDonnees:
             prochaine_revision.obj_mot.type_mot
         ))
         self.connection.commit()
-        self.deconnecter()
 
 
     def existe_pret_a_reviser(self, id_utilisateur):
@@ -311,11 +293,9 @@ class BaseDeDonnees:
                 WHERE id_utilisateur = %s and LOCALTIMESTAMP > date_prochaine_revision
             );
         """)
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(requete, (id_utilisateur, ))
-        resultat = (curseur.fetchone())[0]
-        self.deconnecter() 
+        resultat = (curseur.fetchone())[0] 
         return resultat
 
     def obtenir_mots_a_reviser(self, id_utilisateur):
@@ -323,11 +303,9 @@ class BaseDeDonnees:
             SELECT mot_francais, type_mot, facteur_aisance, intervalle_revision FROM revision_mots 
             WHERE id_utilisateur = %s and LOCALTIMESTAMP > date_prochaine_revision
         """)
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(requete, (id_utilisateur, ))
         donnees = curseur.fetchall()
-        self.deconnecter()
         mots_revision = []
         for (mot_fr, type_mot, facteur_aisance, intervalle_revision) in donnees:
             obj_mot = self.obtenir_mot(mot_fr, type_mot)
@@ -342,7 +320,6 @@ class BaseDeDonnees:
             """
         )
         try:
-            self.obtenir_connection()
             curseur = self.connection.cursor()
             curseur.execute(requete, (id_utilisateur, ))
             self.connection.commit()
@@ -352,14 +329,11 @@ class BaseDeDonnees:
             print(e)
             self.connection.rollback()
             return False
-        finally:
-            self.deconnecter()
 
     def utilisateur_possede_liste(self, id_liste, id_utilisateur_donne):
         requete = ("""
             SELECT id_utilisateur FROM listes_de_mots WHERE id_liste = %s
         """)
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(requete, (id_liste, ))
         id_utilisateur_liste = curseur.fetchone()[0]
@@ -371,11 +345,9 @@ class BaseDeDonnees:
                 SELECT * FROM mots_listes WHERE id_liste = %s
             );
         """)
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(requete, (id_liste, ))
         resultat = curseur.fetchone()[0]
-        self.deconnecter()
         return resultat   
     
 
@@ -390,11 +362,9 @@ class BaseDeDonnees:
             WHERE id_utilisateur = %s
             """
         )
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(requete, (id_utilisateur, ))
         donnees = curseur.fetchall()
-        self.deconnecter()
         return [ListeMot(id, titre, []) for (id, titre) in donnees]
 
     def obtenir_liste_complete(self, id_liste):
@@ -406,7 +376,6 @@ class BaseDeDonnees:
             WHERE id_liste = %s
             """
         )
-        self.obtenir_connection()
         curseur = self.connection.cursor()
         curseur.execute(requete, (id_liste, ))
         resultat = curseur.fetchone()
@@ -422,7 +391,6 @@ class BaseDeDonnees:
         )
         curseur.execute(requete, (id_liste, ))
         mots_info = curseur.fetchall()
-        self.deconnecter()
         mots = []
         for mot, type_mot in mots_info:
             mot_obj = self.obtenir_mot(mot, type_mot)
@@ -443,7 +411,6 @@ class BaseDeDonnees:
                 RETURNING id_liste;
                 """
             )
-            self.obtenir_connection()
             curseur = self.connection.cursor()
             curseur.execute(requete, (id_utilisateur, titre, ))
             id_liste = curseur.fetchone()[0]
@@ -452,7 +419,6 @@ class BaseDeDonnees:
             return -1
 
         self.connection.commit()
-        self.deconnecter()
         return id_liste
 
     def supprimer_liste_mots(self, id_utilisateur, id_liste):
@@ -467,7 +433,6 @@ class BaseDeDonnees:
                 WHERE id_utilisateur = %s AND id_liste = %s;
                 """
             )
-            self.obtenir_connection()
             curseur = self.connection.cursor()
             curseur.execute(requete, (id_utilisateur, id_liste))
 
@@ -476,7 +441,6 @@ class BaseDeDonnees:
             return False
 
         self.connection.commit()
-        self.deconnecter()
         return True
 
     def ajouter_mot_liste(self, mot, type_mot, id_liste):
@@ -491,7 +455,6 @@ class BaseDeDonnees:
             """
         )
         try:
-            self.obtenir_connection()
             curseur = self.connection.cursor()
             curseur.execute(requete, (mot, type_mot, id_liste))
             self.connection.commit()
@@ -501,9 +464,6 @@ class BaseDeDonnees:
             print(f"[ERREUR] Impossible d'ajouter le mot '{mot}' ({type_mot}) à la liste {id_liste} : {e}")
             self.connection.rollback()
             return False
-
-        finally:
-            self.deconnecter()
 
     def supprimer_mot_liste(self, mot, type_mot, id_liste):
         """
@@ -516,7 +476,6 @@ class BaseDeDonnees:
             """
         )
         try:
-            self.obtenir_connection()
             curseur = self.connection.cursor()
             curseur.execute(requete, (id_liste, type_mot, mot))
             self.connection.commit()
@@ -525,8 +484,6 @@ class BaseDeDonnees:
         except Exception as e:
             self.connection.rollback()
             return False
-        finally:
-            self.deconnecter()
 
     def ajouter_utilisateur(self, nom_utilisateur, email, mot_passe):
         """
@@ -540,7 +497,6 @@ class BaseDeDonnees:
             """
         )
         try:
-            self.obtenir_connection()
             curseur = self.connection.cursor()
             curseur.execute(requete, (nom_utilisateur, email, mot_passe))
             id_utilisateur = curseur.fetchone()[0]
@@ -550,8 +506,6 @@ class BaseDeDonnees:
         except Exception as e:
             self.connection.rollback()
             return -1
-        finally:
-            self.deconnecter()
 
     def ajouter_profil(self, id, profil):
         requete = (
@@ -561,7 +515,6 @@ class BaseDeDonnees:
             """
         )
         try:
-            self.obtenir_connection()
             curseur = self.connection.cursor()
             curseur.execute(requete, (id, profil.nom, profil.prenom,
                             profil.pays, profil.chemin_photo,
@@ -572,8 +525,6 @@ class BaseDeDonnees:
         except Exception as e:
             self.connection.rollback()
             return False
-        finally:
-            self.deconnecter()
 
     def modifier_profil(self, id, profil):
         requete = (
@@ -584,7 +535,6 @@ class BaseDeDonnees:
             """
         )
         try:
-            self.obtenir_connection()
             curseur = self.connection.cursor()
             curseur.execute(requete, (profil.nom, profil.prenom,
                             profil.pays, profil.biographie, id))
@@ -594,8 +544,6 @@ class BaseDeDonnees:
         except Exception as e:
             self.connection.rollback()
             return False
-        finally:
-            self.deconnecter()
 
     def obtenir_exercices_francais(self):
         """
@@ -619,7 +567,6 @@ class BaseDeDonnees:
             """
         )
         try:
-            self.obtenir_connection()
             curseur = self.connection.cursor()
             curseur.execute(requete, ())
             donnees_exercice = curseur.fetchall()
@@ -629,15 +576,12 @@ class BaseDeDonnees:
             print(e)
             self.connection.rollback()
             return False
-        finally:
-            self.deconnecter()
 
     def retirer_compte(self, id_utilisateur):
         """
         Retirer tous les données liées à un utilisateur
         """
         try:
-            self.obtenir_connection()
             curseur = self.connection.cursor()
 
             # retirer la liste de révision
@@ -657,12 +601,9 @@ class BaseDeDonnees:
         except Exception as e:
             self.connection.rollback()
             return False
-        finally:
-            self.deconnecter()
 
     def copier_liste_mots(self, id_nouvelle_liste, mots):
           try:
-              self.obtenir_connection()
               curseur = self.connection.cursor()
               for m in mots:
                   mot_str = m.mot
@@ -673,5 +614,3 @@ class BaseDeDonnees:
           except Exception as e:
               self.connection.rollback()
               return False
-          finally:
-              self.deconnecter()
