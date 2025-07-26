@@ -8,7 +8,7 @@
 """
 from extracteur_mots import obtenir_ensemble_mots
 from extracteur_phrases import ajouter_exemples_phrases
-from base_de_donnees import BaseDeDonnees
+from database.base_de_donnees import BaseDeDonnees
 from mot import Mot
 from profil import Profil
 

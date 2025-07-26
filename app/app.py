@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from datetime import datetime, timedelta
 import psycopg2
 import mot_en_folie
-from database.query_modules.base_de_donnees import BaseDeDonnees
+from database.base_de_donnees import BaseDeDonnees
 import database.query_modules.requetes_mots as rq_mots
 import database.query_modules.requetes_revision_mots as rq_revision_mots
 import database.query_modules.requetes_listes_mots as rq_listes_mots
