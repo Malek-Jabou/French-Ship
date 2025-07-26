@@ -84,7 +84,7 @@ def obtenir_mots_a_reviser(connexion, id_utilisateur):
     donnees = curseur.fetchall()
     mots_revision = []
     for (mot_fr, type_mot, facteur_aisance, intervalle_revision) in donnees:
-        obj_mot = obtenir_mot_complet(mot_fr, type_mot)
+        obj_mot = obtenir_mot_complet(connexion, mot_fr, type_mot)
         mots_revision.append(RevisionMot(obj_mot, facteur_aisance, intervalle_revision))
     return mots_revision 
 
