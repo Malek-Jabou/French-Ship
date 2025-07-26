@@ -9,6 +9,7 @@ import mot_en_folie
 from base_de_donnees import BaseDeDonnees
 from mot import Mot
 from revision_mot import RevisionMot
+from profil import Profil
 import json
 import math
 from pathlib import Path
@@ -181,7 +182,6 @@ def tableau_listes():
     }
 
     b = base_de_donnees.BaseDeDonnees()
-    print(session.get('authentification'))
     lists_for_tab = b.obtenir_listes_mot_utilisateur(id_utilisateur)
 
     return render_template(
@@ -393,7 +393,7 @@ if __name__ == '__main__':
 def login():
 
     session["authentification"] = {
-        "id_utilisateur": 1,
+        "id_utilisateur": 2,
         "authentifie": True
     }
 
@@ -757,6 +757,140 @@ def close_db(exception=None):
         db.close()
 
 """
+
+@app.route('/profil/<id_utilisateur>')
+def profil(id_utilisateur):
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    est_utilisateur = int(authentification.get("id_utilisateur")) == int(id_utilisateur)
+    b = BaseDeDonnees()
+    profil = b.obtenir_profil(id_utilisateur)
+    if profil == None:
+        return redirect('/') # Previent si le cookie possède un id_user invalide
+    b = BaseDeDonnees()
+    # TODO Obtenir listes publiques
+    lists = b.obtenir_listes_mot_utilisateur(id_utilisateur)
+    b = BaseDeDonnees()
+    mots_decouverts = b.obtenir_nombre_mot_revise(id_utilisateur)
+    return render_template('profil.html', profil=profil, est_utilisateur=est_utilisateur, lists=lists, discovered_words=mots_decouverts)
+
+@app.route('/profil')
+def profil_utilisateur():
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    est_utilisateur = True
+    b = BaseDeDonnees()
+    id_utilisateur = authentification.get("id_utilisateur")
+    profil = b.obtenir_profil(id_utilisateur)
+    if profil == None:
+        return redirect('/') # Previent si le cookie possède un id_user invalide
+    b = BaseDeDonnees()
+    # TODO Obtenir listes publiques
+    lists = b.obtenir_listes_mot_utilisateur(id_utilisateur)
+    b = BaseDeDonnees()
+    mots_decouverts = b.obtenir_nombre_mot_revise(id_utilisateur)
+    return render_template('profil.html', profil=profil, est_utilisateur=est_utilisateur, lists=lists, discovered_words=mots_decouverts)
+
+@app.route('/manage_account')
+def manage_account():
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
+    b = BaseDeDonnees()
+    profil = b.obtenir_profil(id_utilisateur)
+    if profil == None:
+        return redirect('/') # Previent si le cookie possède un id_user invalide
+    return render_template('manage_account.html', profil=profil, id_utilisateur=id_utilisateur)
+
+@app.route('/bd/modifier_profil', methods=['POST'])
+def modify_profil():
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
+
+    donnees_profil = request.get_json()
+    nom = donnees_profil.get("nom", "").strip()
+    prenom = donnees_profil.get("prenom", "").strip()
+    pays = donnees_profil.get("pays", "").strip()
+    biographie = donnees_profil.get("biographie", "").strip()
+    if len(nom) > 100 or len(prenom) > 100 or len(pays) > 100:
+        return jsonify({"valide": False, "message": "At least one field is too long"}), 400
+    profil = Profil(nom, prenom, pays, "", biographie)
+    b = BaseDeDonnees()
+    resultat = b.modifier_profil(id_utilisateur, profil)
+    if not resultat:
+        return jsonify({"valide": False, "message": "Error while saving changes"}), 500
+    return jsonify({"valide": True, "message": "Saved successfully"}), 200
+
+
+@app.route('/bd/reset_learning', methods=['POST'])
+def reset_learning():
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
+    b = BaseDeDonnees()
+    resultat = b.reinitialiser_apprentissage(id_utilisateur)
+    if not resultat:
+        return jsonify({"valide": False, "message": "Error while resetting the list"}), 500
+    return jsonify({"valide": True, "message": "Learning has been reset successfully"}), 200
+
+@app.route('/bd/delete_account', methods=['POST'])
+def delete_account():
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    id_utilisateur = authentification.get("id_utilisateur")
+    b = BaseDeDonnees()
+    resultat = b.retirer_compte(id_utilisateur)
+    if not resultat:
+        return jsonify({"valide": False, "message": "Error while removing the account"}), 500
+    return jsonify({"valide": True, "message": "Account has been removed successfully"}), 200
+
+@app.route('/copier_liste/<int:list_id>')
+def copier_liste(list_id):
+    # verifier que la liste soit publique
+    # Si pas public, ...
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    b = BaseDeDonnees()
+    list = b.obtenir_liste_complete(list_id)
+    return render_template('copier_liste.html', liste=list)
+
+
+@app.route('/bd/copier_liste', methods=['POST'])
+def bd_copier_liste():
+    # Check Authentification
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect('/login')
+    # Get données et le id_utilisateur
+    id_utilisateur = authentification.get("id_utilisateur")
+    donnees_liste = request.get_json()
+    if donnees_liste is None:
+        return jsonify({"valide": False, "message": "Invalid body sent"}), 400
+    title = donnees_liste.get("title", "").strip()
+    if len(title) == 0:
+        return jsonify({"valide": False, "message": "Error: cannot create a list with an empty name"}), 400
+    id_liste_a_copier = donnees_liste.get("id_liste", "").strip()
+    # créer la nouvelle liste de mot
+    b = BaseDeDonnees()
+    id_nouvelle_liste = b.creer_liste_mots(id_utilisateur, title)
+    if (id_nouvelle_liste == -1):
+        return jsonify({"valide": False, "message": "Error while creating a new list"}), 500
+    # obtenir les mots de la liste a copier
+    liste = b.obtenir_liste_complete(id_liste_a_copier)
+    resultat = b.copier_liste_mots(id_nouvelle_liste, liste.mots)
+    if not resultat:
+        # retirer la liste qui a été créer
+        b.supprimer_liste_mots(id_utilisateur, id_nouvelle_liste)
+        return jsonify({"valide": False, "message": "Error while copying the words in your list"}), 500
+    return jsonify({"valide": True, "message": "The list has been copied successfully"}), 200
 
 
 @app.errorhandler(400)

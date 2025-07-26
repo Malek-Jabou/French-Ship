@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from liste_mot import ListeMot
 from revision_mot import RevisionMot
 from exercice_francais import ExerciceFrancais
+from profil import Profil
 from collections import defaultdict
 
 
@@ -216,7 +217,7 @@ class BaseDeDonnees:
         self.deconnecter()
         return construire_mot(donnees)
 
-    def obtenir_profil(self, utilisateur):
+    def obtenir_profil(self, id_utilisateur):
         """
         Retourne le profil d'un utilisateur, on None si
         l'utilisateur n'est pas dans la base de données
@@ -227,16 +228,32 @@ class BaseDeDonnees:
                    p.photo, p.biographie
             FROM utilisateurs u
             JOIN profil p ON p.id_utilisateur = u.id_utilisateur
-            where nom_utilisateur = %s
+            where u.id_utilisateur = %s
             """
         )
         self.obtenir_connection()
         curseur = self.connection.cursor()
-        curseur.execute(requete, (utilisateur, ))
-        donnees = curseur.fetchall()
+        curseur.execute(requete, (id_utilisateur, ))
+        donnees = curseur.fetchone()
         self.deconnecter()
-        return construire_profil(donnees)
-    
+        return Profil(donnees[1], donnees[2], donnees[3], donnees[4], donnees[5]) if donnees is not None else None
+
+    def obtenir_nombre_mot_revise(self, id_utilisateur):
+        """
+        Retourne le nombre de mot revisé par un utilisateur
+        """
+        requete = ("""
+            SELECT COUNT(id_utilisateur)
+            from revision_mots
+            where id_utilisateur = %s;
+        """)
+        self.obtenir_connection()
+        curseur = self.connection.cursor()
+        curseur.execute(requete, (id_utilisateur, ))
+        donnee = curseur.fetchone()
+        self.deconnecter()
+        return donnee[0]
+
     def ajouter_mot_pour_revision(self, id_utilisateur, revision_mot):
 
         requete = ("""
@@ -316,7 +333,28 @@ class BaseDeDonnees:
             obj_mot = self.obtenir_mot(mot_fr, type_mot)
             mots_revision.append(RevisionMot(obj_mot, facteur_aisance, intervalle_revision))
         return mots_revision 
-    
+
+    def reinitialiser_apprentissage(self, id_utilisateur):
+        requete = (
+            """
+            DELETE FROM revision_mots
+            WHERE id_utilisateur = %s
+            """
+        )
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (id_utilisateur, ))
+            self.connection.commit()
+            return True
+
+        except Exception as e:
+            print(e)
+            self.connection.rollback()
+            return False
+        finally:
+            self.deconnecter()
+
     def utilisateur_possede_liste(self, id_liste, id_utilisateur_donne):
         requete = ("""
             SELECT id_utilisateur FROM listes_de_mots WHERE id_liste = %s
@@ -537,6 +575,27 @@ class BaseDeDonnees:
         finally:
             self.deconnecter()
 
+    def modifier_profil(self, id, profil):
+        requete = (
+            """
+            UPDATE profil
+            SET nom = %s, prenom = %s, pays = %s, biographie = %s
+            WHERE id_utilisateur = %s
+            """
+        )
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+            curseur.execute(requete, (profil.nom, profil.prenom,
+                            profil.pays, profil.biographie, id))
+            self.connection.commit()
+            return True
+
+        except Exception as e:
+            self.connection.rollback()
+            return False
+        finally:
+            self.deconnecter()
 
     def obtenir_exercices_francais(self):
         """
@@ -572,3 +631,47 @@ class BaseDeDonnees:
             return False
         finally:
             self.deconnecter()
+
+    def retirer_compte(self, id_utilisateur):
+        """
+        Retirer tous les données liées à un utilisateur
+        """
+        try:
+            self.obtenir_connection()
+            curseur = self.connection.cursor()
+
+            # retirer la liste de révision
+            curseur.execute("DELETE FROM revision_mots WHERE id_utilisateur = %s", (id_utilisateur,))
+
+            # retirer les listes
+            curseur.execute("DELETE FROM listes_de_mots WHERE id_utilisateur = %s", (id_utilisateur,))
+
+            # retirer profil
+            curseur.execute("DELETE FROM profil WHERE id_utilisateur = %s", (id_utilisateur, ))
+
+            # retirer utilisateur
+            curseur.execute("DELETE FROM utilisateurs WHERE id_utilisateur = %s", (id_utilisateur, ))
+
+            self.connection.commit()
+            return True
+        except Exception as e:
+            self.connection.rollback()
+            return False
+        finally:
+            self.deconnecter()
+
+    def copier_liste_mots(self, id_nouvelle_liste, mots):
+          try:
+              self.obtenir_connection()
+              curseur = self.connection.cursor()
+              for m in mots:
+                  mot_str = m.mot
+                  type_mot = m.type_mot
+                  curseur.execute("INSERT INTO mots_listes (mot_francais, type_mot, id_liste) VALUES (%s, %s, %s);", (mot_str, type_mot, id_nouvelle_liste))
+              self.connection.commit()
+              return True
+          except Exception as e:
+              self.connection.rollback()
+              return False
+          finally:
+              self.deconnecter()

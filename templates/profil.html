@@ -1,0 +1,94 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}Profil{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_profil.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_tableau_listes.css') }}" />
+
+
+{% endblock%}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+{% endblock %}
+{% block content %}
+<main>
+   <div class="profil">
+      <div class="profil-zone">
+         <div class="profil-color"></div>
+         <div class="profil-info">
+            <img class="circle-img centre-profil-left" src="{{ url_for('static', filename=profil.chemin_photo) }}" alt="Image de profil de l'utilisateur">
+            <div class="profil-info-text">
+               <h3 class="centre-profil-left username">{{ profil.prenom }} {{ profil.nom }}</h3>
+               <h3 class="centre-profil-left country">{{ profil.pays }}</h3>
+            </div>
+         </div>
+      </div>
+      <div class="profil-zone right-zone">
+         <div class="right-zone-info">
+            <h3 class="title-biography">About me:</h3>
+            <hr class="section-separator"/>
+            <h4 class="biography">{{ profil.biographie }}</h4>
+            <h4 class="biography">Words discovered: {{ discovered_words }}</h4>
+         </div>
+      </div>
+   </div>
+
+   <!-- PUBLIC LIST -->
+   <h3 class="public-list-text">Latest published lists</h3>
+   <div class="public-list">
+      {% if lists %}
+      {% for lst in lists %}
+         {% if est_utilisateur %}
+            <a href="{{ url_for('consulter_liste', list_id=lst.id) }}" class="list-item">
+         {% else %}
+            <a href="{{ url_for('copier_liste', list_id=lst.id) }}" class="list-item">
+         {% endif %}
+         <div class="public-project-item">
+            <span class="folder-icon">{{ lst.title[0] | upper }}</span>
+
+            <div class="project-info">
+               <span class="project-title">{{ lst.title }}</span>
+            </div>
+
+            <!-- 3) Likes -->
+            <div class="project-likes">
+            </div>
+
+            <!-- 4) date creation -->
+            <div class="project-date">
+            </div>
+
+            <div class="project-actions">
+               {% if est_utilisateur %}
+               ⋯
+               {% else %}
+               <button class="btn btn-primary btn-add-to-list" data-list-id="{{ lst.id }}">Add to your lists</button>
+               {% endif %}
+            </div>
+         </div>
+      </a>
+      {% if not loop.last %}
+      <hr class="item-separator"/>
+      {% endif %}
+      {% endfor %}
+      {% else %}
+      <div class="empty-state lists-actions">
+         {% if est_utilisateur %}
+         <p>You have no public lists added yet...</p>
+         {% else %}
+         <p>This user has not shared any lists yet...</p> 
+         {% endif %}
+      </div>
+      {% endif %}
+   </div>
+   {% if est_utilisateur %}
+   <div class="center-btn-setting">
+      <a class="btn btn-primary btn-setting" href="{{ url_for('manage_account') }}">Manage your account</a>
+   </div>
+   {% endif %}
+</main>
+{% endblock %}

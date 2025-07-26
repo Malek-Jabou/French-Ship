@@ -1,0 +1,73 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}Copy a list{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_tableau_listes.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_profil.css') }}" />
+{% endblock%}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/copier_liste.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+<main class="lists-page">
+
+   <!-- HEADER -->
+   <div class="lists-header">
+      <h1 class="lists-title">Preview of {{ liste.title }}</h1>
+      <div class="lists-actions">
+         <button id="copy-button" class="btn btn-primary">Copy list</button>
+         <button id="bouton-back"  class="btn btn-secondary">Go back</button>
+      </div>
+
+   </div>
+
+   <hr class="section-separator"/>
+
+   <!-- PROJECT LIST -->
+   <div class="project-list">
+      {% if liste and liste.mots %}
+      {% for mot in liste.mots %}
+      <a href="{{ url_for('word_definition', word=mot.mot, type=mot.type_mot) }}">
+         <div class="project-item">
+            <div class="liste-mot-apercu">
+               <p>{{ mot.mot }} </p>
+               <p>, {{ mot.type_mot }}</p>
+            </div>
+            <div class="project-actions">⋯</div>
+         </div>
+      </a>
+
+      {% if not loop.last %}
+      <hr class="item-separator"/>
+      {% endif %}
+      {% endfor %}
+      {% else %}
+      <div class="empty-state lists-actions">
+         <p>Your list is empty</p>
+         <a href="{{ url_for('research') }}" class="btn btn-primary">
+            Discover new words to add
+         </a>
+      </div>
+      {% endif %}
+   </div>
+   <!-- FORM COPY LIST  -->
+   <div id="copy-list-pop-up" class="confirm-windows">
+      <div class="confirm-windows-content">
+         <h4 class="title-pop-up">Copy a list</h4>
+         <p>All words in this list will be in your new list</p>
+         <p>Choose a name for your new list</p>
+         <input id="title-new-list" type="text" name="title" value="{{ liste.title }}" />
+         <button id="confirm-copy-list" class="btn btn-primary btn-setting" data-id-liste="{{ liste.id }}">Add this list to my lists</button>
+         <button id="cancel-copy-list" class="btn  btn-adv-setting">Cancel</button>
+      </div>
+   </div>
+
+   <div id="resultat-copie" class="confirm-windows">
+      <div id="resultat-copie-content" class="confirm-windows-content"></div>
+   </div>
+</main>
+{% endblock %}

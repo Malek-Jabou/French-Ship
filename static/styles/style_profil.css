@@ -1,0 +1,232 @@
+.profil{
+    margin: 0 2rem;
+    gap: 3rem;
+    display: flex;
+    flex-direction: row;
+    min-height: 0;
+}
+
+.profil-zone{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 40%;
+    border: #2C2C2C 4px solid;
+    border-radius: 3%;
+    overflow: hidden;
+}
+
+/**
+    PROFIL : LEFT ZONE
+ */
+
+
+.profil-color {
+    min-height: 12rem;
+    background: #A84300;
+}
+
+.profil-info {
+    border-top: #2C2C2C 4px solid;
+    min-height: 12rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem
+}
+
+.circle-img {
+    border: #2C2C2C 4px solid;
+    border-radius: 50%;
+    width: 175px;
+    height: 175px;
+}
+
+.centre-profil-left {
+    transform: translateX(1rem) translateY(-6rem);
+}
+
+.centre-profil-left input {
+    margin-right: 2rem;
+}
+
+.profil-info-text {
+    display: flex;
+    gap: 0.5rem;
+    flex-direction: column;
+}
+
+.username {
+    font-size: xxx-large;
+    margin: 0 2rem 0 0;
+}
+
+.country {
+    font-size: x-large;
+    margin: 0 2rem 0 0;
+}
+
+/**
+    PROFIL : RIGHT ZONE
+ */
+
+.title-biography {
+    font-size: xx-large;
+    margin: 0;
+}
+
+.right-zone {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    border-radius: 0;
+}
+
+.right-zone-info {
+    margin: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.textarea-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/**
+    PUBLIC LISTS
+ */
+
+.public-list {
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 1rem 2rem;
+}
+
+.public-list-text {
+    font-size: xx-large;
+    margin: 4rem 0 0 0;
+    text-decoration: underline;
+    text-align: center;
+}
+
+.public-project-item {
+    display: grid;
+    grid-template-columns: 32px 1fr auto auto 150px;
+    grid-column-gap: 0.75rem;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    transition: background-color 0.2s;
+}
+
+/**
+    SETTINGS BUTTON
+ */
+.btn-setting{
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-add-to-list {
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.9rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    margin-left: 0.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.center-btn-setting {
+    display: flex;
+    justify-content: center;
+    margin: 1rem;
+    gap: 1rem;
+}
+
+textarea {
+    resize: none;
+}
+
+.title-manage-account {
+    text-align: center;
+    font-size: xx-large;
+    margin: 0 0 2rem 0;
+    text-decoration: underline;
+}
+
+.btn-adv-setting {
+    background-color: #a40000;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-adv-setting:hover {
+    background-color: #800000;
+}
+
+/**
+    DELETE CONFIRMATION
+ */
+
+.confirm-windows {
+    display: none; /* Cachée par défaut */
+    position: fixed;
+    z-index: 1000; /* Pour qu’elle soit au-dessus */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
+}
+
+.confirm-windows-content {
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.confirm-windows-content p {
+    margin: 0;
+    font-weight: 600;
+}
+
+.title-pop-up {
+    font-size: xx-large;
+    margin: 0;
+}
+
+/**
+    REPONSE JS
+ */
+
+.resultat-valide {
+    color: green;
+    text-align: center;
+}
+
+.resultat-invalide {
+    color: red;
+    text-align: center;
+}
