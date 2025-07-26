@@ -18,69 +18,8 @@ from urllib.parse import unquote
 
 
 app = Flask(__name__)
-
-DATA_PATH = Path(__file__).parent / 'static' / 'test' / 'fake_bd.json'
-with open(DATA_PATH, encoding='utf-8') as f:
-    WORDS = json.load(f)
-
-VALID_WORDS = {
-    "pomme", "banane", "chat", "chien", "oiseau", "voiture", "maison",
-    "école", "livre", "stylo", "fenêtre", "porte", "table", "chaise",
-    "fromage", "pain", "eau", "lait", "café", "thé", "ville", "village",
-    "route", "train", "avion", "vélo", "fleur", "arbre", "jardin",
-    "soleil", "lune", "étoile", "ciel", "nuage", "pluie", "neige",
-    "montagne", "rivière", "mer", "océan", "ordinateur", "clavier",
-    "souris", "écran", "portable", "téléphone", "musique", "chanson",
-    "amour", "joie", "peur", "colère", "travail", "étude", "jeu",
-    "famille", "ami", "enfant", "homme", "femme", "bébé", "professeur",
-    "élève", "langue", "français", "anglais", "heure", "minute",
-    "seconde", "matin", "soir", "nuit", "jour", "semaine", "mois",
-    "année", "main", "tête", "jambe", "bras", "pied", "ventre",
-    "yeux", "nez", "bouche", "oreille", "santé", "maladie", "médecin"
-}
-
-sentences = [
-    ["Je ___ à l'école.", ["vais", "va", "allez"], ["vais"]],
-    ["Elle ___ gentille.", ["suis", "es", "est"], ["est"]],
-    ["Nous ___ un chien.", ["ai", "avons", "avez"], ["avons"]],
-    ["Ils ___ fatigués.", ["sommes", "sont", "êtes"], ["sont"]],
-    ["Tu ___ bien ce livre.", ["lis", "lit", "lisez"], ["lis"]],
-    ["Vous ___ un bon repas.", ["fais", "faites", "fait"], ["faites"]],
-    ["On ___ au cinéma demain.", ["vas", "va", "allez"], ["va"]],
-    ["Marie ___ une robe bleue.", ["porte", "portons", "portez"], ["porte"]],
-    ["Je ___ mon ami.", ["vois", "voit", "voyez"], ["vois"]],
-    ["Nous ___ souvent au parc.", ["allons", "allez", "va"], ["allons"]],
-    ["Tu ___ une pomme.", ["mange", "manges", "mangent"], ["manges"]],
-    ["Ils ___ tard le soir.", ["dors", "dorment", "dormez"], ["dorment"]],
-    ["Elle ___ bien la chanson.", ["chante", "chantes", "chantons"], ["chante"]],
-    ["Vous ___ votre sac.", ["perds", "perdez", "perdu"], ["perdez"]],
-    ["Nous ___ la télévision.", ["regardons", "regarde", "regardent"], ["regardons"]],
-    ["Je ___ du piano.", ["joue", "joues", "jouent"], ["joue"]],
-    ["Ils ___ en France.", ["vivons", "vivent", "vive"], ["vivent"]],
-    ["Tu ___ très vite.", ["cours", "court", "courent"], ["cours"]],
-    ["Elle ___ souvent du café.", ["boit", "bois", "buvons"], ["boit"]],
-    ["Nous ___ un gâteau.", ["faisons", "faites", "font"], ["faisons"]],
-    ["Vous ___ bien le français.", ["parlez", "parlons", "parle"], ["parlez"]],
-    ["Il ___ la porte.", ["ouvre", "ouvres", "ouvrons"], ["ouvre"]],
-    ["Je ___ un film ce soir.", ["regarde", "regardes", "regardons"], ["regarde"]],
-    ["Tu ___ ton téléphone.", ["oublie", "oublies", "oubliez"], ["oublies"]],
-    ["Ils ___ à la plage.", ["allez", "vont", "vas"], ["vont"]],
-    ["Elle ___ son frère.", ["aime", "aimes", "aimons"], ["aime"]],
-    ["Nous ___ à Paris demain.", ["allons", "allez", "va"], ["allons"]],
-    ["Vous ___ bien les devoirs.", ["faites", "faisons", "fait"], ["faites"]],
-    ["Il ___ très tard.", ["rentre", "rentres", "rentrez"], ["rentre"]],
-    ["Je ___ mon café sans sucre.", ["prends", "prend", "prenez"], ["prends"]]
-]
-
-
-
-
- # TODO replace with the data base of words
-mots_wordle = ["salut", "carte", "pomme", "sapin", "essai", "croix", "mange", "baise", "porno"]
-
 app.config["SECRET_KEY"] = "Mon-bide-est-remplit-de-joie"
 app.config["SESSION_TYPE"] = "filesystem"
-
 Session(app)
 
 @app.route("/")
