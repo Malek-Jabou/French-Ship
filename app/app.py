@@ -6,14 +6,16 @@ from types import SimpleNamespace
 from datetime import datetime, timedelta
 import psycopg2
 import mot_en_folie
-from base_de_donnees import BaseDeDonnees
+from database.base_de_donnees import BaseDeDonnees
+from database.requetes_mots import *
+from database.requetes_revision_mots import *
+from database.requetes_listes_mots import *
 from mot import Mot
 from revision_mot import RevisionMot
 from profil import Profil
 import json
 import math
 from pathlib import Path
-from . import base_de_donnees
 from urllib.parse import unquote
 
 
@@ -123,7 +125,7 @@ def liste(list_id):
 def word_frenzy():
     if not session.get("word_frenzy"):
         bd = obtenir_bd()
-        mots_cinq_caracteres = bd.obtenir_mots_cinq_caracteres()
+        mots_cinq_caracteres = obtenir_mots_cinq_caracteres(bd.connection)
         solution = mot_en_folie.obtenir_mot_pour_jouer(mots_cinq_caracteres)
 
         session["word_frenzy"] = {

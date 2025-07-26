@@ -1,5 +1,5 @@
-export FLASK_APP=app.py
-export PYTHONPATH=.
+export FLASK_APP=app/app.py
+export PYTHONPATH=app/
 VENV_NAME=.venv
 VENV_PYTHON = $(VENV_NAME)/bin/python3 -m
 ECHO = echo
