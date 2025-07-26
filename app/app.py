@@ -6,10 +6,10 @@ from types import SimpleNamespace
 from datetime import datetime, timedelta
 import psycopg2
 import mot_en_folie
-from database.base_de_donnees import BaseDeDonnees
-import database.requetes_mots as rq_mots
-import database.requetes_revision_mots as rq_revision_mots
-import database.requetes_listes_mots as rq_listes_mots
+from database.query_modules.base_de_donnees import BaseDeDonnees
+import database.query_modules.requetes_mots as rq_mots
+import database.query_modules.requetes_revision_mots as rq_revision_mots
+import database.query_modules.requetes_listes_mots as rq_listes_mots
 from mot import Mot
 from revision_mot import RevisionMot
 from profil import Profil

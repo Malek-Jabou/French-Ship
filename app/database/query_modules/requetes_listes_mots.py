@@ -1,5 +1,5 @@
 from liste_mot import ListeMot
-from database.requetes_mots import obtenir_mot_complet
+from database.query_modules.requetes_mots import obtenir_mot_complet
 
 def utilisateur_possede_liste(connexion, id_liste, id_utilisateur_donne):
     requete = ("""

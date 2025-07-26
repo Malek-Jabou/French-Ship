@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 from revision_mot import RevisionMot
-from database.requetes_mots import obtenir_mot_complet
+from database.query_modules.requetes_mots import obtenir_mot_complet
 
 def obtenir_nombre_mot_revise(connexion, id_utilisateur):
         """
