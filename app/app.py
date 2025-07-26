@@ -10,6 +10,7 @@ from database.base_de_donnees import BaseDeDonnees
 import database.query_modules.requetes_mots as rq_mots
 import database.query_modules.requetes_revision_mots as rq_revision_mots
 import database.query_modules.requetes_listes_mots as rq_listes_mots
+import database.query_modules.requetes_profil as rq_profil
 from mot import Mot
 from revision_mot import RevisionMot
 from profil import Profil
@@ -643,7 +644,7 @@ def profil(id_utilisateur):
         return redirect('/login')
     est_utilisateur = int(authentification.get("id_utilisateur")) == int(id_utilisateur)
     bd = obtenir_bd()
-    profil = bd.obtenir_profil(id_utilisateur)
+    profil = rq_profil.obtenir_profil(bd.connection, id_utilisateur)
     if profil == None:
         return redirect('/') # Previent si le cookie possède un id_user invalide
     # TODO Obtenir listes publiques
@@ -659,7 +660,7 @@ def profil_utilisateur():
     est_utilisateur = True
     bd = obtenir_bd()
     id_utilisateur = authentification.get("id_utilisateur")
-    profil = bd.obtenir_profil(id_utilisateur)
+    profil = rq_profil.obtenir_profil(bd.connection, id_utilisateur)
     if profil == None:
         return redirect('/') # Previent si le cookie possède un id_user invalide
     # TODO Obtenir listes publiques
@@ -674,7 +675,7 @@ def manage_account():
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
     bd = obtenir_bd()
-    profil = bd.obtenir_profil(id_utilisateur)
+    profil = rq_profil.obtenir_profil(bd.connection, id_utilisateur)
     if profil == None:
         return redirect('/') # Previent si le cookie possède un id_user invalide
     return render_template('manage_account.html', profil=profil, id_utilisateur=id_utilisateur)
@@ -695,7 +696,7 @@ def modify_profil():
         return jsonify({"valide": False, "message": "At least one field is too long"}), 400
     profil = Profil(nom, prenom, pays, "", biographie)
     bd = obtenir_bd()
-    resultat = bd.modifier_profil(id_utilisateur, profil)
+    resultat = rq_profil.modifier_profil(bd.connection, id_utilisateur, profil)
     if not resultat:
         return jsonify({"valide": False, "message": "Error while saving changes"}), 500
     return jsonify({"valide": True, "message": "Saved successfully"}), 200
@@ -720,7 +721,7 @@ def delete_account():
         return redirect('/login')
     id_utilisateur = authentification.get("id_utilisateur")
     bd = obtenir_bd()
-    resultat = bd.retirer_compte(id_utilisateur)
+    resultat = rq_profil.retirer_compte(bd.connection, id_utilisateur)
     if not resultat:
         return jsonify({"valide": False, "message": "Error while removing the account"}), 500
     return jsonify({"valide": True, "message": "Account has been removed successfully"}), 200
