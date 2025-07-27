@@ -1,0 +1,20 @@
+from flask import Flask
+from flask_session import Session
+from app.routes.games.routes_jeux import jeux_fr_bp
+from app.routes.games.routes_api_jeux import api_jeux_fr_bp
+from app.routes.routes_main import main_bp
+from database.base_de_donnees import fermer_connexion_bd
+
+def create_app():
+    app = Flask(__name__)
+    app.config["SECRET_KEY"] = "Mon-bide-est-remplit-de-joie"
+    app.config["SESSION_TYPE"] = "filesystem"
+    Session(app)
+
+    app.register_blueprint(jeux_fr_bp)
+    app.register_blueprint(api_jeux_fr_bp)
+    app.register_blueprint(main_bp)
+    app.teardown_appcontext(fermer_connexion_bd)
+    
+
+    return app
