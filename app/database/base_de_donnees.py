@@ -1,6 +1,23 @@
 import psycopg2
+from flask import g
 from domain.exercice_francais import ExerciceFrancais
 from collections import defaultdict
+
+def obtenir_bd():
+    if "_database" not in g:
+        g._database = psycopg2.connect(
+            database="Test_french_ship",
+            user="Malek",
+            password="Malek",
+            host="127.0.0.1",
+            port=5432
+        )
+    return g._database
+
+def fermer_connexion_bd(erreur = None):
+    db = g.pop('_database', None)
+    if db is not None:
+        db.close()
 
 
 def construire_exercice(donnees):
@@ -26,47 +43,6 @@ def construire_exercice(donnees):
         exercices[id_phrase] = ExerciceFrancais(phrase, liste_choix, liste_reponses)
 
     return list(exercices.values())
-
-
-class BaseDeDonnees:
-    """
-    Gère la connexion à la base de données PostgreSQL.
-
-    Attributs :
-        connection : connexion active à la base de données ou None.
-
-    Méthodes :
-        obtenir_connection() : établit une connexion.
-        deconnecter() : ferme la connexion.
-    """
-
-    def __init__(self):
-        self.connection = None
-
-    def obtenir_connection(self):
-        """
-        Établit une connexion à la base de données
-        si elle n'est pas déjà active.
-
-        Retourne: la connexion établie.
-        """
-        if self.connection is None:
-            self.connection = psycopg2.connect(
-                database="Test_french_ship",
-                user="Malek",
-                password="Malek",
-                host="127.0.0.1",
-                port=5432
-            )
-        return self.connection
-
-    def deconnecter(self):
-        """
-        Deconnecte la connection à la base de données
-        """
-        if self.connection is not None:
-            self.connection.close()
-            self.connection = None
     
 def obtenir_exercices_francais(self):
     """
