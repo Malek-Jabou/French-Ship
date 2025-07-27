@@ -1,5 +1,5 @@
 import psycopg2
-from exercice_francais import ExerciceFrancais
+from domain.exercice_francais import ExerciceFrancais
 from collections import defaultdict
 
 

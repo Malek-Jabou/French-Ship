@@ -1,4 +1,4 @@
-from mot import Mot
+from domain.mot import Mot
 
 def _construire_mot(donnees):
     """

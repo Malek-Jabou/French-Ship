@@ -1,4 +1,4 @@
-from liste_mot import ListeMot
+from domain.liste_mot import ListeMot
 from database.query_modules.requetes_mots import obtenir_mot_complet
 
 def utilisateur_possede_liste(connexion, id_liste, id_utilisateur_donne):

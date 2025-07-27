@@ -1,5 +1,3 @@
-
-
 class RevisionMot:
     MIN_INTERVALLE_REVISION = 5 / (24 * 60) # 5 minutes en jours
 

@@ -1,6 +1,3 @@
-from mot import Mot
-
-
 class ListeMot:
 
     def __init__(self, id, title, mots):

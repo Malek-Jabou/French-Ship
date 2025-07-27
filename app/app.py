@@ -2,21 +2,16 @@ import random
 import string
 from flask import Flask, flash, render_template, request, jsonify, g, session, redirect
 from flask_session import Session
-from types import SimpleNamespace
-from datetime import datetime, timedelta
-import psycopg2
-import mot_en_folie
 from database.base_de_donnees import BaseDeDonnees
 import database.query_modules.requetes_mots as rq_mots
 import database.query_modules.requetes_revision_mots as rq_revision_mots
 import database.query_modules.requetes_listes_mots as rq_listes_mots
 import database.query_modules.requetes_profil as rq_profil
-from mot import Mot
-from revision_mot import RevisionMot
-from profil import Profil
-import json
+from domain.mot import Mot
+from domain.revision_mot import RevisionMot
+from domain.profil import Profil
+from services import mot_en_folie
 import math
-from pathlib import Path
 from urllib.parse import unquote
 
 

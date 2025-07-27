@@ -1,4 +1,4 @@
-from profil import Profil
+from domain.profil import Profil
 
 def _construire_profil(donnees):
     profil = {}
