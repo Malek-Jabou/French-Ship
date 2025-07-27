@@ -48,7 +48,7 @@ mots.addEventListener('keydown', function (e) {
 
 
 function submit_words(mots) {
-    fetch('/submit_words', {
+    fetch('/api/game/five_letter_rush/submit_words', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
@@ -64,7 +64,7 @@ function submit_words(mots) {
 
 
 function afficherLettres() {
-    fetch('/get_letters')
+    fetch('/api/game/five_letter_rush/get_letters')
         .then(response => response.json())
         .then(data => {
             lettres_imposees = data.letters; 
