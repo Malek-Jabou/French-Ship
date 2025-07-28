@@ -19,7 +19,7 @@
       <div class="lists-actions">
          <a href="{{ url_for('liste_mots.afficher_tableau_listes') }}"  class="btn btn-secondary">Back to 'My Lists'</a>
          <a href="{{ url_for('liste_mots.gerer_liste', liste_id=liste.id) }}" class="btn btn-secondary">Manage List</a>
-         <a href="#" class="btn btn-primary" onclick="location.replace('/learn/list/{{liste.id}}')">Learn list</a>
+         <a href="{{ url_for('apprentissage.apprendre_liste', id_liste=liste.id) }}" class="btn btn-primary">Learn list</a>
          <a href="{{ url_for('api_liste_mots.supprimer_liste', liste_id=liste.id) }}" class="btn btn-supprimer">Remove List</a>
       </div>
 

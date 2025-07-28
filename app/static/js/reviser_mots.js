@@ -97,7 +97,7 @@ async function demarrerApprentissage() {
 
 
 async function obtenirDonneesRevision() {
-    const reponse = await fetch("/learn/review/data");
+    const reponse = await fetch("/api/learn/get_word_review_data");
     return reponse.json()
 }
 
@@ -120,7 +120,7 @@ function ajouterExemplesAListe(listeExemples, exemplesPhrase) {
 }
 
 async function mettreAJourMotPourRevision(qualite, reponseRevisionMot) {
-    const reponseSoumission = await fetch("/learn/review/submit_self_review", {
+    const reponseSoumission = await fetch("/api/learn/submit_self_review", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

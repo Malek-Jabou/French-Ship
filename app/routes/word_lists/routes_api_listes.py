@@ -152,3 +152,19 @@ def retirer_mots(id_liste):
         connexion_bd = obtenir_bd()
         rq_listes_mots.supprimer_mot_liste(connexion_bd, mot, type, id_liste)
     return redirect(url_for('liste_mots.gerer_liste', liste_id=id_liste))
+
+@api_liste_mots_bp.route('/<int:id_liste>/get_data', methods=['GET'])
+def obtenir_donnees_liste(id_liste):
+
+    authentification = session.get("authentification")
+
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect(url_for('main.login'))
+
+    connexion_bd = obtenir_bd()
+
+    if rq_listes_mots.utilisateur_possede_liste(connexion_bd, id_liste, authentification.get("id_utilisateur")):
+        liste_mots = rq_listes_mots.obtenir_liste_complete(connexion_bd, id_liste)
+        return jsonify([mot.convertir_vers_dictionnaire() for mot in liste_mots.mots])
+    else:
+        return redirect(url_for('main.home'))

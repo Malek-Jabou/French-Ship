@@ -4,8 +4,6 @@ from database.base_de_donnees import obtenir_bd
 import database.query_modules.requetes_revision_mots as rq_revision_mots
 import database.query_modules.requetes_listes_mots as rq_listes_mots
 import database.query_modules.requetes_profil as rq_profil
-from domain.mot import Mot
-from domain.revision_mot import RevisionMot
 from domain.profil import Profil
 
 main_bp = Blueprint('main', __name__, static_folder="static", 
@@ -27,132 +25,6 @@ def login():
 
 
 
-
-
-
-@main_bp.route('/learn/list/<int:id_liste>')
-def learn_list(id_liste):
-
-    authentification = session.get("authentification")
-
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-
-    connexion_bd = obtenir_bd()
-
-    if rq_listes_mots.utilisateur_possede_liste(connexion_bd, id_liste, authentification.get("id_utilisateur")):
-        liste_contient_mots = rq_listes_mots.liste_contient_mots(connexion_bd, id_liste)
-        return render_template('list_learning.html', id_liste=id_liste, liste_contient_mots=liste_contient_mots)
-    else:
-        return redirect('/')
-
-@main_bp.route('/list/<int:id_liste>/data', methods=['GET'])
-def get_list_data(id_liste):
-
-    authentification = session.get("authentification")
-
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-
-    connexion_bd = obtenir_bd()
-
-    if rq_listes_mots.utilisateur_possede_liste(connexion_bd, id_liste, authentification.get("id_utilisateur")):
-        liste_mots = rq_listes_mots.obtenir_liste_complete(connexion_bd, id_liste)
-        return jsonify([mot.convertir_vers_dictionnaire() for mot in liste_mots.mots])
-    else:
-        return redirect('/')
-
-@main_bp.route('/learn/list/submit_new_word_learned', methods=['POST'])
-def submit_new_word_learned():
-
-    authentification = session.get("authentification")
-
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-
-    donnees_mot_appris = request.get_json()
-
-    connexion_bd = obtenir_bd()
-
-    if donnees_mot_appris:
-        mot_recu = Mot(
-            donnees_mot_appris["mot"], donnees_mot_appris["type_mot"],
-            set(donnees_mot_appris["traductions"]), set(donnees_mot_appris["synonymes"]),
-            set(donnees_mot_appris["antonymes"]), set(donnees_mot_appris["exemples_phrase"])
-        )
-
-        nouveau_mot_revision = RevisionMot(mot_recu)
-        rq_revision_mots.ajouter_mot_pour_revision(connexion_bd, authentification.get("id_utilisateur"), nouveau_mot_revision)
-
-        return jsonify({"status": "ok"})
-
-    return jsonify({})
-
-@main_bp.route('/learn/review_words_seen')
-def review_words_seen():
-
-    authentification = session.get("authentification")
-
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-
-    connexion_bd = obtenir_bd()
-    pret_pour_revision = rq_revision_mots.existe_pret_a_reviser(connexion_bd, authentification.get("id_utilisateur"))
-
-    return render_template("word_reviews.html", pret_pour_revision=pret_pour_revision)
-
-@main_bp.route('/learn/review/data', methods=['GET'])
-def get_word_reviews_data():
-
-    authentification = session.get("authentification")
-
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-
-    connexion_bd = obtenir_bd()
-    mots_a_reviser = rq_revision_mots.obtenir_mots_a_reviser(connexion_bd, authentification.get("id_utilisateur"))
-
-    return jsonify([revision_mot.convertir_vers_dictionnaire() for revision_mot in mots_a_reviser])
-
-@main_bp.route('/learn/review/submit_self_review', methods=['POST'])
-def submit_self_review():
-
-    authentification = session.get("authentification")
-
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-
-    donnees_mot_revise = request.get_json()
-
-    if (donnees_mot_revise):
-        mot_recu = Mot(
-            donnees_mot_revise["obj_mot"]["mot"], donnees_mot_revise["obj_mot"]["type_mot"],
-            set(donnees_mot_revise["obj_mot"]["traductions"]), set(donnees_mot_revise["obj_mot"]["synonymes"]),
-            set(donnees_mot_revise["obj_mot"]["antonymes"]), set(donnees_mot_revise["obj_mot"]["exemples_phrase"])
-        )
-        mot_revise_courant = RevisionMot(mot_recu, donnees_mot_revise["facteur_aisance"],
-            donnees_mot_revise["intervalle_revision"]
-        )
-
-        nouvelle_intervalle = mot_revise_courant.obtenir_nouvelle_intervalle(donnees_mot_revise["qualite"])
-        prochaine_revision = RevisionMot(mot_revise_courant.obj_mot, nouvelle_intervalle[0], nouvelle_intervalle[1])
-        connexion_bd = obtenir_bd()
-        rq_revision_mots.mettre_a_jour_mot_revision(connexion_bd, authentification.get("id_utilisateur"), prochaine_revision)
-
-        return jsonify({"status": "ok"})
-
-    return jsonify({})
-
-
-
-
-
-
-
-@main_bp.route('/exercices_fr', methods=['GET'])
-def exercices():
-    return render_template("exercices_fr.html")
-
 @main_bp.route("/load_sentences")
 def load_sentences():
     sample_exercices = random.sample(sentences, 5)
@@ -165,9 +37,6 @@ def load_sentences():
         })
     return jsonify(questions)
 
-@main_bp.route('/section_apprendre', methods=['GET'])
-def section_apprendre():
-    return render_template('section_apprendre.html')
 
 @main_bp.route('/profil/<id_utilisateur>')
 def profil(id_utilisateur):
