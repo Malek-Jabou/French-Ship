@@ -4,6 +4,8 @@ from app.routes.games.routes_jeux import jeux_fr_bp
 from app.routes.games.routes_api_jeux import api_jeux_fr_bp
 from app.routes.word_lists.routes_listes import liste_mots_bp
 from app.routes.word_lists.routes_api_listes import api_liste_mots_bp
+from app.routes.word_research.routes_recherche_mots import recherche_mot_bp
+from app.routes.word_research.routes_api_recherche_mots import api_recherche_mot_bp
 from app.routes.routes_main import main_bp
 from database.base_de_donnees import fermer_connexion_bd
 
@@ -17,6 +19,8 @@ def create_app():
     app.register_blueprint(api_jeux_fr_bp)
     app.register_blueprint(liste_mots_bp)
     app.register_blueprint(api_liste_mots_bp)
+    app.register_blueprint(recherche_mot_bp)
+    app.register_blueprint(api_recherche_mot_bp)
     app.register_blueprint(main_bp)
     app.teardown_appcontext(fermer_connexion_bd)
     

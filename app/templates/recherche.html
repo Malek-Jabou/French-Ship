@@ -14,7 +14,7 @@
 {% block content %}
 <main class="page-search-page">
   <div class="page-search-container">
-    <form class="search-wrapper page-search-form" method="get" action="{{ url_for('research') }}">
+    <form class="search-wrapper page-search-form" method="get" action="{{ url_for('recherche_mot.afficher_recherche') }}">
       <input
               type="text"
               name="q"
@@ -37,7 +37,7 @@
       {% for item in results %}
       <div class="page-search-result-item">
         <h2 class="page-search-result-word">
-          <a href="{{ url_for('word_definition') }}?word={{ item.mot }}&type={{ item.type_mot }}">
+          <a href="{{ url_for('recherche_mot.afficher_definition_mot') }}?word={{ item.mot }}&type={{ item.type_mot }}">
             {{ item.mot }}
           </a>
         </h2>
@@ -55,12 +55,12 @@
             {# Previous arrow #}
             {% if current_page > 1 %}
             <li class="page-item">
-              <a href="{{ url_for('research', q=query, offset=(current_page-2)*limit) }}"
-                 class="page-link" aria-label="Précédent">‹</a>
+              <a href="{{ url_for('recherche_mot.afficher_recherche', q=query, offset=(current_page-2)*limit) }}"
+                 class="page-link" aria-label="Précédent"></a>
             </li>
             {% else %}
             <li class="page-item disabled">
-              <span class="page-link">‹</span>
+              <span class="page-link"></span>
             </li>
             {% endif %}
 
@@ -73,7 +73,7 @@
             </li>
             {% else %}
             <li class="page-item">
-              <a href="{{ url_for('research', q=query, offset=(p-1)*limit) }}"
+              <a href="{{ url_for('recherche_mot.afficher_recherche', q=query, offset=(p-1)*limit) }}"
                  class="page-link">{{ p }}</a>
             </li>
             {% endif %}
@@ -87,12 +87,12 @@
             {# Next arrow #}
             {% if current_page < total_pages %}
             <li class="page-item">
-              <a href="{{ url_for('research', q=query, offset=(current_page)*limit) }}"
-                 class="page-link" aria-label="Suivant">›</a>
+              <a href="{{ url_for('recherche_mot.afficher_recherche', q=query, offset=(current_page)*limit) }}"
+                 class="page-link" aria-label="Suivant"></a>
             </li>
             {% else %}
             <li class="page-item disabled">
-              <span class="page-link">›</span>
+              <span class="page-link"></span>
             </li>
             {% endif %}
           </ul>
