@@ -51,7 +51,7 @@ def envoyer_autoevaluation_mot():
     authentification = session.get("authentification")
 
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
+        return redirect(url_for('main.login'))
 
     donnees_mot_revise = request.get_json()
 

@@ -46,7 +46,7 @@ def consulter_liste(list_id):
     else:
         chaine = f'La liste demandée ne vous appartient pas'
         flash(chaine)
-        return redirect('/tableau_listes')
+        return redirect(url_for('liste_mots.afficher_tableau_listes'))
     
 @liste_mots_bp.route('/manage_all')
 def manager_listes():
@@ -75,7 +75,7 @@ def gerer_liste(liste_id):
     else:
         chaine = f'La liste demandée ne vous appartient pas'
         flash(chaine)
-        return redirect('/tableau_listes')
+        return redirect(url_for('liste_mots.afficher_tableau_listes'))
 
 @liste_mots_bp.route('/create_new', methods=['GET'])
 def creer_liste():

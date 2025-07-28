@@ -27,7 +27,7 @@ def apprendre_liste(id_liste):
         liste_contient_mots = rq_listes_mots.liste_contient_mots(connexion_bd, id_liste)
         return render_template('list_learning.html', id_liste=id_liste, liste_contient_mots=liste_contient_mots)
     else:
-        return redirect('main.home')
+        return redirect(url_for('main.home'))
     
 @apprentissage_bp.route('review_words_seen')
 def reviser_mots_appris():
