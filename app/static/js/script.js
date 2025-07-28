@@ -23,7 +23,7 @@
                 if (!q) return;
 
                 debounceTimer = setTimeout(() => {
-                    fetch(`/suggest?q=${encodeURIComponent(q)}`)
+                    fetch(`api/research/suggest_words?q=${encodeURIComponent(q)}`)
                         .then(res => res.json())
                         .then(data => {
                             data.slice(0, 10).forEach(item => {
@@ -33,7 +33,7 @@
                   <span class="suggestion-type">${item.type_mot}</span>
                 `;
                                 li.addEventListener('click', () => {
-                                    const url = `/word_definition?word=${encodeURIComponent(item.mot)}`
+                                    const url = `/research/word_definition?word=${encodeURIComponent(item.mot)}`
                                         + `&type=${encodeURIComponent(item.type_mot)}`;
                                     window.location.href = url;
                                 });

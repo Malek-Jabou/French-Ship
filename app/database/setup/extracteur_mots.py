@@ -1,5 +1,5 @@
 import json
-from mot import Mot
+from domain.mot import Mot
 
 """
 Récupère un ensemble de mots qui ont une relation sémantique particulière

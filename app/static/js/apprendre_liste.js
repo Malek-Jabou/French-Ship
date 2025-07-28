@@ -70,7 +70,7 @@ async function demarrerApprentissage(idListe) {
 }
 
 async function obtenirDonneesListe(idListe) {
-    const reponse = await fetch("/list/" + idListe + "/data");
+    const reponse = await fetch("/api/list/" + idListe + "/get_data");
     return reponse.json()
 }
 
@@ -93,7 +93,7 @@ function ajouterExemplesAListe(listeExemples, exemplesPhrase) {
 }
 
 async function ajouterMotPourRevision(reponseMot) {
-    const reponseSoumission = await fetch("/learn/list/submit_new_word_learned", {
+    const reponseSoumission = await fetch("/api/learn/submit_new_word_learned", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

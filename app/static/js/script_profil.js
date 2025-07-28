@@ -12,7 +12,7 @@ const boutonBack = document.getElementById('bouton-back');
 
 // fonction pour le retour à la page précédante
 boutonBack.addEventListener('click', function () {
-    window.location.href = "/profil";
+    window.location.href = "/profile";
 })
 
 /**
@@ -51,7 +51,7 @@ boutonSave.addEventListener("click", async function () {
     const prenom = document.getElementById('champs-prenom').value;
     const pays = document.getElementById('champs-pays').value;
     const biographie = document.getElementById('champs-biographie').value;
-    const responseSauvegarde = await fetch("/bd/modifier_profil", {
+    const responseSauvegarde = await fetch("/api/profile/modify_personal_data", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -76,7 +76,7 @@ boutonSave.addEventListener("click", async function () {
  * Effectue la demande au backend pour réinitialiser la progression de l'apprentissage dans la liste de mots vus
  */
 boutonConfirmResetLearning.addEventListener("click", async function() {
-    const responseReset = await fetch("/bd/reset_learning", {
+    const responseReset = await fetch("/api/profile/reset_learning_data", {
         method: "POST"
     });
     document.getElementById("confirm-reset-lerning").style.display = "none";
@@ -93,7 +93,7 @@ boutonConfirmResetLearning.addEventListener("click", async function() {
  * Effectue la demande au backend pour retirer un compte utilisateur
  */
 boutonConfirmRemoveAccount.addEventListener("click", async function() {
-    const responseDelete = await fetch("/bd/delete_account", {
+    const responseDelete = await fetch("/api/profile/delete_account", {
         method: "POST"
     });
     document.getElementById("confirm-delete").style.display = "none";

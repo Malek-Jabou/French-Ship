@@ -1,4 +1,4 @@
-from exemple_phrase import ExemplePhrase
+from domain.exemple_phrase import ExemplePhrase
 from collections import defaultdict
 
 def filtrer_phrase(phrase):

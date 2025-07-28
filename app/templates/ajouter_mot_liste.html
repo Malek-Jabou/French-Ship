@@ -28,7 +28,7 @@
    <!-- PROJECT LIST -->
    <div class="project-list">
       {% if lists %}
-      <form id="form-ajout-mot" action="{{ url_for('traiter_ajout_mot', mot=(mot|urlencode), type_mot=(type_mot|urlencode)) }}" onsubmit="return validerChoixListe()" method="post">
+      <form id="form-ajout-mot" action="{{ url_for('api_liste_mots.traiter_ajout_mot', mot=(mot|urlencode), type_mot=(type_mot|urlencode)) }}" onsubmit="return validerChoixListe()" method="post">
       {% for lst in lists %}
       <div class="project-item">
          <span class="folder-icon">{{ lst.title[0] | upper }}</span>
@@ -48,7 +48,7 @@
       {% else %}
       <div class="empty-state lists-actions">
          <p>You have no lists added yet...</p>
-         <a href="{{ url_for('ajouter_liste') }}" class="btn btn-primary">
+         <a href="{{ url_for('liste_mots.creer_liste') }}" class="btn btn-primary">
             Create a list
          </a>
       </div>

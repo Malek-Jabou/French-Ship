@@ -17,10 +17,10 @@
    <div class="lists-header">
       <h1 class="lists-title">{{ liste.title }}</h1>
       <div class="lists-actions">
-         <a href="{{ url_for('tableau_listes') }}"  class="btn btn-secondary">Back to 'My Lists'</a>
-         <a href="{{ url_for('gerer_liste', liste_id=liste.id) }}" class="btn btn-secondary">Manage List</a>
-         <a href="#" class="btn btn-primary" onclick="location.replace('/learn/list/{{liste.id}}')">Learn list</a>
-         <a href="{{ url_for('supprimer_liste', liste_id=liste.id) }}" class="btn btn-supprimer">Remove List</a>
+         <a href="{{ url_for('liste_mots.afficher_tableau_listes') }}"  class="btn btn-secondary">Back to 'My Lists'</a>
+         <a href="{{ url_for('liste_mots.gerer_liste', liste_id=liste.id) }}" class="btn btn-secondary">Manage List</a>
+         <a href="{{ url_for('apprentissage.apprendre_liste', id_liste=liste.id) }}" class="btn btn-primary">Learn list</a>
+         <a href="{{ url_for('api_liste_mots.supprimer_liste', liste_id=liste.id) }}" class="btn btn-supprimer">Remove List</a>
       </div>
 
    </div>
@@ -31,7 +31,7 @@
    <div class="project-list">
       {% if liste and liste.mots %}
       {% for mot in liste.mots %}
-      <a href="{{ url_for('word_definition', word=mot.mot, type=mot.type_mot) }}">
+      <a href="{{ url_for('recherche_mot.afficher_definition_mot', word=mot.mot, type=mot.type_mot) }}">
          <div class="project-item">
             <div class="liste-mot-apercu">
                   <p>{{ mot.mot }} </p>
@@ -48,7 +48,7 @@
       {% else %}
       <div class="empty-state lists-actions">
          <p>Your list is empty</p>
-         <a href="{{ url_for('research') }}" class="btn btn-primary">
+         <a href="{{ url_for('recherche_mot.afficher_recherche') }}" class="btn btn-primary">
             Discover new words to add
          </a>
       </div>

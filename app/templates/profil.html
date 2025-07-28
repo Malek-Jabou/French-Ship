@@ -43,9 +43,9 @@
       {% if lists %}
       {% for lst in lists %}
          {% if est_utilisateur %}
-            <a href="{{ url_for('consulter_liste', list_id=lst.id) }}" class="list-item">
+            <a href="{{ url_for('liste_mots.consulter_liste', list_id=lst.id) }}" class="list-item">
          {% else %}
-            <a href="{{ url_for('copier_liste', list_id=lst.id) }}" class="list-item">
+            <a href="{{ url_for('liste_mots.copier_liste', list_id=lst.id) }}" class="list-item">
          {% endif %}
          <div class="public-project-item">
             <span class="folder-icon">{{ lst.title[0] | upper }}</span>
@@ -87,7 +87,7 @@
    </div>
    {% if est_utilisateur %}
    <div class="center-btn-setting">
-      <a class="btn btn-primary btn-setting" href="{{ url_for('manage_account') }}">Manage your account</a>
+      <a class="btn btn-primary btn-setting" href="{{ url_for('profil.gerer_profil') }}">Manage your account</a>
    </div>
    {% endif %}
 </main>

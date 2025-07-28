@@ -30,7 +30,7 @@ boutonCancelCopierListe.addEventListener("click", function() {
 boutonConfirmCopierListe.addEventListener("click", async function () {
     const title = document.getElementById('title-new-list').value;
     const id_liste = boutonConfirmCopierListe.dataset.idListe;
-    const responseCopie = await fetch("/bd/copier_liste", {
+    const responseCopie = await fetch("/api/list/copy", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

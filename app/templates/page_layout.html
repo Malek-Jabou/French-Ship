@@ -23,25 +23,25 @@
     <!-- Header -->
     <header id="sticky-header" class="frenchship-header visible">
         <div class="header-inner">
-            <a href="{{ url_for('home') }}" class="header-logo">
+            <a href="{{ url_for('main.home') }}" class="header-logo">
                 <img src="{{ url_for('static', filename='images/french_ship_letters.png') }}"
                      alt="French Ship Logo">
             </a>
 
             <nav class="header-nav">
-                <a href="{{ url_for('tableau_listes') }}">Lists</a>
+                <a href="{{ url_for('liste_mots.afficher_tableau_listes') }}">Lists</a>
                 <a href="#">Community</a>
-                <a href="{{ url_for('section_apprendre') }}">Learning</a>
+                <a href="{{ url_for('apprentissage.afficher_section_apprendre') }}">Learning</a>
                 <a href="#">Word of the Day</a>
                 <div class="dropdown">
                     <a href="#" class="dropdown-toggle">Games ⌄</a>
                     <div class="dropdown-menu">
-                        <a href="{{ url_for('word_frenzy') }}">Word Frenzy</a>
-                        <a href="{{ url_for('crossword') }}">Crossword</a>
-                        <a href="{{ url_for('letter_rush') }}">5-Letter Rush</a>
+                        <a href="{{ url_for('jeux_fr.jouer_mot_en_folie') }}">Word Frenzy</a>
+                        <a href="{{ url_for('jeux_fr.jouer_mot_croise') }}">Crossword</a>
+                        <a href="{{ url_for('jeux_fr.jouer_letter_rush') }}">5-Letter Rush</a>
                     </div>
                 </div>
-                <a href="{{ url_for('research') }}">Dictionary</a>
+                <a href="{{ url_for('recherche_mot.afficher_recherche') }}">Dictionary</a>
             </nav>
 
 
