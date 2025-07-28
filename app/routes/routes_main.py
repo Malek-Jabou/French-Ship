@@ -18,43 +18,15 @@ main_bp = Blueprint('main', __name__, static_folder="static",
 def home():
     return render_template("index.html")
 
-@main_bp.route('/tableau_listes')
-def tableau_listes():
-    authentification = session.get("authentification")
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-    id_utilisateur = authentification.get("id_utilisateur")
-    # tab par defaut ouverte
-    tab = request.args.get('tab', 'personal')
+@main_bp.route('/login')
+def login():
 
-    # Les tabulations a ajouter (changer pour preferes? Maybe dont even need)
-    counts = {
-        'contributed': 4,
-        'starred':     2,
-        'personal':    3,
-        'member':      5,
-        'inactive':    1
+    session["authentification"] = {
+        "id_utilisateur": 2,
+        "authentifie": True
     }
 
-    connexion_bd = obtenir_bd()
-    lists_for_tab = rq_listes_mots.obtenir_listes_mot_utilisateur(connexion_bd, id_utilisateur)
-
-    return render_template(
-        'tableau_listes.html',
-        active_tab=tab,
-        counts=counts,
-        lists=lists_for_tab
-    )
-
-@main_bp.route('/liste/<int:list_id>')
-def liste(list_id):
-    """
-    Detail stub for a single list.
-    """
-    return f"Page de détails pour la liste #{list_id}"
-
-
-
+    return redirect('/')
 
 @main_bp.route('/word_definition')
 def word_definition():
@@ -142,15 +114,6 @@ def research():
         pages=pages
     )
 
-@main_bp.route('/login')
-def login():
-
-    session["authentification"] = {
-        "id_utilisateur": 2,
-        "authentifie": True
-    }
-
-    return redirect('/')
 
 @main_bp.route('/learn/list/<int:id_liste>')
 def learn_list(id_liste):
@@ -269,105 +232,6 @@ def submit_self_review():
 
 
 
-@main_bp.route('/bd/ajouter_liste', methods=['POST'])
-def ajouter_liste_bd():
-    donnees = request.get_json()
-    nom_liste = donnees.get("nom_liste")
-    authentification = session.get("authentification")
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-    id_utilisateur = authentification.get("id_utilisateur")
-    if not nom_liste:
-        return jsonify({
-                "message": "List name is required.",
-                "valide": False
-            }), 400
-    connexion_bd = obtenir_bd()
-    resultat = rq_listes_mots.creer_liste_mots(connexion_bd, id_utilisateur, nom_liste)
-    if resultat == -2:
-        return jsonify({
-            "message": "You already have a list with this name.",
-            "valide": False
-        }), 409
-    if resultat == -1:
-        return jsonify({
-            "message": "An error occurred while creating the list.",
-            "valide": False
-        }), 500
-    return jsonify({
-        "message": f"The list '{nom_liste}' has been successfully created.",
-        "valide": True,
-        "id_liste": resultat
-    }), 200
-
-
-@main_bp.route('/ajouter_liste', methods=['GET'])
-def ajouter_liste():
-    authentification = session.get("authentification")
-    if not session.get('authentification'):
-        return redirect('/login')
-    return render_template("ajouter_liste.html")
-
-@main_bp.route('/ajouter_mot_liste/<mot>/<type_mot>', methods=['GET'])
-def ajouter_mot_liste(mot, type_mot):
-    authentification = session.get("authentification")
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-    id_utilisateur = authentification.get("id_utilisateur")
-    connexion_bd = obtenir_bd()
-    mot = unquote(mot)
-    type_mot = unquote(type_mot)
-    resultat = rq_listes_mots.obtenir_listes_mot_utilisateur(connexion_bd, id_utilisateur)
-    return render_template("ajouter_mot_liste.html", mot=mot, type_mot=type_mot, lists=resultat)
-
-def possede_liste(listes_utilisateur, id_utilisateur, list_id):
-    possede_liste = False
-    for list in listes_utilisateur:
-        if list.id == list_id:
-            possede_liste = True
-            break
-    return possede_liste
-
-@main_bp.route('/traiter_ajout_mot/<mot>/<type_mot>', methods=['POST'])
-def traiter_ajout_mot(mot, type_mot):
-    authentification = session.get("authentification")
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-    id_utilisateur = authentification.get("id_utilisateur")
-    id_listes = request.form.getlist('id_listes')
-
-    mot = unquote(mot)
-    type_mot = unquote(type_mot)
-    i = 0
-    for id_liste in id_listes:
-        try:
-            id_liste = int(id_liste)
-        except ValueError:
-            continue
-        connexion_bd = obtenir_bd()
-        
-        if not rq_listes_mots.utilisateur_possede_liste(connexion_bd, id_liste, id_utilisateur):
-            continue
-        if rq_listes_mots.ajouter_mot_liste(connexion_bd, mot.lower(), type_mot.lower(), id_liste):
-            i += 1
-    chaine = f'Le mot {mot} a été ajouté avec succès dans {i} listes'
-    flash(chaine, "success")
-    return redirect('/tableau_listes')
-
-@main_bp.route('/consulter_liste/<int:list_id>', methods=['GET'])
-def consulter_liste(list_id):
-    authentification = session.get("authentification")
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-    id_utilisateur = authentification.get("id_utilisateur")
-    connexion_bd = obtenir_bd()
-    if rq_listes_mots.utilisateur_possede_liste(connexion_bd, list_id, id_utilisateur):
-        liste = rq_listes_mots.obtenir_liste_complete(connexion_bd, list_id)
-        return render_template('consulter_liste.html', liste=liste)
-    else:
-        chaine = f'La liste demandée ne vous appartient pas'
-        flash(chaine)
-        return redirect('/tableau_listes')
 
 
 @main_bp.route('/exercices_fr', methods=['GET'])
@@ -385,95 +249,6 @@ def load_sentences():
             "correct": correct
         })
     return jsonify(questions)
-
-@main_bp.route('/gerer_liste/<int:liste_id>', methods=['GET'])
-def gerer_liste(liste_id):
-    authentification = session.get("authentification")
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-    id_utilisateur = authentification.get("id_utilisateur")
-    connexion_bd = obtenir_bd()
-    if rq_listes_mots.utilisateur_possede_liste(connexion_bd, liste_id, id_utilisateur):
-        liste = rq_listes_mots.obtenir_liste_complete(connexion_bd, liste_id)
-        return render_template('gerer_liste.html', liste=liste)
-    else:
-        chaine = f'La liste demandée ne vous appartient pas'
-        flash(chaine)
-        return redirect('/tableau_listes')
-
-
-@main_bp.route('/supprimer_liste/<int:liste_id>', methods=['GET', 'POST'])
-def supprimer_liste(liste_id):
-    authentification = session.get("authentification")
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-    id_utilisateur = authentification.get("id_utilisateur")
-    id_utilisateur = 1
-    connexion_bd = obtenir_bd()
-    if not rq_listes_mots.utilisateur_possede_liste(connexion_bd, liste_id, id_utilisateur):
-        chaine = f'La liste demandée ne vous appartient pas'
-        flash(chaine)
-        return redirect('/tableau_listes')
-
-    if request.method == 'POST':
-        chaine = ""
-        if rq_listes_mots.supprimer_liste_mots(connexion_bd, id_utilisateur, liste_id):
-            chaine = f'La liste a bien été supprimée'
-        else:
-            chaine = f'Une erreur est survenue lors de la suppression de la liste de mot'
-        flash(chaine)
-        return redirect('/tableau_listes')
-    else: # get
-        liste = rq_listes_mots.obtenir_liste_complete(connexion_bd, liste_id)
-        return render_template('supprimer_liste.html', liste=liste)
-
-
-@main_bp.route('/retirer_mots/<int:id_liste>', methods=['POST'])
-def retirer_mots(id_liste):
-    authentification = session.get("authentification")
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-    id_utilisateur = authentification.get("id_utilisateur")
-    for val in request.form.getlist("mots-selection"):
-        mot, type = val.split("|")
-        mot = unquote(mot)
-        type = unquote(type)
-        connexion_bd = obtenir_bd()
-        rq_listes_mots.supprimer_mot_liste(connexion_bd, mot, type, id_liste)
-    return redirect(f'/gerer_liste/{id_liste}')
-
-
-@main_bp.route('/manager_listes')
-def manager_listes():
-    authentification = session.get("authentification")
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-             return redirect('/login')
-    id_utilisateur = authentification.get("id_utilisateur")
-    tab = request.args.get('tab', 'personal')
-    connexion_bd = obtenir_bd()
-    lists_for_tab = rq_listes_mots.obtenir_listes_mot_utilisateur(connexion_bd, id_utilisateur)
-    return render_template(
-        'manager_listes.html',
-        lists=lists_for_tab
-    )
-
-
-@main_bp.route('/retirer_listes', methods=['POST'])
-def retirer_listes():
-    authentification = session.get("authentification")
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-    id_utilisateur = authentification.get("id_utilisateur")
-    for id_liste in request.form.getlist("liste-selection"):
-        try:
-            id_liste = int(id_liste)
-        except ValueError:
-            continue
-
-        connexion_bd = obtenir_bd()
-        if rq_listes_mots.utilisateur_possede_liste(connexion_bd, id_liste, id_utilisateur):
-            rq_listes_mots.supprimer_liste_mots(connexion_bd, id_utilisateur, id_liste)
-    return redirect('/manager_listes')
 
 @main_bp.route('/section_apprendre', methods=['GET'])
 def section_apprendre():
@@ -567,48 +342,6 @@ def delete_account():
     if not resultat:
         return jsonify({"valide": False, "message": "Error while removing the account"}), 500
     return jsonify({"valide": True, "message": "Account has been removed successfully"}), 200
-
-@main_bp.route('/copier_liste/<int:list_id>')
-def copier_liste(list_id):
-    # verifier que la liste soit publique
-    # Si pas public, ...
-    authentification = session.get("authentification")
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-    connexion_bd = obtenir_bd()
-    list = rq_listes_mots.obtenir_liste_complete(connexion_bd, list_id)
-    return render_template('copier_liste.html', liste=list)
-
-
-@main_bp.route('/bd/copier_liste', methods=['POST'])
-def bd_copier_liste():
-    # Check Authentification
-    authentification = session.get("authentification")
-    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect('/login')
-    # Get données et le id_utilisateur
-    id_utilisateur = authentification.get("id_utilisateur")
-    donnees_liste = request.get_json()
-    if donnees_liste is None:
-        return jsonify({"valide": False, "message": "Invalid body sent"}), 400
-    title = donnees_liste.get("title", "").strip()
-    if len(title) == 0:
-        return jsonify({"valide": False, "message": "Error: cannot create a list with an empty name"}), 400
-    id_liste_a_copier = donnees_liste.get("id_liste", "").strip()
-    # créer la nouvelle liste de mot
-    connexion_bd = obtenir_bd()
-    id_nouvelle_liste = rq_listes_mots.creer_liste_mots(connexion_bd, id_utilisateur, title)
-    if (id_nouvelle_liste == -1):
-        return jsonify({"valide": False, "message": "Error while creating a new list"}), 500
-    # obtenir les mots de la liste a copier
-    liste = rq_listes_mots.obtenir_liste_complete(connexion_bd, id_liste_a_copier)
-    resultat = rq_listes_mots.copier_liste_mots(connexion_bd, id_nouvelle_liste, liste.mots)
-    if not resultat:
-        # retirer la liste qui a été créer
-        rq_listes_mots.supprimer_liste_mots(connexion_bd, id_utilisateur, id_nouvelle_liste)
-        return jsonify({"valide": False, "message": "Error while copying the words in your list"}), 500
-    return jsonify({"valide": True, "message": "The list has been copied successfully"}), 200
-
 
 @main_bp.errorhandler(400)
 def bad_request_error(e):

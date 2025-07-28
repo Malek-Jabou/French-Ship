@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         messageResultat.innerHTML = "";
 
-        const reponse = await fetch("/bd/ajouter_liste", {
+        const reponse = await fetch("/api/list/create_new", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (resultat.valide) {
             setTimeout(() => {
-                window.location.href = `/tableau_listes`;
+                window.location.href = `/list/show_all`;
             }, 1250);
         }
 

@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const li = document.createElement('li');
                 li.textContent = item.title;
                 li.addEventListener('click', () => {
-                    window.location.href = `/liste/${item.id}`;
+                    window.location.href = `/api/list/${item.id}`;
                 });
                 sugg.appendChild(li);
             });

@@ -31,7 +31,7 @@
    <div class="project-list">
       {% if liste and liste.mots %}
       {% for mot in liste.mots %}
-      <a href="{{ url_for('word_definition', word=mot.mot, type=mot.type_mot) }}">
+      <a href="{{ url_for('main.word_definition', word=mot.mot, type=mot.type_mot) }}">
          <div class="project-item">
             <div class="liste-mot-apercu">
                <p>{{ mot.mot }} </p>
@@ -48,7 +48,7 @@
       {% else %}
       <div class="empty-state lists-actions">
          <p>Your list is empty</p>
-         <a href="{{ url_for('research') }}" class="btn btn-primary">
+         <a href="{{ url_for('main.research') }}" class="btn btn-primary">
             Discover new words to add
          </a>
       </div>
