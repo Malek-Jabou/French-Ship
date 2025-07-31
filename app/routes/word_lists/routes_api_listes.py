@@ -2,6 +2,7 @@ from flask import Blueprint, flash, render_template, request, jsonify, session, 
 from database.base_de_donnees import obtenir_bd
 import database.query_modules.requetes_listes_mots as rq_listes_mots
 from urllib.parse import unquote
+from exporter_liste import exporter_csv, exporter_json, exporter_txt
 
 api_liste_mots_bp = Blueprint('api_liste_mots', __name__, url_prefix="/api/list")
 
