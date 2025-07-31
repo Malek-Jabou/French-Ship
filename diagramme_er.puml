@@ -122,6 +122,15 @@ phrase_exemples ||--o{ elements_phrase : contient
 elements_phrase ||--o{ choix_phrases : possède
 elements_phrase ||--o{ reponses_phrases : possède
 
+entity "revision_mots" {
+  * id_utilisateur: integer <<PK>> <<FK>>
+  * mot_francais: varchar(50) <<PK>> <<FK>>
+  * type_mot: varchar(10) <<PK>> <<FK>>
+  * facteur_aisance: real
+  * intervalle_revision: real
+  * date_prochaine_revision: timestamp
+}
 
-
+revision_mots ||--o{ u : concerne
+revision_mots ||--o{ m : contient
 @enduml
