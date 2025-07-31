@@ -52,7 +52,7 @@ def consulter_liste(list_id):
 def manager_listes():
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-             return redirect(url_for('main.login'))
+        return redirect(url_for('main.login'))
     id_utilisateur = authentification.get("id_utilisateur")
     tab = request.args.get('tab', 'personal')
     connexion_bd = obtenir_bd()
