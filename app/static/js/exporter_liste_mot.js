@@ -36,9 +36,22 @@ boutonConfirmExport.addEventListener("click", async function() {
         console.log("coquin");
         return;
     }
-    const resultat = "Test :)"
 
+    // Obtenir le id de la liste de mot
+    const mainElement = document.querySelector('.lists-page');
+    const listeId = mainElement.dataset.listeId;
 
+    const responseCopie = await fetch("/api/list/export", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            id: listeId,
+            format: format
+        })
+    });
+    telechargerFichier()
 
 }) 
 
