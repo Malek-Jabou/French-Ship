@@ -2,7 +2,7 @@ from flask import Blueprint, flash, render_template, request, jsonify, session, 
 from database.base_de_donnees import obtenir_bd
 import database.query_modules.requetes_listes_mots as rq_listes_mots
 from urllib.parse import unquote
-from exporter_liste import exporter_csv, exporter_json, exporter_txt
+from . import exporter_liste as el
 
 api_liste_mots_bp = Blueprint('api_liste_mots', __name__, url_prefix="/api/list")
 
@@ -171,7 +171,7 @@ def obtenir_donnees_liste(id_liste):
         return redirect(url_for('main.home'))
 
 
-@liste_mots_bp.route('/export', methods=['POST'])
+@api_liste_mots_bp.route('/export', methods=['POST'])
 def exporter_liste():
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
@@ -179,8 +179,8 @@ def exporter_liste():
     id_utilisateur = authentification.get("id_utilisateur")
     connexion_bd = obtenir_bd()
     donnees = request.get_json()
-    liste_id = data.get("id")
-    format_export = data.get("format")
+    liste_id = donnees.get("id")
+    format_export = donnees.get("format")
 
     formats_valides = ["csv", "json", "txt"]
 
@@ -196,9 +196,9 @@ def exporter_liste():
     liste = rq_listes_mots.obtenir_liste_complete(connexion_bd, liste_id)
 
     if format_export == "csv":
-        return exporter_csv(liste);
+        return el.exporter_csv(liste);
     elif format_export == "json":
-        return exporter_json(liste);
+        return el.exporter_json(liste);
     else:
-        return exporter_txt(liste);
+        return el.exporter_txt(liste);
 

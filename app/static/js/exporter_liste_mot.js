@@ -31,8 +31,8 @@ boutonConfirmExport.addEventListener("click", async function() {
     }
 
     // On sait celui qui a été sélectionné
-    const format = checked[0].id;
-    if (format != "csv" || format != "json" || format != "txt") {
+    const format = formatsChoisi[0].id;
+    if (!["csv", "json", "txt"].includes(format)) {
         console.log("coquin");
         return;
     }
@@ -53,9 +53,15 @@ boutonConfirmExport.addEventListener("click", async function() {
     });
 
     const resultatServeur = await responseExport.json();
-    
-    telechargerFichier()
-
+    if (resultatServeur.valide) {
+        telechargerFichier(resultatServeur.nomFichier,
+         resultatServeur.typeFichier,
+         resultatServeur.donnees);
+        console.log("YAY!");
+    } else {
+        console.log("Erreur durant export");
+        return;
+    }
 }) 
 
 function telechargerFichier(nomFichier, typeFichier, donnees) {
