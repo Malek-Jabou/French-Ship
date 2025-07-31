@@ -41,7 +41,7 @@ boutonConfirmExport.addEventListener("click", async function() {
     const mainElement = document.querySelector('.lists-page');
     const listeId = mainElement.dataset.listeId;
 
-    const responseCopie = await fetch("/api/list/export", {
+    const responseExport = await fetch("/api/list/export", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -51,6 +51,9 @@ boutonConfirmExport.addEventListener("click", async function() {
             format: format
         })
     });
+
+    const resultatServeur = await responseExport.json();
+    
     telechargerFichier()
 
 }) 

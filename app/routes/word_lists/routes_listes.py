@@ -5,6 +5,7 @@ from urllib.parse import unquote
 
 liste_mots_bp = Blueprint('liste_mots', __name__, url_prefix="/list")
 
+
 @liste_mots_bp.route('/show_all')
 def afficher_tableau_listes():
     authentification = session.get("authentification")
@@ -33,6 +34,7 @@ def afficher_tableau_listes():
         lists=lists_for_tab
     )
 
+
 @liste_mots_bp.route('/show/<int:list_id>', methods=['GET'])
 def consulter_liste(list_id):
     authentification = session.get("authentification")
@@ -47,7 +49,8 @@ def consulter_liste(list_id):
         chaine = f'La liste demandée ne vous appartient pas'
         flash(chaine)
         return redirect(url_for('liste_mots.afficher_tableau_listes'))
-    
+
+
 @liste_mots_bp.route('/manage_all')
 def manager_listes():
     authentification = session.get("authentification")
@@ -61,7 +64,8 @@ def manager_listes():
         'manager_listes.html',
         lists=lists_for_tab
     )
-    
+
+
 @liste_mots_bp.route('/manage/<int:liste_id>', methods=['GET'])
 def gerer_liste(liste_id):
     authentification = session.get("authentification")
@@ -77,13 +81,15 @@ def gerer_liste(liste_id):
         flash(chaine)
         return redirect(url_for('liste_mots.afficher_tableau_listes'))
 
+
 @liste_mots_bp.route('/create_new', methods=['GET'])
 def creer_liste():
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
         return redirect(url_for('main.login'))
     return render_template("ajouter_liste.html")
-  
+
+
 @liste_mots_bp.route('/copy/<int:list_id>')
 def copier_liste(list_id):
     # verifier que la liste soit publique
@@ -94,6 +100,7 @@ def copier_liste(list_id):
     connexion_bd = obtenir_bd()
     list = rq_listes_mots.obtenir_liste_complete(connexion_bd, list_id)
     return render_template('copier_liste.html', liste=list)
+
 
 @liste_mots_bp.route('/add_word/<mot>/<type_mot>', methods=['GET'])
 def ajouter_mot_liste(mot, type_mot):

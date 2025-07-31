@@ -21,7 +21,7 @@
 
 {% endblock %}
 {% block content %}
-<main class="lists-page">
+<main class="lists-page" data-liste-id="{{ liste.id }}">
 
    <!-- HEADER -->
    <div class="lists-header">
@@ -71,15 +71,15 @@
          <p>Export {{ liste.title }} as :</p>
          <div class="checkbox-export">
             <div class="checkbox-option">
-               <input type="checkbox" id="optionCSV" name="optionCSV" value="csv">
+               <input id="csv" type="checkbox" id="optionCSV" name="optionCSV" value="csv">
                <label for="optionCSV"> CSV file</label><br>
             </div>
             <div class="checkbox-option">
-               <input type="checkbox" id="optionJSON" name="optionJSON" value="json">
+               <input id="json" type="checkbox" id="optionJSON" name="optionJSON" value="json">
                <label for="optionJSON"> JSON file</label><br>
             </div>
             <div class="checkbox-option">
-               <input type="checkbox" id="optionTXT" name="optionTXT" value="txt">
+               <input id="txt" type="checkbox" id="optionTXT" name="optionTXT" value="txt">
                <label for="optionTXT"> TXT file</label><br>
             </div>
          <button id="confirm-export-list" class="btn btn-primary btn-setting">Export my list</button>

@@ -69,16 +69,16 @@ def supprimer_liste(liste_id):
     id_utilisateur = 1
     connexion_bd = obtenir_bd()
     if not rq_listes_mots.utilisateur_possede_liste(connexion_bd, liste_id, id_utilisateur):
-        chaine = f'La liste demandée ne vous appartient pas'
+        chaine = f'You do not own this list'
         flash(chaine)
         return redirect(url_for('liste_mots.afficher_tableau_listes'))
 
     if request.method == 'POST':
         chaine = ""
         if rq_listes_mots.supprimer_liste_mots(connexion_bd, id_utilisateur, liste_id):
-            chaine = f'La liste a bien été supprimée'
+            chaine = f'List has successfully been removed'
         else:
-            chaine = f'Une erreur est survenue lors de la suppression de la liste de mot'
+            chaine = f'An error has occurred while removing the list'
         flash(chaine)
         return redirect(url_for('liste_mots.afficher_tableau_listes'))
     else: # get
@@ -168,3 +168,36 @@ def obtenir_donnees_liste(id_liste):
         return jsonify([mot.convertir_vers_dictionnaire() for mot in liste_mots.mots])
     else:
         return redirect(url_for('main.home'))
+
+
+@liste_mots_bp.route('/export', methods=['POST'])
+def exporter_liste():
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect(url_for('main.login'))
+    id_utilisateur = authentification.get("id_utilisateur")
+    connexion_bd = obtenir_bd()
+    donnees = request.get_json()
+    liste_id = data.get("id")
+    format_export = data.get("format")
+
+    formats_valides = ["csv", "json", "txt"]
+
+    try:
+        liste_id = int(liste_id)
+    except (ValueError, TypeError) as e:
+        return jsonify({valide: False, message: "Invalid id"}), 400
+    if format_export not in formats_valides:
+        return jsonify({valide: False, message: "Invalid format"}), 400
+    if not rq_listes_mots.utilisateur_possede_liste(connexion_bd, liste_id, id_utilisateur):
+        # Message trop explicite?
+        return jsonify({valide: False, message: "Cannot export a list you dont own"}), 403
+    liste = rq_listes_mots.obtenir_liste_complete(connexion_bd, liste_id)
+
+    if format_export == "csv":
+        return exporter_csv(liste);
+    elif format_export == "json":
+        return exporter_json(liste);
+    else:
+        return exporter_txt(liste);
+
