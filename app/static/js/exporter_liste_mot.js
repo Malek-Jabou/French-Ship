@@ -18,6 +18,11 @@ boutonCancelExport.addEventListener("click", function() {
 })
 
 boutonConfirmExport.addEventListener("click", async function() {
+    const resultatExport = document.getElementById('resultat-export');
+    resultatExport.innerHTML = "";
+    const message = document.createElement("p");
+    resultatExport.className = "output-export-content"
+
     const options = [
         document.getElementById("csv"),
         document.getElementById("json"),
@@ -25,15 +30,16 @@ boutonConfirmExport.addEventListener("click", async function() {
     ]
     const formatsChoisi = options.filter(format => format.checked);
 
-    if (formatsChoisi.length != 1) {
-        console.log("Vous devez sélectionner un format");
+    if (formatsChoisi.length != 1) { 
+        message.textContent = "Please choose one format";
+        resultatExport.appendChild(message);
         return;
     }
 
-    // On sait celui qui a été sélectionné
     const format = formatsChoisi[0].id;
-    if (!["csv", "json", "txt"].includes(format)) {
-        console.log("coquin");
+    if (!["csv", "json", "txt"].includes(format)){ 
+        message.textContent = "Only one format at the time";
+        resultatExport.appendChild(message);
         return;
     }
 
@@ -57,11 +63,16 @@ boutonConfirmExport.addEventListener("click", async function() {
         telechargerFichier(resultatServeur.nomFichier,
          resultatServeur.typeFichier,
          resultatServeur.donnees);
-        console.log("YAY!");
+        message.textContent = "File exported!";
     } else {
-        console.log("Erreur durant export");
-        return;
+        message.textContent = resultat.message;
     }
+    resultatExport.appendChild(message);
+
+    setTimeout(() => {
+        resultatExport.innerHTML = "";
+        document.getElementById("export-list-pop-up").style.display = "none";}
+        , 3000);
 }) 
 
 function telechargerFichier(nomFichier, typeFichier, donnees) {

@@ -201,4 +201,3 @@ def exporter_liste():
         return el.exporter_json(liste);
     else:
         return el.exporter_txt(liste);
-
