@@ -6,13 +6,17 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
 <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_tableau_listes.css') }}" />
 <link rel="stylesheet" href="{{ url_for('static', filename='styles/style_ajouter_listes.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_profil.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/export_list.css') }}" />
+
+
 
 {% endblock%}
 
 {% block script %}
 <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
-<script src="{{ url_for('static', filename='js/retirer_mot_liste.js') }}"></script>
-<script src="{{ url_for('static', filename='js/exporter_mot_liste.js') }}"></script>
+<script src="{{ url_for('static', filename='js/retirer_mot_liste.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/exporter_liste_mot.js') }}" defer></script>
 
 
 {% endblock %}
@@ -24,8 +28,8 @@
       <h1 class="lists-title">{{ liste.title }}</h1>
       <div class="lists-actions">
          <a href="{{ url_for('liste_mots.consulter_liste', list_id=liste.id) }}" class="btn btn-secondary">Back to the list</a>
-         <a href="#" class="btn btn-primary">Export list</a>
-         <button id="button-export" class="btn btn-primary">Change title</button>
+         <a href="#" class="btn btn-primary">Change title</a>
+         <button id="button-export" class="btn btn-primary">Export list</button>
          <a href="{{ url_for('api_liste_mots.supprimer_liste', liste_id=liste.id) }}" class="btn btn-supprimer">Remove List</a>
       </div>
 
@@ -62,5 +66,28 @@
       <button form="form-retirer-mot-liste" type="submit" class="btn btn-supprimer">Remove selected words</button>
    </div>
    <div id="erreur-checkbox"></div>
+   <div id="export-list-pop-up" class="confirm-windows">
+      <div class="confirm-windows-content">
+         <p>Export {{ liste.title }} as :</p>
+         <div class="checkbox-export">
+            <div class="checkbox-option">
+               <input type="checkbox" id="optionCSV" name="optionCSV" value="csv">
+               <label for="optionCSV"> CSV file</label><br>
+            </div>
+            <div class="checkbox-option">
+               <input type="checkbox" id="optionJSON" name="optionJSON" value="json">
+               <label for="optionJSON"> JSON file</label><br>
+            </div>
+            <div class="checkbox-option">
+               <input type="checkbox" id="optionTXT" name="optionTXT" value="txt">
+               <label for="optionTXT"> TXT file</label><br>
+            </div>
+         <button id="confirm-export-list" class="btn btn-primary btn-setting">Export my list</button>
+         <button id="cancel-export-list" class="btn btn-adv-setting">Cancel</button>
+         <div class="erreur-export">
+            
+         </div>
+      </div>
+   </div>
 </main>
 {% endblock %}
