@@ -10,5 +10,5 @@ class ListeMot:
                 and (self.title == autre.title and self.mots == autre.mots))
 
     def __str__(self):
-        str_mots = ', '.join(mot.mot for mot in self.mots)
+        str_mots = '\n'.join(f'{mot.mot}, {mot.type_mot}: {mot.traductions}' for mot in self.mots)
         return f'{self.title}:\n{str_mots}'
