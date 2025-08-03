@@ -325,7 +325,7 @@ def creer_liste_mot_test(connexion, id_test):
 
 
 def ajouter_utilisateur_test(connexion):
-    id_test = rq_profil.ajouter_utilisateur(connexion, "test", "test@test.test", bcrypt.hashpw(b"test", bcrypt.gensalt(12)))
+    id_test = rq_profil.ajouter_utilisateur(connexion, "test", "test@test.test", bcrypt.hashpw(b"test", bcrypt.gensalt(12)).decode("utf-8"))
     print(id_test)
     if id_test != -1:
         print("-- Ajout du l'utilisateur test -- OK")
