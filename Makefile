@@ -15,5 +15,8 @@ install:
 		$(VENV_PYTHON) pip install -r requirements.txt; \
 	fi
 
+setup_db: install	
+	$(VENV_PYTHON) app.database.setup.insertion_base_de_donnees
+
 clean:
 	rm -rf $(VENV_NAME)
