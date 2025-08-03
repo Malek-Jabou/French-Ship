@@ -8,18 +8,6 @@ main_bp = Blueprint('main', __name__, static_folder="static",
 def home():
     return render_template("index.html")
 
-@main_bp.route('/login')
-def login():
-
-    session["authentification"] = {
-        "id_utilisateur": 2,
-        "authentifie": True
-    }
-
-    return redirect('/')
-
-
-
 @main_bp.route("/load_sentences")
 def load_sentences():
     sample_exercices = random.sample(sentences, 5)
