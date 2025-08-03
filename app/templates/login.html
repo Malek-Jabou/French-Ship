@@ -1,0 +1,45 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}Login{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_login.css') }}" />
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/login.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+
+<div class="login-page-space">
+
+    <div class="login-container">
+        <img src="{{ url_for('static', filename='images/french_ship_letters.png') }}" alt="french ship">
+
+        <form action="{{ url_for('api_authentification.verifier_authentification') }}" method="POST" id="form-authentification">
+
+            {% if authentification_erronnee %}
+            <span id="msg-err-auth">{{ message }}</span>
+            {% endif %}
+
+            <div class="entree-container">
+                <input type="text" id="nom-utilisateur" name="nom-utilisateur" placeholder="Account username or email">
+                <span id="msg-err-nom-utilisateur-invalide">Please enter a username or email address</span>
+            </div>
+            
+            <div class="entree-container">
+                <input type="password" id="mot-de-passe" name="mot-de-passe" placeholder="Password">
+                <span id="msg-err-mot-de-passe-invalide">Please enter a password</span>
+            </div>
+
+            <button type="button" onclick="verifierChamps()">Login</button>
+        </form>
+    </div>
+
+</div>
+
+
+{% endblock %}
