@@ -13,6 +13,7 @@ import database.query_modules.requetes_listes_mots as rq_listes_mots
 import database.query_modules.requetes_profil as rq_profil
 from domain.mot import Mot
 from domain.profil import Profil
+import bcrypt
 
 def creer_table(connexion):
     curseur = connexion.cursor()
@@ -21,7 +22,7 @@ def creer_table(connexion):
             id_utilisateur SERIAL not null,
             nom_utilisateur varchar(50) not null unique,
             email varchar(50) not null unique,
-            mot_passe varchar(50) not null,
+            hachage_mot_passe varchar(100) not null,
             PRIMARY KEY (id_utilisateur)
         );
     """)
@@ -324,7 +325,7 @@ def creer_liste_mot_test(connexion, id_test):
 
 
 def ajouter_utilisateur_test(connexion):
-    id_test = rq_profil.ajouter_utilisateur(connexion, "test", "test@test.test", "test")
+    id_test = rq_profil.ajouter_utilisateur(connexion, "test", "test@test.test", bcrypt.hashpw(b"test", bcrypt.gensalt(12)))
     print(id_test)
     if id_test != -1:
         print("-- Ajout du l'utilisateur test -- OK")
