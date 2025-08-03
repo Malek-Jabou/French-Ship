@@ -6,16 +6,16 @@
     Auteur: Nicolas Roy
     Dernière modification: 16 Juillet 2025
 """
-from extracteur_mots import obtenir_ensemble_mots
-from extracteur_phrases import ajouter_exemples_phrases
-from database.base_de_donnees import BaseDeDonnees
+from database.setup.extracteur_mots import obtenir_ensemble_mots
+from database.setup.extracteur_phrases import ajouter_exemples_phrases
+import database.base_de_donnees as base_de_donnees
+import database.query_modules.requetes_listes_mots as rq_listes_mots
+import database.query_modules.requetes_profil as rq_profil
 from domain.mot import Mot
 from domain.profil import Profil
 
-def creer_table():
-    bd = BaseDeDonnees()
-    connection = bd.obtenir_connection()
-    curseur = connection.cursor()
+def creer_table(connexion):
+    curseur = connexion.cursor()
     curseur.execute("""
         CREATE TABLE utilisateurs (
             id_utilisateur SERIAL not null,
@@ -190,9 +190,8 @@ def creer_table():
         );
     """)
 
-    connection.commit()
+    connexion.commit()
     print("-- Insertion des tables --> OK")
-    bd.deconnecter()
 
 
 def ajouter_attribut_mot(attribut, valeur, mot, table_attribut, table_liaison, curseur):
@@ -303,51 +302,44 @@ def inserer_mots(mot, curseur):
     print(f"-- Insertion du mot {mot.mot} -- Ok")
 
 
-def script_sql(ensemble_mots):
-    creer_table()
-    bd = BaseDeDonnees()
-    connection = bd.obtenir_connection()
-    curseur = connection.cursor()
+def script_sql(connexion, ensemble_mots):
+    creer_table(connexion)
+    curseur = connexion.cursor()
     for mot in ensemble_mots:
         inserer_mots(mot, curseur)
-    connection.commit()
-    bd.deconnecter()
+    connexion.commit()
 
 
-def creer_liste_mot_test(id_test):
-    b = BaseDeDonnees()
-    id_liste = b.creer_liste_mots(id_test, "test")
+def creer_liste_mot_test(connexion, id_test):
+    id_liste = rq_listes_mots.creer_liste_mots(connexion, id_test, "test")
     print(id_liste)
     mots = [Mot('zygote', 'noun', None, None, None),
             Mot('sport', 'noun', None, None, None),
             Mot('éventail', 'noun', None, None, None)]
     for mot in mots:
-        c = BaseDeDonnees()
-        if (not c.ajouter_mot_liste(mot.mot, mot.type_mot, id_liste)):
+        if (not rq_listes_mots.ajouter_mot_liste(connexion, mot.mot, mot.type_mot, id_liste)):
             print(f"Erreur lors de ajout du mot {mot.mot} dans la liste test")
         else:
             print(f'-- Ajout du mot {mot.mot} dans la liste test -- OK')
 
 
-def ajouter_utilisateur_test():
-    b = BaseDeDonnees()
-    id_test = b.ajouter_utilisateur("test", "test@test.test", "test")
+def ajouter_utilisateur_test(connexion):
+    id_test = rq_profil.ajouter_utilisateur(connexion, "test", "test@test.test", "test")
     print(id_test)
     if id_test != -1:
         print("-- Ajout du l'utilisateur test -- OK")
 
         p = Profil("Nom", "Prenom", "Pays", "/images/profil/test.png",
                    "Ici est placé une magnifique biographie.")
-        c = BaseDeDonnees()
-        c.ajouter_profil(id_test, p)
+        rq_profil.ajouter_profil(connexion, id_test, p)
         print("-- Création du profil test -- OK")
-        creer_liste_mot_test(id_test)
+        creer_liste_mot_test(connexion, id_test)
     else:
         print("Erreur lors de l'ajout du profil test")
         exit(1)
 
 
-def ajouter_exercices(fichier_exercices):
+def ajouter_exercices(connexion, fichier_exercices):
     """
         Ajoute des exercices de francais dans la bd,
         le fichier doit respecter le format suivant:
@@ -357,9 +349,7 @@ def ajouter_exercices(fichier_exercices):
         Le ___ est ___ la table. || chat, tomate, cheval | sur, derrière, chez || chat | sur
     """
     with open(fichier_exercices, encoding="utf-8") as fichier:
-        bd = BaseDeDonnees()
-        connection = bd.obtenir_connection()
-        curseur = connection.cursor()
+        curseur = connexion.cursor()
         for ligne in fichier:
             element = ligne.split('||')
             phrase = element[0]
@@ -409,16 +399,17 @@ def ajouter_exercices(fichier_exercices):
                     curseur.execute(requete, (id_element, r_corrige))
                 position += 1
 
-        connection.commit()
-        bd.deconnecter()
+        connexion.commit()
 
 
 def main():
-    ensemble_mots = obtenir_ensemble_mots("kaikki.org-dictionary-French.json")
-    ajouter_exemples_phrases("fra_sentences.tsv", ensemble_mots)
-    script_sql(ensemble_mots)
-    ajouter_utilisateur_test()
-    ajouter_exercices("exercice_francais.txt")
+    connexion = base_de_donnees.obtenir_connexion_unique_bd()
+    ensemble_mots = obtenir_ensemble_mots("app/database/setup/kaikki.org-dictionary-French.json")
+    ajouter_exemples_phrases("app/database/setup/fra_sentences.tsv", ensemble_mots)
+    script_sql(connexion, ensemble_mots)
+    ajouter_utilisateur_test(connexion)
+    ajouter_exercices(connexion, "app/database/setup/exercice_francais.txt")
+    connexion.close()
 
 
 main()

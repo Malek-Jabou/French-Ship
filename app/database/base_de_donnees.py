@@ -19,6 +19,15 @@ def fermer_connexion_bd(erreur = None):
     if db is not None:
         db.close()
 
+def obtenir_connexion_unique_bd():
+    return psycopg2.connect(
+            database="Test_french_ship",
+            user="Malek",
+            password="Malek",
+            host="127.0.0.1",
+            port=5432
+    )
+
 
 def construire_exercice(donnees):
     exercices = {}
