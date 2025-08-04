@@ -57,4 +57,5 @@ def verifier_creation_compte():
         nouveau.courriel, bcrypt.hashpw(nouveau.mot_de_passe.encode("utf-8"), bcrypt.gensalt(12)).decode("utf-8"))
     rq_profil.ajouter_profil(connexion, id_utilisateur, profil)
 
-    return redirect(url_for("main.home"))
+    message = "Account creation succeeded! You may login on your new account"
+    return render_template("register_account.html", creation_reussie=True, message=message)

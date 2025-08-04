@@ -88,6 +88,16 @@
     font-size: 1.2em;
 }
 
+#msg-succes-creation {
+    background-color: rgb(186, 208, 239);
+    border: 1px solid rgb(37, 111, 213);
+    border-radius: 3px;
+    color: rgb(30, 69, 128);
+    padding: 15px 15px 15px 15px;
+    font-size: 1.2em;
+    width: 80%;
+}
+
 .liens-sous-login-container {
     display: flex;
     flex-direction: row;

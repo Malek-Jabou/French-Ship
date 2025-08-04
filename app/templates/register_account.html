@@ -25,6 +25,10 @@
             <span id="msg-err-auth">{{ message }}</span>
             {% endif %}
 
+            {% if creation_reussie %}
+            <span id="msg-succes-creation">{{ message }}</span>
+            {% endif %}
+
             <div class="entree-container">
                 <input type="text" id="nom-utilisateur" name="nom-utilisateur" placeholder="Username">
                 <span id="msg-err-nom-utilisateur-invalide">Please enter a valid username</span>
