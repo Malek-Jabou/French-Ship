@@ -13,6 +13,12 @@
 
 {% block content %}
 <main class="definition-page">
+    {% if is_word_of_the_day %}
+    <div class="wotd-banner">
+        🎉 <strong>{{ word }}</strong> is the Word of the Day! 🎉
+    </div>
+    {% endif %}
+
     <div class="definition-container">
         {% if word %}
         <h1 class="definition-word">{{ word }}</h1>
