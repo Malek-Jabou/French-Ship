@@ -11,6 +11,7 @@ from app.routes.learn.routes_api_apprentissage import api_apprentissage_bp
 from app.routes.user_profile.routes_profil import profil_bp
 from app.routes.user_profile.routes_api_profil import api_profil_bp
 from app.routes.routes_main import main_bp
+from app.routes.word_of_the_day.word_route import wotd_bp
 from database.base_de_donnees import fermer_connexion_bd
 
 def create_app():
@@ -29,6 +30,7 @@ def create_app():
     app.register_blueprint(api_apprentissage_bp)
     app.register_blueprint(profil_bp)
     app.register_blueprint(api_profil_bp)
+    app.register_blueprint(wotd_bp)
     app.register_blueprint(main_bp)
     app.teardown_appcontext(fermer_connexion_bd)
     
