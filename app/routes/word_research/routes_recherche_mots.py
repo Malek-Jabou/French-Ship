@@ -2,6 +2,7 @@ from flask import Blueprint, render_template, request
 from database.base_de_donnees import obtenir_bd
 import database.query_modules.requetes_mots as rq_mots
 import math
+from datetime import date
 
 recherche_mot_bp = Blueprint('recherche_mot', __name__, url_prefix="/research")
 
@@ -42,22 +43,37 @@ def afficher_recherche():
 def afficher_definition_mot():
     mot = request.args.get('word', '').strip()
     type_mot = request.args.get('type', '').strip()
+    is_word_of_the_day = request.args.get('wotd') == '1'
 
     if not mot or not type_mot:
         return render_template(
             'word_definition.html',
             word=mot,
-            type_mot = type_mot,
-            definition_obj=None
+            type_mot=type_mot,
+            definition_obj=None,
+            is_word_of_the_day=is_word_of_the_day
         )
 
     connexion_bd = obtenir_bd()
+
+    curseur = connexion_bd.cursor()
+    curseur.execute("""
+        SELECT mot_francais, type_mot
+        FROM mot_du_jour
+        WHERE date_assignation = %s
+    """, (date.today(),))
+    mot_du_jour = curseur.fetchone()
+    if mot_du_jour and mot == mot_du_jour[0] and type_mot == mot_du_jour[1]:
+        is_word_of_the_day = True
+
     mot_obj = rq_mots.obtenir_mot_complet(connexion_bd, mot, type_mot)
+
     return render_template(
         'word_definition.html',
         word=mot,
-        type_mot = type_mot,
-        definition_obj=mot_obj
+        type_mot=type_mot,
+        definition_obj=mot_obj,
+        is_word_of_the_day=is_word_of_the_day
     )
 
 
