@@ -35,7 +35,13 @@
                 <span id="msg-err-mot-de-passe-invalide">Please enter a password</span>
             </div>
 
-            <button type="button" onclick="verifierChamps()">Login</button>
+            <button type="button" onclick="verifierChampsAuth()">Login</button>
+
+            <div class="liens-sous-login-container">
+                <a href="{{ url_for('authentification.se_creer_un_compte') }}">Register here</a>
+                <a href="#">Forgot password?</a>
+            </div>
+
         </form>
     </div>
 
