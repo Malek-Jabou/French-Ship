@@ -23,7 +23,7 @@
                 if (!q) return;
 
                 debounceTimer = setTimeout(() => {
-                    fetch(`api/research/suggest_words?q=${encodeURIComponent(q)}`)
+                    fetch(`/api/research/suggest_words?q=${encodeURIComponent(q)}`)
                         .then(res => res.json())
                         .then(data => {
                             data.slice(0, 10).forEach(item => {
