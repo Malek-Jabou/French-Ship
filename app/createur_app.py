@@ -1,5 +1,6 @@
 from flask import Flask
 from flask_session import Session
+from app.routes.community.routes_commaute import community_bp
 from app.routes.games.routes_jeux import jeux_fr_bp
 from app.routes.games.routes_api_jeux import api_jeux_fr_bp
 from app.routes.word_lists.routes_listes import liste_mots_bp
@@ -21,6 +22,7 @@ def create_app():
     app.config["SESSION_TYPE"] = "filesystem"
     Session(app)
 
+    app.register_blueprint(community_bp)  
     app.register_blueprint(jeux_fr_bp)
     app.register_blueprint(api_jeux_fr_bp)
     app.register_blueprint(liste_mots_bp)
