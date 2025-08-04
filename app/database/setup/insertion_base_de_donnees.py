@@ -13,6 +13,7 @@ import database.query_modules.requetes_listes_mots as rq_listes_mots
 import database.query_modules.requetes_profil as rq_profil
 from domain.mot import Mot
 from domain.profil import Profil
+from datetime import date, timedelta
 
 def creer_table(connexion):
     curseur = connexion.cursor()
@@ -188,6 +189,16 @@ def creer_table(connexion):
             id_element INTEGER NOT NULL REFERENCES elements_phrase(id_element),
             reponse TEXT NOT NULL
         );
+    """)
+
+    curseur.execute("""
+    CREATE TABLE mot_du_jour (
+        date_assignation DATE PRIMARY KEY,
+        mot_francais VARCHAR(50) NOT NULL,
+        type_mot VARCHAR(10) NOT NULL,
+        UNIQUE (mot_francais, type_mot),
+        FOREIGN KEY (mot_francais, type_mot) REFERENCES mots(mot_francais, type_mot) ON DELETE CASCADE
+    );
     """)
 
     connexion.commit()
