@@ -1,0 +1,52 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}Community{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_community.css') }}" />
+{% endblock %}
+
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/script_community.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+
+
+
+<div class="intro">
+    <div class="intro-content">
+        <h1>Discover Community Lists</h1>
+        <p>Explore curated vocabulary sets shared by others — or post your own!</p>
+        <button onclick="openModal()">+ Add Your List</button>
+    </div>
+    <img src="https://static.vecteezy.com/system/resources/previews/035/038/932/non_2x/people-greet-and-wave-inviting-you-to-join-multicultural-community-of-college-students-png.png" alt="Illustration" class="intro-bg-image">
+</div>
+
+
+
+<div class="grid" id="grid">
+    <!-- Listes vont ici bleh-->
+</div>
+
+<div id="modal" class="modal hidden">
+    <div class="modal-box">
+        <span class="close" onclick="closeModal()">×</span>
+        <h2>Choose a List</h2>
+
+        <select id="lists">
+            <option value="">Select a list</option>
+            <option value="Couleurs">Couleurs</option>
+            <option value="Animaux">Animaux</option>
+            <option value="Verbes">Verbes</option>
+            <option value="Fruits">Fruits</option>
+        </select>
+        <button onclick="addCard()">Post</button>
+    </div>
+</div>
+
+
+{% endblock %}
