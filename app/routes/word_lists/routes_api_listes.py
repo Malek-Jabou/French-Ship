@@ -3,6 +3,7 @@ from database.base_de_donnees import obtenir_bd
 import database.query_modules.requetes_listes_mots as rq_listes_mots
 from urllib.parse import unquote
 from . import exporter_liste as el
+import json
 
 api_liste_mots_bp = Blueprint('api_liste_mots', __name__, url_prefix="/api/list")
 
@@ -201,3 +202,52 @@ def exporter_liste():
         return el.exporter_json(liste);
     else:
         return el.exporter_txt(liste);
+
+
+@api_liste_mots_bp.route('/import', methods=['POST'])
+def importer_liste():
+    authentification = session.get("authentification")
+    if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
+        return redirect(url_for('main.login'))
+    id_utilisateur = authentification.get("id_utilisateur")
+
+    if 'fichier' not in request.files:
+        return jsonify({
+            'valide': False,
+            'message': 'Please choose a file.'}), 400
+
+    fichier = request.files['fichier']
+    if fichier.filename == '':
+        return jsonify({'message': 'Error: filename is empty.'}), 400
+    
+    # The function only work for json files
+    try:
+        contenu = fichier.read().decode('utf-8')
+        data = json.loads(contenu)
+
+        if isinstance(data, dict) and "mots" in data:
+            mots = data.get("mots", [])
+            nom_liste = data.get("title", "Sans nom")
+            connexion_bd = obtenir_bd()
+            id_liste = rq_listes_mots.creer_liste_mots(connexion_bd, id_utilisateur, nom_liste)
+            if id_liste == -2:
+                return jsonify({
+                    "message": "You already have a list with this name.",
+                    "valide": False
+                }), 409
+            if id_liste == -1:
+                return jsonify({
+                    "message": "An error occurred while creating the list.",
+                    "valide": False
+                }), 500
+            for mot in mots:
+                mot_string = mot.get("mot", "")
+                type_mot = mot.get("type_mot", "")
+                rq_listes_mots.ajouter_mot_liste(connexion_bd, mot_string.lower(), type_mot.lower(), id_liste)
+            return jsonify({
+                'valide': True,
+                'message': f'List \"{nom_liste}\" successfully imported.'
+            })
+
+    except Exception as e:
+        return jsonify({'message': f'Erreur while reading your file : {str(e)}'}), 500

@@ -27,20 +27,20 @@
 
    <!-- PROJECT LIST -->
    <div class="learning-options">
-         <div id="button-new-list" class="learn-option-box">
+      <div id="button-new-list" class="learn-option-box">
          <div class="learn-option-box-img">
             <img src="/static/images/blank_list.png" alt="A blank list.">
          </div>
          <div class="learn-option-box-title">Create a blank list</div>
-         </div>
-      <a href="{{ url_for('apprentissage.effectuer_exercices') }}" class="learn-option-box">
+      </div>
+      <div id="button-import-list" class="learn-option-box">
          <div class="learn-option-box-img">
-            <img src="/static/images/folder.png" alt="A folder.">
+            <img src="/static/images/folder.png" alt="A school board.">
          </div>
          <div class="learn-option-box-title">Import a list from a file</div>
-      </a>
+      </div>
    </div>
-      <!-- FORM COPY LIST  -->
+      <!-- FORM BLANK LIST  -->
    <div id="new-list-pop-up" class="confirm-windows">
       <div class="confirm-windows-content">
          <h4 class="title-pop-up">New blank list</h4>
@@ -49,6 +49,19 @@
          <button id="confirm-new-list" class="btn btn-primary btn-setting">Create new list</button>
          <button id="cancel-new-list" class="btn  btn-adv-setting">Cancel</button>
          <div id="message-resultat-nouvelle-liste"></div>
+      </div>
+   </div>
+
+         <!-- FORM IMPORT LIST  -->
+   <div id="import-list-pop-up" class="confirm-windows">
+      <div class="confirm-windows-content">
+         <h4 class="title-pop-up">Import a list</h4>
+         <label for="list-name">Choose the file you want to import</label>
+         <input id="fichier" type="file" name="fichierJson" accept=".json">
+         <p>Accepted type file: .json</p>
+         <button id="confirm-import-list" class="btn btn-primary btn-setting">Import your list</button>
+         <button id="cancel-import-list" class="btn  btn-adv-setting">Cancel</button>
+         <div id="message-resultat-import-liste"></div>
       </div>
    </div>
 </main>
