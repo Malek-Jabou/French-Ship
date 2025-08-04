@@ -316,8 +316,22 @@ def inserer_mots(mot, curseur):
 def script_sql(connexion, ensemble_mots):
     creer_table(connexion)
     curseur = connexion.cursor()
+
     for mot in ensemble_mots:
         inserer_mots(mot, curseur)
+
+    current_date = date.today()
+    for i, mot in enumerate(ensemble_mots):
+        date_assignation = current_date + timedelta(days=i)
+        try:
+            curseur.execute("""
+                INSERT INTO mot_du_jour (date_assignation, mot_francais, type_mot)
+                VALUES (%s, %s, %s)
+                ON CONFLICT DO NOTHING;
+            """, (date_assignation, mot.mot, mot.type_mot))
+        except Exception as e:
+            print(f"[!] Failed to insert mot_du_jour for {mot.mot}: {e}")
+
     connexion.commit()
 
 
