@@ -57,15 +57,29 @@
                 <ul class="suggestions"></ul>
             </div>
 
+
+            {% if session.authentification and session.authentification.authentifie %}
+            <div class="header-login dropdown">
+
+                <img src="{{ url_for('static', filename='images/user.png') }}" alt="user profile">
+                <div class="dropdown-menu">
+                    <a href="{{ url_for('profil.afficher_profil_utilisateur') }}">Profile</a>
+                    <a href="{{ url_for('profil.gerer_profil') }}">Manage account</a>
+                    <a href="{{ url_for('api_authentification.effectuer_deconnexion') }}">Logout</a>
+                </div>
+
+            </div>
+
+            {% else %}
             <div class="header-login">
 
-                <a href="{{ url_for('authentification.se_connecter') }}">
+                <a href="{{ url_for('authentification.se_connecter') }}" id="login-link">
                     <img src="/static/images/login.png" alt="Login" title="Login">
-                    <p>Login</p>
                 </a>
 
-                
             </div>
+            {% endif %}
+
         </div>
 
         <div class="french-flag-ribbon">

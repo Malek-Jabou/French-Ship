@@ -10,7 +10,7 @@ api_profil_bp = Blueprint('api_profil', __name__, url_prefix="/api/profile")
 def modifier_profil():
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     id_utilisateur = authentification.get("id_utilisateur")
 
     donnees_profil = request.get_json()
@@ -31,7 +31,7 @@ def modifier_profil():
 def reinitialiser_apprentissage():
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     id_utilisateur = authentification.get("id_utilisateur")
     connexion_bd = obtenir_bd()
     resultat = rq_revision_mots.reinitialiser_apprentissage(connexion_bd, id_utilisateur)
@@ -43,7 +43,7 @@ def reinitialiser_apprentissage():
 def supprimer_compte():
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     id_utilisateur = authentification.get("id_utilisateur")
     connexion_bd = obtenir_bd()
     resultat = rq_profil.retirer_compte(connexion_bd, id_utilisateur)
