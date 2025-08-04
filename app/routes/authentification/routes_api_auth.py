@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, redirect, session, url_for, request
+from flask import Blueprint, render_template, redirect, session, url_for, request, jsonify
 from database.base_de_donnees import obtenir_bd
 import database.query_modules.requetes_auth as rq_auth
 import database.query_modules.requetes_profil as rq_profil
@@ -14,7 +14,7 @@ def verifier_authentification():
     mot_de_passe = request.form["mot-de-passe"]
     
     if not nom_utilisateur_courriel or not mot_de_passe:
-        message = "Authentification was not possible. Data is missing"
+        message = "Authentication was not possible. Data is missing"
         return render_template("login.html", authentification_erronnee=True, message=message)
     
     connexion = obtenir_bd()
@@ -29,6 +29,11 @@ def verifier_authentification():
         "authentifie": True
     }
     
+    return redirect(url_for("main.home"))
+
+@api_auth_bp.route('/login/disconnect')
+def effectuer_deconnexion():
+    session.pop("authentification", None)
     return redirect(url_for("main.home"))
 
 @api_auth_bp.route('/register', methods=["POST"])
