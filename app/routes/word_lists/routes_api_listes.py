@@ -19,7 +19,7 @@ def creer_nouvelle_liste():
     nom_liste = donnees.get("nom_liste")
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     id_utilisateur = authentification.get("id_utilisateur")
     if not nom_liste:
         return jsonify({
@@ -48,7 +48,7 @@ def creer_nouvelle_liste():
 def supprimer_listes_choisies():
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     id_utilisateur = authentification.get("id_utilisateur")
     for id_liste in request.form.getlist("liste-selection"):
         try:
@@ -65,7 +65,7 @@ def supprimer_listes_choisies():
 def supprimer_liste(liste_id):
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     id_utilisateur = authentification.get("id_utilisateur")
     id_utilisateur = 1
     connexion_bd = obtenir_bd()
@@ -91,7 +91,7 @@ def copier_liste():
     # Check Authentification
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     # Get données et le id_utilisateur
     id_utilisateur = authentification.get("id_utilisateur")
     donnees_liste = request.get_json()
@@ -119,7 +119,7 @@ def copier_liste():
 def traiter_ajout_mot(mot, type_mot):
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     id_utilisateur = authentification.get("id_utilisateur")
     id_listes = request.form.getlist('id_listes')
 
@@ -145,7 +145,7 @@ def traiter_ajout_mot(mot, type_mot):
 def retirer_mots(id_liste):
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     for val in request.form.getlist("mots-selection"):
         mot, type = val.split("|")
         mot = unquote(mot)
@@ -160,7 +160,7 @@ def obtenir_donnees_liste(id_liste):
     authentification = session.get("authentification")
 
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
 
     connexion_bd = obtenir_bd()
 
@@ -175,7 +175,7 @@ def obtenir_donnees_liste(id_liste):
 def exporter_liste():
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     id_utilisateur = authentification.get("id_utilisateur")
     connexion_bd = obtenir_bd()
     donnees = request.get_json()

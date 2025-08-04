@@ -10,7 +10,7 @@ profil_bp = Blueprint('profil', __name__, url_prefix="/profile")
 def afficher_profil_utilisateur():
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     est_utilisateur = True
     connexion_bd = obtenir_bd()
     id_utilisateur = authentification.get("id_utilisateur")
@@ -27,7 +27,7 @@ def afficher_profil_utilisateur():
 def afficher_profil_quelconque(id_utilisateur):
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     est_utilisateur = int(authentification.get("id_utilisateur")) == int(id_utilisateur)
     connexion_bd = obtenir_bd()
     profil = rq_profil.obtenir_profil(connexion_bd, id_utilisateur)
@@ -42,7 +42,7 @@ def afficher_profil_quelconque(id_utilisateur):
 def gerer_profil():
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     id_utilisateur = authentification.get("id_utilisateur")
     connexion_bd = obtenir_bd()
     profil = rq_profil.obtenir_profil(connexion_bd, id_utilisateur)
