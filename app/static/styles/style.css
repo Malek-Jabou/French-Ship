@@ -107,7 +107,9 @@ header.frenchship-header .header-logo img {
 /* Navigation links */
 header.frenchship-header .header-nav {
     display: flex;
-    gap: 3rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
 }
 
 header.frenchship-header .header-nav a {

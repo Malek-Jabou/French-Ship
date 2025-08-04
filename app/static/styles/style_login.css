@@ -2,7 +2,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 3%;
+    padding-top: 3%;
     width: 100%;
 }
 
@@ -15,6 +15,7 @@
     margin-bottom: 5%;
     box-shadow: 0px 4px 10px 2px rgba(0, 0, 0, 0.25);
 }
+
 
 .login-container img {
     width: 25%;
@@ -42,6 +43,7 @@
     color: rgb(225, 48, 48);
     font-size: 1.1em;
     display: none;
+    width: 70%;
 }
 
 .login-container form input {
@@ -84,4 +86,23 @@
     color: rgb(128, 30, 30);
     padding: 20px 20px 20px 20px;
     font-size: 1.2em;
+}
+
+.liens-sous-login-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: center;
+    gap: 3rem;
+}
+
+.liens-sous-login-container a {
+    font-size: 1.2em;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    color: rgb(51, 51, 199);
+    font-weight: bold;
+}
+
+.liens-sous-login-container a:hover {
+    text-decoration: underline;
 }
