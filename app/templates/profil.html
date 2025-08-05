@@ -17,25 +17,33 @@
 {% block content %}
 <main>
    <div class="profil">
-      <div class="profil-zone">
-         <div class="profil-color"></div>
-         <div class="profil-info">
-            <img class="circle-img centre-profil-left" src="{{ url_for('static', filename=profil.chemin_photo) }}" alt="Image de profil de l'utilisateur">
-            <div class="profil-info-text">
-               <h3 class="centre-profil-left username">{{ profil.prenom }} {{ profil.nom }}</h3>
-               <h3 class="centre-profil-left country">{{ profil.pays }}</h3>
+      <div class="profil-row">
+         <div class="profil-left">
+            <div class="profil-color"></div>
+            <div class="profil-info">
+               <img class="circle-img" src="{{ url_for('static', filename=profil.chemin_photo) }}" alt="Image de profil de l'utilisateur">
+               <div class="profil-header-row">
+                  <div class="profil-info-text">
+                     <h3 class="username">{{ profil.prenom }} {{ profil.nom }}</h3>
+                     <h3 class="country">{{ profil.pays }}</h3>
+                  </div>
+                  {% if est_utilisateur %}
+                  <a class="manage-account-btn" href="{{ url_for('profil.gerer_profil') }}">Manage your account</a>
+                  {% endif %}
+               </div>
+            </div>
+         </div>
+         <div class="profil-right">
+            <div class="right-zone-info">
+               <h3 class="title-biography">About me:</h3>
+               <hr class="section-separator"/>
+               <h4 class="biography">{{ profil.biographie }}</h4>
+               <h4 class="biography">Words discovered: {{ discovered_words }}</h4>
             </div>
          </div>
       </div>
-      <div class="profil-zone right-zone">
-         <div class="right-zone-info">
-            <h3 class="title-biography">About me:</h3>
-            <hr class="section-separator"/>
-            <h4 class="biography">{{ profil.biographie }}</h4>
-            <h4 class="biography">Words discovered: {{ discovered_words }}</h4>
-         </div>
-      </div>
    </div>
+
 
    <!-- PUBLIC LIST -->
    <h3 class="public-list-text">Latest published lists</h3>
@@ -54,11 +62,9 @@
                <span class="project-title">{{ lst.title }}</span>
             </div>
 
-            <!-- 3) Likes -->
             <div class="project-likes">
             </div>
 
-            <!-- 4) date creation -->
             <div class="project-date">
             </div>
 
@@ -83,12 +89,7 @@
          <p>This user has not shared any lists yet...</p> 
          {% endif %}
       </div>
-      {% endif %}
+               {% endif %}
    </div>
-   {% if est_utilisateur %}
-   <div class="center-btn-setting">
-      <a class="btn btn-primary btn-setting" href="{{ url_for('profil.gerer_profil') }}">Manage your account</a>
-   </div>
-   {% endif %}
 </main>
 {% endblock %}
