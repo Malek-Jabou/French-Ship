@@ -25,7 +25,7 @@ def load_sentences():
 #    return render_template("400.html"), 400
 
 @main_bp.errorhandler(404)
-def not_found_error(e):
+def afficher_erreur_not_found(e):
     return render_template("404.html"), 404
 
 #@app.errorhandler(500)
