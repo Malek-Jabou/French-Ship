@@ -10,7 +10,7 @@ liste_mots_bp = Blueprint('liste_mots', __name__, url_prefix="/list")
 def afficher_tableau_listes():
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     id_utilisateur = authentification.get("id_utilisateur")
     # tab par defaut ouverte
     tab = request.args.get('tab', 'personal')
@@ -39,7 +39,7 @@ def afficher_tableau_listes():
 def consulter_liste(list_id):
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     id_utilisateur = authentification.get("id_utilisateur")
     connexion_bd = obtenir_bd()
     if rq_listes_mots.utilisateur_possede_liste(connexion_bd, list_id, id_utilisateur):
@@ -55,7 +55,7 @@ def consulter_liste(list_id):
 def manager_listes():
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     id_utilisateur = authentification.get("id_utilisateur")
     tab = request.args.get('tab', 'personal')
     connexion_bd = obtenir_bd()
@@ -70,7 +70,7 @@ def manager_listes():
 def gerer_liste(liste_id):
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     id_utilisateur = authentification.get("id_utilisateur")
     connexion_bd = obtenir_bd()
     if rq_listes_mots.utilisateur_possede_liste(connexion_bd, liste_id, id_utilisateur):
@@ -96,7 +96,7 @@ def copier_liste(list_id):
     # Si pas public, ...
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     connexion_bd = obtenir_bd()
     list = rq_listes_mots.obtenir_liste_complete(connexion_bd, list_id)
     return render_template('copier_liste.html', liste=list)
@@ -106,7 +106,7 @@ def copier_liste(list_id):
 def ajouter_mot_liste(mot, type_mot):
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
     id_utilisateur = authentification.get("id_utilisateur")
     connexion_bd = obtenir_bd()
     mot = unquote(mot)

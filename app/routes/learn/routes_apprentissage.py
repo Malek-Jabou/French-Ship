@@ -19,7 +19,7 @@ def apprendre_liste(id_liste):
     authentification = session.get("authentification")
 
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
 
     connexion_bd = obtenir_bd()
 
@@ -35,7 +35,7 @@ def reviser_mots_appris():
     authentification = session.get("authentification")
 
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
 
     connexion_bd = obtenir_bd()
     pret_pour_revision = rq_revision_mots.existe_pret_a_reviser(connexion_bd, authentification.get("id_utilisateur"))
