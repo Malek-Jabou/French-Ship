@@ -14,6 +14,7 @@ from app.routes.user_profile.routes_api_profil import api_profil_bp
 from app.routes.authentification.routes_auth import auth_bp
 from app.routes.authentification.routes_api_auth import api_auth_bp
 from app.routes.routes_main import main_bp
+from app.routes.word_of_the_day.word_route import wotd_bp
 from database.base_de_donnees import fermer_connexion_bd
 
 def creer_app():
@@ -22,7 +23,7 @@ def creer_app():
     app.config["SESSION_TYPE"] = "filesystem"
     Session(app)
 
-    app.register_blueprint(community_bp)  
+    app.register_blueprint(community_bp)
     app.register_blueprint(jeux_fr_bp)
     app.register_blueprint(api_jeux_fr_bp)
     app.register_blueprint(liste_mots_bp)
@@ -35,6 +36,7 @@ def creer_app():
     app.register_blueprint(api_profil_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(api_auth_bp)
+    app.register_blueprint(wotd_bp)
     app.register_blueprint(main_bp)
     app.teardown_appcontext(fermer_connexion_bd)
     

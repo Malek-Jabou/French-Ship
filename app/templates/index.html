@@ -86,12 +86,24 @@
                 <a href="{{ url_for('jeux_fr.jouer_mot_croise') }}" class="mini-card">Crossword</a>
             </div>
         </div>
+
         <div class="info-column">
             <h2>Word of the Day</h2>
-            <p>TEMPLATE FOR WORD</p>
-            <p> DEFINITION</p>
-            <div class="mini-card">WORD ITSELF →</div>
+            {% if mot_du_jour %}
+            <p><strong>{{ mot_du_jour.mot }}</strong> ({{ mot_du_jour.type_mot }})</p>
+
+            {% if mot_du_jour.traductions %}
+            <p>{{ mot_du_jour.traductions | join(", ") }}</p>
+            {% endif %}
+
+            <a class="mini-card" href="{{ url_for('recherche_mot.afficher_definition_mot', word=mot_du_jour.mot, type=mot_du_jour.type_mot, wotd=1) }}">
+                {{ mot_du_jour.mot }} →
+            </a>
+            {% else %}
+            <p>No word assigned today.</p>
+            {% endif %}
         </div>
+
         <div class="info-column">
             <h2>Top Lookups of the week</h2>
             <p>Updated regularly</p>

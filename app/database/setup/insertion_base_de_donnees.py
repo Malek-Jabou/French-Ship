@@ -14,6 +14,7 @@ import database.query_modules.requetes_profil as rq_profil
 from domain.mot import Mot
 from domain.profil import Profil
 import bcrypt
+from datetime import date, timedelta
 
 def creer_table(connexion):
     curseur = connexion.cursor()
@@ -191,6 +192,16 @@ def creer_table(connexion):
         );
     """)
 
+    curseur.execute("""
+    CREATE TABLE mot_du_jour (
+        date_assignation DATE PRIMARY KEY,
+        mot_francais VARCHAR(50) NOT NULL,
+        type_mot VARCHAR(10) NOT NULL,
+        UNIQUE (mot_francais, type_mot),
+        FOREIGN KEY (mot_francais, type_mot) REFERENCES mots(mot_francais, type_mot) ON DELETE CASCADE
+    );
+    """)
+
     connexion.commit()
     print("-- Insertion des tables --> OK")
 
@@ -306,8 +317,22 @@ def inserer_mots(mot, curseur):
 def script_sql(connexion, ensemble_mots):
     creer_table(connexion)
     curseur = connexion.cursor()
+
     for mot in ensemble_mots:
         inserer_mots(mot, curseur)
+
+    current_date = date.today()
+    for i, mot in enumerate(ensemble_mots):
+        date_assignation = current_date + timedelta(days=i)
+        try:
+            curseur.execute("""
+                INSERT INTO mot_du_jour (date_assignation, mot_francais, type_mot)
+                VALUES (%s, %s, %s)
+                ON CONFLICT DO NOTHING;
+            """, (date_assignation, mot.mot, mot.type_mot))
+        except Exception as e:
+            print(f"[!] Failed to insert mot_du_jour for {mot.mot}: {e}")
+
     connexion.commit()
 
 
