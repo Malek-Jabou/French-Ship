@@ -86,8 +86,8 @@ def gerer_liste(liste_id):
 def creer_liste():
     authentification = session.get("authentification")
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('authentification.se_connecter'))
-    return render_template("ajouter_liste.html")
+        return redirect(url_for('main.login'))
+    return render_template("ajouter_liste_mot.html")
 
 
 @liste_mots_bp.route('/copy/<int:list_id>')
