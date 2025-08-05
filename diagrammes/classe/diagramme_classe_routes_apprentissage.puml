@@ -1,0 +1,76 @@
+@startuml
+
+class RoutesApiApprentissage
+class RoutesApprentissage
+
+class RequetesRevisionMots {
+    + obtenir_nombre_mot_revise(connexion, id_utilisateur)
+    + ajouter_mot_pour_revision(connexion, id_utilisateur, revision_mot)
+    + mettre_a_jour_mot_revision(connexion, id_utilisateur, prochaine_revision)
+    + existe_pret_a_reviser(connexion, id_utilisateur)
+    + obtenir_mots_a_reviser(connexion, id_utilisateur)
+    + reinitialiser_apprentissage(connexion, id_utilisateur)
+}
+
+class RequetesListesMots {
+    + utilisateur_possede_liste(connexion, id_liste, id_utilisateur_donne)
+    + liste_contient_mots(connexion, id_liste)
+    + obtenir_listes_mot_utilisateur(connexion, id_utilisateur)
+    + obtenir_liste_complete(connexion, id_liste)
+    + creer_liste_mots(connexion, id_utilisateur, titre)
+    + supprimer_liste_mots(connexion, id_utilisateur, id_liste)
+    + copier_liste_mots(connexion, id_nouvelle_liste, mots)
+    + ajouter_mot_liste(connexion, mot, type_mot, id_liste)
+    + supprimer_mot_liste(connexion, mot, type_mot, id_liste)
+}
+
+class BaseDeDonnees {
+    + obtenir_bd()
+    + fermer_connexion_bd()
+    + obtenir_connexion_unique_bd()
+}
+
+class Mot {
+    - mot : String
+    - type_mot : String
+    - traductions : Set<String>
+    - synonymes : Set<String>
+    - antonymes : Set<String>
+    - exemples_phrase Set<ExemplePhrase>
+    --
+    + eq(autre : Mot)
+    + hash()
+    + str()
+    + convertir_vers_dictionnaire()
+}
+
+class ExemplePhrase {
+    - id : int
+    - contenu : String
+    --
+    + eq(autre : ExemplePhrase)
+    + hash()
+    + str()
+}
+
+class RevisionMot {
+    - obj_mot
+    - intervalle_revision
+    - facteur_aisance
+    --
+    + obtenir_nouvelle_intervalle(qualite_reponse : int)
+    + convertir_vers_dictionnaire()
+}
+
+RoutesApiApprentissage --> RequetesRevisionMots
+RoutesApiApprentissage --> BaseDeDonnees
+RoutesApiApprentissage --> Mot
+RoutesApiApprentissage --> RevisionMot
+Mot *--> ExemplePhrase : "0..*"
+RevisionMot *--> Mot : "1"
+
+RequetesListesMots <-- RoutesApprentissage
+RequetesRevisionMots <-- RoutesApprentissage
+BaseDeDonnees <-- RoutesApprentissage
+
+@enduml

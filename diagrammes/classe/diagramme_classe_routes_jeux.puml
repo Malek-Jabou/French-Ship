@@ -1,0 +1,46 @@
+@startuml
+
+class RoutesApiJeux
+class RoutesJeux
+
+class RequetesMots {
+    + obtenir_mots(connexion)
+    + obtenir_apercu_mots(connexion)
+    + obtenir_apercu_mots_recherche(connexion,  mot)
+    + obtenir_mots_cinq_caracteres(connexion)
+    + obtenir_mot_complet(connexion, mot, type)
+    - construire_mot(donnees)
+}
+
+class BaseDeDonnees {
+    + obtenir_bd()
+    + fermer_connexion_bd()
+    + obtenir_connexion_unique_bd()
+}
+
+class MotEnFolie {
+    + verifier_essai_gagnant(resultat_essai)
+    + evaluer_essai(essai, reponse)
+    + valider_essai(essai)
+    + obtenir_mot_pour_jouer(liste_mots)
+    - normaliser_accents(chaine)
+}
+
+enum Couleurs {
+    VERT
+    JAUNE
+    GRIS
+}
+
+RoutesApiJeux --> RequetesMots
+RoutesApiJeux --> BaseDeDonnees
+RoutesApiJeux --> MotEnFolie
+
+RequetesMots <-- RoutesJeux
+BaseDeDonnees <-- RoutesJeux
+MotEnFolie <-- RoutesJeux
+
+MotEnFolie --> Couleurs
+
+
+@enduml
