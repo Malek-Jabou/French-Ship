@@ -30,7 +30,7 @@
 
             <nav class="header-nav">
                 <a href="{{ url_for('liste_mots.afficher_tableau_listes') }}">Lists</a>
-                <a href="#">Community</a>
+                <a href="{{ url_for('communaute.community') }}">Community</a>
                 <a href="{{ url_for('apprentissage.afficher_section_apprendre') }}">Learning</a>
                 <a href="{{ wotd_link }}">Word of the Day</a>
                 <div class="dropdown">
@@ -57,10 +57,29 @@
                 <ul class="suggestions"></ul>
             </div>
 
-            <div class="header-login">
-                <img src="/static/images/login.png" alt="Login" title="Login">
-                <p>Login</p>
+
+            {% if session.authentification and session.authentification.authentifie %}
+            <div class="header-login dropdown">
+
+                <img src="{{ url_for('static', filename='images/user.png') }}" alt="user profile">
+                <div class="dropdown-menu">
+                    <a href="{{ url_for('profil.afficher_profil_utilisateur') }}">Profile</a>
+                    <a href="{{ url_for('profil.gerer_profil') }}">Manage account</a>
+                    <a href="{{ url_for('api_authentification.effectuer_deconnexion') }}">Logout</a>
+                </div>
+
             </div>
+
+            {% else %}
+            <div class="header-login">
+
+                <a href="{{ url_for('authentification.se_connecter') }}" id="login-link">
+                    <img src="/static/images/login.png" alt="Login" title="Login">
+                </a>
+
+            </div>
+            {% endif %}
+
         </div>
 
         <div class="french-flag-ribbon">

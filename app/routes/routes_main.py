@@ -26,18 +26,6 @@ def home():
 def inject_wotd_link():
     return {"wotd_link": generate_wotd_url()}
 
-@main_bp.route('/login')
-def login():
-
-    session["authentification"] = {
-        "id_utilisateur": 2,
-        "authentifie": True
-    }
-
-    return redirect('/')
-
-
-
 @main_bp.route("/load_sentences")
 def load_sentences():
     sample_exercices = random.sample(sentences, 5)
@@ -55,7 +43,7 @@ def load_sentences():
 #    return render_template("400.html"), 400
 
 @main_bp.errorhandler(404)
-def not_found_error(e):
+def afficher_erreur_not_found(e):
     return render_template("404.html"), 404
 
 #@app.errorhandler(500)

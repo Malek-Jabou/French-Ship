@@ -36,7 +36,7 @@ def ajouter_utilisateur(connexion, nom_utilisateur, email, mot_passe):
     """
     requete = (
         """
-        INSERT INTO utilisateurs (nom_utilisateur, email, mot_passe)
+        INSERT INTO utilisateurs (nom_utilisateur, email, hachage_mot_passe)
         VALUES (%s, %s, %s) RETURNING id_utilisateur;
         """
     )

@@ -1,6 +1,6 @@
-from app.createur_app import create_app
+from app.createur_app import creer_app
 
-app = create_app()
+app = creer_app()
 
 if __name__ == "__main__":
     app.run(debug=True)
