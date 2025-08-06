@@ -1,23 +1,12 @@
 // Name of file: script_community.js
 
+
 const communityLists = [
-    { name: "Verbes", author: "Eva", views: 18200, likes: 399, image: "https://www.jobe-truffer.ch/wp-content/uploads/2025/03/Couverture-Verbes.jpg" },
-    { name: "Fruits", author: "Léo", views: 15800, likes: 323, image: "https://img.freepik.com/photos-gratuite/fruits-colores-delicieux-frais-murs-juteux-bureau-blanc_179666-169.jpg" },
-    { name: "Couleurs", author: "Marie", views: 12300, likes: 281, image: "https://www.adobe.com/fr/creativecloud/design/discover/media_18dcf6efa482a89c8aa599594120a83561568f3b8.jpg?width=750&format=jpg&optimize=medium" },
-    { name: "Animaux", author: "Ali", views: 10900, likes: 211, image: "https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2013/9/12/1378996016011/A-male-Proboscis-monkey-N-002.jpg?width=700&quality=85&auto=format&fit=max&s=07b227b4bffb780434b7c93ff4814a98" },
-    { name: "Adjectifs", author: "Noah", views: 9400, likes: 178, image: "https://www.lepointdufle.net/ia/adjectifs1.jpg" },
-    { name: "Objets", author: "Sophia", views: 8800, likes: 155, image: "https://media.istockphoto.com/id/500928698/fr/photo/salissure-commode.jpg?s=612x612&w=0&k=20&c=XjcuVC5qMBTFBhI8VuDFoZZh05nymu5nI0dIE9k1jMQ=" },
-    { name: "Pays", author: "Emma", views: 7600, likes: 130, image: "https://media.istockphoto.com/id/1329836000/photo/signpost-with-national-flags-of-different-countries.jpg?s=612x612&w=0&k=20&c=hbT4Z0L-8Ewx5g3evHGQVivbSB-QnDCpPASo6iZdadw=" },
-    { name: "Météo", author: "Lucas", views: 6800, likes: 104, image: "https://via.placeholder.com/400x280?text=Météo" },
-    { name: "Sports", author: "Clara", views: 15000, likes: 290, image: "https://sportforlife.ca/wp-content/uploads/2016/06/ltad-athletics.jpg" },
-    { name: "Maison", author: "Nina", views: 13500, likes: 240, image: "https://fr.web.img5.acsta.net/pictures/16/10/14/15/33/486240.jpg" },
-    { name: "Émotions", author: "Tom", views: 12500, likes: 214, image: "https://via.placeholder.com/400x280?text=Émotions" },
-    { name: "Vêtements", author: "Amira", views: 11200, likes: 200, image: "https://via.placeholder.com/400x280?text=Vêtements" },
-    { name: "Transport", author: "Zoe", views: 10000, likes: 188, image: "https://via.placeholder.com/400x280?text=Transport" },
-    { name: "École", author: "Jules", views: 9400, likes: 175, image: "https://via.placeholder.com/400x280?text=École" },
-    { name: "Technologie", author: "Aya", views: 9100, likes: 169, image: "https://via.placeholder.com/400x280?text=Technologie" },
-    { name: "Famille", author: "Olivier", views: 8800, likes: 162, image: "https://via.placeholder.com/400x280?text=Famille" }
+  { id_liste: "1", name: "Verbes", author: "Eva", views: 18200, likes: 399, image: "https://www.jobe-truffer.ch/wp-content/uploads/2025/03/Couverture-Verbes.jpg" },
+  { id_liste: "2", name: "Fruits", author: "Léo", views: 15800, likes: 323, image: "https://img.freepik.com/photos-gratuite/fruits-colores-delicieux-frais-murs-juteux-bureau-blanc_179666-169.jpg"},
+  { id_liste: "3", name: "Couleurs", author: "Marie", views: 12300, likes: 281, image: "https://www.adobe.com/fr/creativecloud/design/discover/media_18dcf6efa482a89c8aa599594120a83561568f3b8.jpg?width=750&format=jpg&optimize=medium"  },
 ];
+
 
 
 
@@ -47,36 +36,35 @@ if (!message) {
     message.style.position = "fixed";
     message.style.left = "50%";
     message.style.bottom = "40px";
-    message.style.transform = "translateX(-50%)"; // Center horizontally
-    message.style.backgroundColor = "rgb(87, 183, 128)"; // Soft green-blue
+    message.style.transform = "translateX(-50%)"; 
+    message.style.backgroundColor = "rgb(87, 183, 128)"; 
     message.style.color = "white";
-    message.style.padding = "20px 36px"; // Bigger padding
+    message.style.padding = "20px 36px"; 
     message.style.borderRadius = "12px";
     message.style.boxShadow = "0 6px 16px rgba(0, 0, 0, 0.2)";
     message.style.fontFamily = "'Poppins', sans-serif";
-    message.style.fontSize = "1.3rem"; // Bigger text
+    message.style.fontSize = "1.3rem"; 
     message.style.zIndex = "9999";
     message.style.transition = "opacity 0.5s ease";
-    message.style.opacity = "0"; // Start invisible
+    message.style.opacity = "0"; 
     document.body.appendChild(message);
 }
 
 message.textContent = `List "${listType}" published!`;
 message.style.display = "block";
 
-// Trigger fade-in
+
 setTimeout(() => {
     message.style.opacity = "1";
 }, 10);
 
-// Fade-out after 3 seconds
 setTimeout(() => {
     message.style.opacity = "0";
 
-    // Fully hide after fade-out
+   
     setTimeout(() => {
         message.style.display = "none";
-    }, 500); // Match the transition time
+    }, 500); 
 }, 3000);
 }
 
@@ -92,18 +80,72 @@ window.onload = function () {
         card.className = "card";
 
         card.innerHTML = `
-    <img src="${list.image}" alt="${list.name}" class="card-image">
-    <div class="card-title">${list.name}</div>
-    <div class="card-footer">
-        <span class="author">Made by: ${list.author}</span>
-        <div class="stats">
-            <span class="views">&#128065; ${(list.views / 1000).toFixed(1)}k</span>
-            <span class="likes">&#10084;&#65039; ${list.likes}</span>
-        </div>
-    </div>
-    <button class="copy-button">Copy Info</button>
-`;
+            <img src="${list.image}" alt="${list.name}" class="card-image">
+            <div class="card-title">${list.name}</div>
+            <div class="card-footer">
+                <span class="author">Made by: ${list.author}</span>
+                <div class="stats">
+                    <span class="views">&#128065; ${(list.views / 1000).toFixed(1)}k</span>
+                    <span class="likes">&#10084;&#65039; ${list.likes}</span>
+                </div>
+            </div>
+        `;
+
+        card.addEventListener("click", () => openCopyModal(list));
 
         grid.appendChild(card);
     });
 };
+
+
+let listToCopy = null;
+
+function openCopyModal(list) {
+    listToCopy = list;
+    document.getElementById("copyListName").textContent = `${list.name} (copy)`;
+    document.getElementById("copyError").style.display = "none";
+    document.getElementById("copyModal").classList.remove("hidden");
+}
+
+
+
+function closeCopyModal() {
+    document.getElementById("copyModal").classList.add("hidden");
+    listToCopy = null;
+}
+function submitCopy() {
+    const error = document.getElementById("copyError");
+    const listName = document.getElementById("copyListName").textContent;
+
+    if (!listName) {
+        error.textContent = "List name is missing.";
+        error.style.display = "block";
+        return;
+    }
+
+    fetch("/api/list/copy", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            id_liste: listToCopy.id_liste,
+            title: listName  
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.valide) {
+            closeCopyModal();
+            showCopyMessage(`"${listName}" copied successfully!`); 
+        } else {
+            error.textContent = data.message;
+            error.style.display = "block";
+        }
+    })
+    .catch(err => {
+        error.textContent = "An error occurred while copying the list.";
+        error.style.display = "block";
+        console.error(err);
+    });
+}
