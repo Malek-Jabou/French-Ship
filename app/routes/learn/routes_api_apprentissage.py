@@ -12,7 +12,7 @@ def envoyer_nouveau_mot_appris():
     authentification = session.get("authentification")
 
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
 
     donnees_mot_appris = request.get_json()
 
@@ -38,7 +38,7 @@ def obtenir_donnees_mots_revision():
     authentification = session.get("authentification")
 
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
 
     connexion_bd = obtenir_bd()
     mots_a_reviser = rq_revision_mots.obtenir_mots_a_reviser(connexion_bd, authentification.get("id_utilisateur"))
@@ -51,7 +51,7 @@ def envoyer_autoevaluation_mot():
     authentification = session.get("authentification")
 
     if not authentification or not authentification.get("id_utilisateur") or not authentification.get("authentifie"):
-        return redirect(url_for('main.login'))
+        return redirect(url_for('authentification.se_connecter'))
 
     donnees_mot_revise = request.get_json()
 

@@ -16,7 +16,7 @@ from app.routes.authentification.routes_api_auth import api_auth_bp
 from app.routes.routes_main import main_bp
 from database.base_de_donnees import fermer_connexion_bd
 
-def create_app():
+def creer_app():
     app = Flask(__name__)
     app.config["SECRET_KEY"] = "Mon-bide-est-remplit-de-joie"
     app.config["SESSION_TYPE"] = "filesystem"

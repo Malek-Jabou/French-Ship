@@ -1,0 +1,115 @@
+@startuml
+
+class App
+
+class CreateurApp {
+    + creer_app()
+}
+
+class RoutesApiJeux {
+    + soumettre_mots_five_letter_rush()
+    + obtenir_lettres()
+    + soumettre_essai_mot_en_folie()
+    + reinitialiser_mot_en_folie()
+    + obtenir_etat_mot_en_folie()
+    + obtenir_solution_mot_en_folie()
+}
+
+class RoutesJeux {
+    + jouer_letter_rush()
+    + jouer_mot_en_folie()
+    + jouer_mot_croise()
+}
+
+class RoutesApiListes {
+    + creer_nouvelle_liste()
+    + supprimer_listes_choisies()
+    + supprimer_liste(liste_id : int)
+    + copier_liste()
+    + traiter_ajout_mot(mot : String, type_mot : String)
+    + retirer_mots(id_liste : int)
+    + obtenir_donnees_liste(id_liste : int)
+    + exporter_liste()
+    +
+}
+
+class RoutesListes {
+    + afficher_tableau_listes()
+    + consulter_liste(list_id : int)
+    + manager_listes()
+    + gerer_liste(liste_id : int)
+    + creer_liste()
+    + copier_liste(list_id : int)
+    + ajouter_mot_liste(mot : String, type_mot : String)
+}
+
+class RoutesApiRechercheMots {
+    + suggerer_mots()
+}
+
+class RoutesRechercheMots {
+    + afficher_recherche()
+    + afficher_definition_mot()
+    - make_pagination(current_page : int, total_pages : int, window : int)
+}
+
+class RoutesApiApprentissage {
+    + envoyer_nouveau_mot_appris()
+    + obtenir_donnees_mots_revision()
+    + envoyer_autoevaluation_mot()
+    +
+}
+
+class RoutesApprentissage {
+    + afficher_section_apprendre()
+    + effectuer_exercices()
+    + apprendre_liste(id_liste : int)
+    + reviser_mots_appris()
+}
+
+class RoutesApiProfil {
+    + modifier_profil()
+    + reinitialiser_apprentissage()
+    + supprimer_compte()
+}
+
+class RoutesProfil {
+    + afficher_profil_utilisateur()
+    + afficher_profil_quelconque(id_utilisateur : int)
+    + gerer_profil()
+}
+
+class RoutesApiAuth {
+    + verifier_authentification()
+    + effectuer_deconnexion()
+    + verifier_creation_compte()
+}
+
+class RoutesAuth {
+    + se_connecter()
+    + se_creer_un_compte()
+}
+
+class RoutesMain {
+    + home()
+    + afficher_erreur_not_found(e)
+}
+
+App --> CreateurApp : "se sert de"
+CreateurApp --> RoutesApiJeux
+CreateurApp --> RoutesJeux
+CreateurApp --> RoutesApiListes
+CreateurApp --> RoutesListes
+CreateurApp --> RoutesApiRechercheMots
+CreateurApp --> RoutesRechercheMots
+RoutesApiApprentissage <-- CreateurApp
+RoutesApprentissage <-- CreateurApp
+RoutesApiProfil <-- CreateurApp
+RoutesProfil <-- CreateurApp
+RoutesApiAuth <-- CreateurApp
+RoutesAuth <-- CreateurApp
+RoutesMain <-- CreateurApp
+
+
+
+@enduml
