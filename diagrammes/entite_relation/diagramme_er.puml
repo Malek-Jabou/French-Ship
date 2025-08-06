@@ -4,7 +4,7 @@ entity "utilisateurs" as u {
   * id_utilisateur : SERIAL <<PK>>
   * nom_utilisateur : varchar(50) <<PK>>
   * email : varchar(50) <<PK>>
-  * mot_passe : varchar(50)
+  * hachage_mot_passe : varchar(50)
 }
 
 entity "profil" as p {
@@ -130,6 +130,15 @@ entity "revision_mots" {
   * intervalle_revision: real
   * date_prochaine_revision: timestamp
 }
+
+entity "mot_du_jour" {
+  * date_assignation: DATE <<PK>>
+  * mot_francais: varchar(50) <<FK>>
+  * type_mot: varchar(10)
+}
+"mot_du_jour" }o--|| m : "est un"
+
+
 
 revision_mots ||--o{ u : concerne
 revision_mots ||--o{ m : contient
