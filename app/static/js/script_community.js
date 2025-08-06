@@ -29,17 +29,57 @@ function closeModal() {
     document.getElementById("modal").classList.add("hidden");
 }
 
+function addList() {
+    const listType = document.getElementById("lists").value.trim();
 
-function addCard() {
-    const listType = document.getElementById("listType").value.trim();
-
-    if (!listType) {
-        alert("Please select a type.");
+     if (!listType) {
+        validationMessage.style.display = "block";  
         return;
     }
-//   TODO : HEHE
+    validationMessage.style.display = "none";
+
     closeModal();
+
+let message = document.getElementById("publishMessage");
+if (!message) {
+    message = document.createElement("div");
+    message.id = "publishMessage";
+    message.style.position = "fixed";
+    message.style.left = "50%";
+    message.style.bottom = "40px";
+    message.style.transform = "translateX(-50%)"; // Center horizontally
+    message.style.backgroundColor = "rgb(87, 183, 128)"; // Soft green-blue
+    message.style.color = "white";
+    message.style.padding = "20px 36px"; // Bigger padding
+    message.style.borderRadius = "12px";
+    message.style.boxShadow = "0 6px 16px rgba(0, 0, 0, 0.2)";
+    message.style.fontFamily = "'Poppins', sans-serif";
+    message.style.fontSize = "1.3rem"; // Bigger text
+    message.style.zIndex = "9999";
+    message.style.transition = "opacity 0.5s ease";
+    message.style.opacity = "0"; // Start invisible
+    document.body.appendChild(message);
 }
+
+message.textContent = `List "${listType}" published!`;
+message.style.display = "block";
+
+// Trigger fade-in
+setTimeout(() => {
+    message.style.opacity = "1";
+}, 10);
+
+// Fade-out after 3 seconds
+setTimeout(() => {
+    message.style.opacity = "0";
+
+    // Fully hide after fade-out
+    setTimeout(() => {
+        message.style.display = "none";
+    }, 500); // Match the transition time
+}, 3000);
+}
+
 
 communityLists.sort((a, b) => (b.likes + b.views) - (a.likes + a.views));
 
@@ -52,16 +92,17 @@ window.onload = function () {
         card.className = "card";
 
         card.innerHTML = `
-            <img src="${list.image}" alt="${list.name}" class="card-image">
-            <div class="card-title">${list.name}</div>
-            <div class="card-footer">
-                <span class="author">Made by: ${list.author}</span>
-                <div class="stats">
-                    <span class="views">&#128065; ${(list.views / 1000).toFixed(1)}k</span>
-                    <span class="likes">&#10084;&#65039; ${list.likes}</span>
-                </div>
-            </div>
-        `;
+    <img src="${list.image}" alt="${list.name}" class="card-image">
+    <div class="card-title">${list.name}</div>
+    <div class="card-footer">
+        <span class="author">Made by: ${list.author}</span>
+        <div class="stats">
+            <span class="views">&#128065; ${(list.views / 1000).toFixed(1)}k</span>
+            <span class="likes">&#10084;&#65039; ${list.likes}</span>
+        </div>
+    </div>
+    <button class="copy-button">Copy Info</button>
+`;
 
         grid.appendChild(card);
     });

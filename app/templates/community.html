@@ -37,6 +37,10 @@
         <span class="close" onclick="closeModal()">×</span>
         <h2>Choose a List</h2>
 
+        <p id="validationMessage" style="color: crimson; font-size: 0.9rem; margin-top: 8px; display: none; ">
+            Please select a list to publish.
+        </p>
+
         <select id="lists">
             <option value="">Select a list</option>
             <option value="Couleurs">Couleurs</option>
@@ -44,6 +48,9 @@
             <option value="Verbes">Verbes</option>
             <option value="Fruits">Fruits</option>
         </select>
+
+        
+
         <button onclick="addList()">Post</button>
     </div>
 </div>
