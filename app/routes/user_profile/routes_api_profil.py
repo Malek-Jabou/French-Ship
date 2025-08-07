@@ -49,4 +49,5 @@ def supprimer_compte():
     resultat = rq_profil.retirer_compte(connexion_bd, id_utilisateur)
     if not resultat:
         return jsonify({"valide": False, "message": "Error while removing the account"}), 500
+    session.pop("authentification", None)
     return jsonify({"valide": True, "message": "Account has been removed successfully"}), 200
