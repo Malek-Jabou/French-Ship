@@ -1,0 +1,43 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}Learn!{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_section_apprendre.css') }}" />
+{% endblock%}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+{% endblock %}
+
+
+{% block content %}
+<main class="lists-page">
+
+   <!-- HEADER -->
+   <div class="learn-header">
+      <h1 class="learn-title">Choose your way to</h1>
+      <pre></pre>
+      <span class="underline-title">learn</span>
+   </div>
+
+   <hr class="section-separator"/>
+
+   <!-- PROJECT LIST -->
+   <div class="learning-options">
+         <a href="{{ url_for('apprentissage.reviser_mots_appris') }}" class="learn-option-box">
+         <div class="learn-option-box-img">
+            <img src="/static/images/review_progress.png" alt="Sign with `In progress` written on it.">
+         </div>
+         <div class="learn-option-box-title">Review your viewed words</div>
+         </a>
+      <a href="{{ url_for('apprentissage.effectuer_exercices') }}" class="learn-option-box">
+         <div class="learn-option-box-img">
+            <img src="{{ url_for('static', filename='images/book.png') }}" alt="Book">
+         </div>
+         <div class="learn-option-box-title">Do some exercises</div>
+      </a>
+   </div>
+</main>
+{% endblock %}

@@ -1,0 +1,433 @@
+/* ==== GLOBAL LAYOUT ==== */
+.profil {
+    margin: 3rem auto;
+    padding: 1rem;
+    max-width: 1200px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    font-family: 'Segoe UI', sans-serif;
+    color: #4e3b2c;
+}
+
+.profil-row {
+    display: flex;
+    width: 100%;
+    gap: 2rem;
+}
+
+/* LEFT SECTION (75%) */
+.profil-left {
+    flex: 0 0 75%;
+    background-color: #fffaf5;
+    border: 1px solid #e0cfc0;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(150, 100, 50, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* RIGHT SECTION (25%) */
+.profil-right {
+    flex: 0 0 25%;
+    background-color: #fffaf5;
+    border: 1px solid #e0cfc0;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(150, 100, 50, 0.05);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1rem;
+}
+
+/* ==== LEFT ZONE (Profile & Lists) ==== */
+.profil-zone {
+    flex: 0 0 75%;
+    background-color: #fffaf5;
+    border: 1px solid #e0cfc0;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(150, 100, 50, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==== BANNER (Cover color) ==== */
+.profil-color {
+    min-height: 10rem;
+    background: linear-gradient(135deg, #fbe6d4, #e2c5a3);
+}
+
+/* ==== PROFILE INFO BOX ==== */
+.profil-info {
+    border-top: 1px solid #e0cfc0;
+    padding: 2rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    background-color: #fffaf5;
+}
+
+/* ==== PROFILE IMAGE ==== */
+.circle-img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 2px solid #d9b79f;
+    background-color: #fff5ee;
+    display: block;
+}
+
+/* ==== HEADER ROW: Name + Button ==== */
+.profil-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* ==== TEXT INFO (Name + Country) ==== */
+.profil-info-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.username {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #5b3c2a;
+    margin: 0;
+}
+
+.country {
+    font-size: 1.1rem;
+    color: #9a7b59;
+    margin: 0;
+}
+
+/* ==== MANAGE ACCOUNT BUTTON ==== */
+.manage-account-btn {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #b27955;
+    background-color: #fff4ec;
+    border: 1px solid #e6d3be;
+    border-radius: 8px;
+    padding: 0.4rem 0.9rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.manage-account-btn:hover {
+    background-color: #f0e0d2;
+    color: #a45f3e;
+}
+
+/* ==== RIGHT ZONE (About Me) ==== */
+.right-zone {
+    flex: 0 0 25%;
+    background-color: #fffaf5;
+    border: 1px solid #e0cfc0;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(150, 100, 50, 0.05);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1rem;
+}
+
+.title-biography {
+    font-size: 1.4rem;
+    color: #7a4a2c;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.biography {
+    font-size: 1rem;
+    color: #5b4636;
+    line-height: 1.6;
+}
+
+/* ==== SECTION SEPARATOR ==== */
+.section-separator {
+    border: none;
+    height: 1px;
+    background: #e6d3be;
+    margin: 1.5rem 0;
+}
+
+/* ==== PUBLIC LISTS TITLE ==== */
+.public-list-text {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #7a4a2c;
+    text-align: center;
+    margin: 6rem 0 3rem;
+    text-decoration: underline;
+    letter-spacing: 0.5px;
+}
+
+/* ==== PUBLIC LISTS CONTAINER ==== */
+.public-list {
+    background-color: #fffaf5;
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 0 auto 5rem;
+    box-shadow: 0 4px 12px rgba(150, 100, 50, 0.05);
+    max-width: 70%;
+}
+
+/* ==== INDIVIDUAL LIST ITEM ==== */
+.public-project-item {
+    background-color: #fffdfb;
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    border: 1px solid #e8d5c0;
+    transition: box-shadow 0.3s ease;
+}
+
+.public-project-item:hover {
+    box-shadow: 0 2px 8px rgba(150, 100, 50, 0.1);
+    background-color: #fffbf6;
+}
+
+/* ==== ICON & TEXT IN LIST ==== */
+.folder-icon {
+    background-color: #dcbfa6;
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-title {
+    font-weight: 600;
+    color: #5b3c2a;
+    margin-left: 1rem;
+    flex-grow: 1;
+}
+
+.project-actions {
+    margin-left: auto;
+}
+
+/* ==== BUTTON STYLES ==== */
+.btn-setting,
+.btn-add-to-list,
+.btn-adv-setting {
+    background-color: #b27955;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-decoration: none;
+}
+
+.btn-setting:hover,
+.btn-add-to-list:hover,
+.btn-adv-setting:hover {
+    background-color: #996747;
+}
+
+.center-btn-setting {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+    gap: 1rem;
+}
+
+/* ==== TEXTAREA + JS RESPONSE MESSAGES ==== */
+textarea {
+    resize: none;
+    background-color: #fffaf5;
+    color: #333;
+    border: 1px solid #e6d3be;
+    border-radius: 8px;
+    padding: 0.5rem;
+}
+
+.resultat-valide {
+    color: #4caf50;
+    text-align: center;
+}
+
+.resultat-invalide {
+    color: #f44336;
+    text-align: center;
+}
+
+/* ==== EMPTY STATE ==== */
+.empty-state {
+    color: #997c60;
+    font-size: 1rem;
+    text-align: center;
+    padding: 2rem;
+}
+
+@media (max-width: 1000px) {
+    .profil {
+        flex-direction: column;
+    }
+
+    .profil-zone,
+    .right-zone,
+    .public-list {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .public-list {
+        padding: 1rem;
+        margin: 2rem 0;
+    }
+}
+
+/* ===== TITLE SECTIONS (Edit your info / Advanced settings) ===== */
+.title-manage-account {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #7a4a2c;
+    margin: 4rem 0 2rem;
+    text-decoration: underline;
+    letter-spacing: 0.5px;
+}
+
+/* ===== FORM INPUTS ===== */
+.profil-info-text input {
+    background-color: #fffaf5;
+    border: 1px solid #e0cfc0;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    color: #5b3c2a;
+    font-family: inherit;
+    width: 100%;
+}
+
+.profil-info-text input.username {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.profil-info-text input.country {
+    font-size: 1.1rem;
+}
+
+.textarea-container textarea.biography {
+    background-color: #fffaf5;
+    border: 1px solid #e0cfc0;
+    border-radius: 8px;
+    padding: 1rem;
+    font-size: 1rem;
+    color: #5b3c2a;
+    font-family: inherit;
+    resize: vertical;
+}
+
+/* ===== SAVE / RETURN BUTTONS ===== */
+.center-btn-setting {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+    gap: 1.5rem;
+}
+
+/* ===== MODALS (Confirmation Windows) ===== */
+.confirm-windows {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(150, 100, 50, 0.3);
+}
+
+.confirm-windows-content {
+    background-color: #fffaf5;
+    border: 1px solid #e6d3be;
+    border-radius: 12px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 400px;
+    margin: 10% auto;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.confirm-windows-content p {
+    margin: 0;
+    font-weight: 500;
+    color: #5b3c2a;
+}
+
+.profil-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    width: 100%;
+}
+/* === MASSIVE PRIMARY ACTION BUTTONS === */
+.btn-primary-action {
+    background-color: #b27955;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 1.2rem 2.5rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    box-shadow: 0 6px 16px rgba(150, 100, 50, 0.2);
+    min-width: 250px;
+}
+
+.btn-primary-action:hover {
+    background-color: #996747;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(150, 100, 50, 0.25);
+}
+
+.btn-primary-action:active {
+    transform: scale(0.98);
+}
+
+/* === BUTTONS WRAPPER SPACING === */
+.center-btn-setting {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin: 4rem 0;
+    flex-wrap: wrap;
+}
+
+
+

@@ -1,0 +1,135 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}Welcome!{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_index.css') }}" />
+{% endblock%}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+<!-- Main Content -->
+<main class="main-section">
+    <!-- Featured Banners -->
+    <section class="feature-banners">
+
+
+        <div class="feature-card">
+            <div class="feature-text">
+                <span class="feature-label">Refine Your French, On Your Terms</span>
+                <h2>A new learning opportunity</h2>
+                <p>Our platform empowers anglophones to build confidence and fluency
+                    through fun games, flash-card learning, and personalized word lists.
+                    Bite-sized activities let you practice whenever—and however—you choose,
+                    making French mastery fit seamlessly into your day.
+                </p>
+            </div>
+            <div class="feature-media">
+                <img src="/static/images/learning-talking-in-a-group-with-other-people.webp" alt="learning image">
+            </div>
+        </div>
+        <div class="feature-card">
+
+            <div class="feature-text">
+                <span class="feature-label">UNITED</span>
+                <h2>Build Your French Community, Together</h2>
+                <p>Connect with fellow learners by sharing and discovering curated
+                    vocabulary lists that spark conversation and collaboration.
+                    Create your own personalized profile to organize words, track
+                    progress, and contribute to community-made wordbanks.
+                    Celebrate each other’s milestones, swap study tips, and
+                    grow your French skills as part of a supportive network—because
+                    learning is more fun when we do it together.</p>
+            </div>
+            <div class="feature-media">
+                <img src="/static/images/community.jpg" alt="community">
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-text">
+                <span class="feature-label">HOW?</span>
+                <h2>Master French with Spaced-Repetition & Engaging Games</h2>
+                <p>Our flash-card system leverages spaced-learning repetition—showing
+                    you each word just as you’re about to forget it—so each review sticks
+                    longer. Behind the scenes, an algorithm tracks your performance and
+                    gently lengthens the interval between cards you know well, while
+                    resurfacing trickier words more often.
+
+                    To keep your brain sharp and motivated, we wrap these flash cards
+                    in bite-sized, gamified challenges: Wordle, timed vocabulary sprints,
+                    Memory Shuffle, and more. Each win deepens your learning, turning
+                    repetition into a fun journey rather than a chore. Over time, you’ll
+                    enjoy faster recall, greater confidence, and a steadily growing French
+                    vocabulary—one playful review at a time.</p>
+            </div>
+            <div class="feature-media">
+                <img src="/static/images/spaced_repetiton.avif" alt="spaced repetition graph">
+            </div>
+        </div>
+    </section>
+
+    <div class="separator"></div>
+    <h3 class="try-today">Try today!</h3>
+
+    <!-- Info Columns -->
+    <section class="info-columns">
+        <div class="info-column">
+            <h2>Games</h2>
+            <p>New Challenges Every Day</p>
+            <div class="mini-cards">
+                <a href="{{ url_for('jeux_fr.jouer_mot_en_folie') }}" class="mini-card">Word Frenzy</a>
+                <a href="{{ url_for('jeux_fr.jouer_letter_rush') }}" class="mini-card">5-Letter Rush</a>
+                <a href="{{ url_for('jeux_fr.jouer_mot_croise') }}" class="mini-card">Crossword</a>
+            </div>
+        </div>
+
+        <div class="info-column">
+            <h2>Word of the Day</h2>
+            {% if mot_du_jour %}
+            <p><strong>{{ mot_du_jour.mot }}</strong> ({{ mot_du_jour.type_mot }})</p>
+
+            {% if mot_du_jour.traductions %}
+            <p>{{ mot_du_jour.traductions | join(", ") }}</p>
+            {% endif %}
+
+            <a class="mini-card" href="{{ url_for('recherche_mot.afficher_definition_mot', word=mot_du_jour.mot, type=mot_du_jour.type_mot, wotd=1) }}">
+                {{ mot_du_jour.mot }} →
+            </a>
+            {% else %}
+            <p>No word assigned today.</p>
+            {% endif %}
+        </div>
+
+        <div class="info-column">
+            <h2>Top Lookups of the week</h2>
+            <p>Updated regularly</p>
+            <ol class="lookup-list">
+                <li>Placeholder 1</li>
+                <li>Placeholder 2</li>
+                <li>Placeholder 3</li>
+                <li>Placeholder 4</li>
+                <li>Placeholder 4</li>
+                <li>Placeholder 4</li>
+                <li>Placeholder 4</li>
+            </ol>
+        </div>
+
+<!--        <ol class="lookup-list">-->
+<!--        {% for word in top_lookups %}-->   <!--THIS WILL BE JINJA-->
+<!--        <li>-->
+<!--            <a href="{{ url_for('word_page', term=word) }}">-->
+<!--                {{ word }}-->
+<!--            </a>-->
+<!--        </li>-->
+<!--        {% else %}-->
+<!--        <li><em>No lookups yet.</em></li>-->
+<!--        {% endfor %}-->
+<!--    </ol>-->
+
+    </section>
+</main>
+{% endblock %}

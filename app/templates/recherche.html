@@ -1,0 +1,122 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}Dictionary Research{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_recherche.css') }}" />
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+<main class="page-search-page">
+  <div class="page-search-container">
+    <form class="search-wrapper page-search-form" method="get" action="{{ url_for('recherche_mot.afficher_recherche') }}">
+      <input
+              type="text"
+              name="q"
+              value="{{ query or '' }}"
+              class="search-input page-search-input"
+              placeholder="🔍 Search the dictionary…"
+              autocomplete="off"
+              aria-label="Search for a word"
+      />
+
+      <ul class="suggestions page-search-suggestions"></ul>
+      <button type="submit" class="page-search-button">Search</button>
+    </form>
+
+    <div class="page-search-separator"></div>
+
+    <div class="page-search-results">
+      {% if query %}
+      {% if results %}
+      {% for item in results %}
+      <div class="page-search-result-item">
+        <h2 class="page-search-result-word">
+          <a href="{{ url_for('recherche_mot.afficher_definition_mot') }}?word={{ item.mot }}&type={{ item.type_mot }}">
+            {{ item.mot }}
+          </a>
+        </h2>
+        <p class="page-search-result-type">
+          <strong>Type:</strong> {{ item.type_mot }}
+        </p>
+      </div>
+      {% endfor %}
+
+      {# PAGINATION #}
+      {% if pages %}
+      <div class="pagination-container">
+        <nav class="pagination" aria-label="Page navigation">
+          <ul class="pagination-list">
+            {# Previous arrow #}
+            {% if current_page > 1 %}
+            <li class="page-item">
+              <a href="{{ url_for('recherche_mot.afficher_recherche', q=query, offset=(current_page-2)*limit) }}"
+                 class="page-link" aria-label="Précédent"></a>
+            </li>
+            {% else %}
+            <li class="page-item disabled">
+              <span class="page-link"></span>
+            </li>
+            {% endif %}
+
+            {# Page numbers + ellipses #}
+            {% for p in pages %}
+            {% if p %}
+            {% if p == current_page %}
+            <li class="page-item active">
+              <span class="page-link">{{ p }}</span>
+            </li>
+            {% else %}
+            <li class="page-item">
+              <a href="{{ url_for('recherche_mot.afficher_recherche', q=query, offset=(p-1)*limit) }}"
+                 class="page-link">{{ p }}</a>
+            </li>
+            {% endif %}
+            {% else %}
+            <li class="page-item ellipsis">
+              <span class="page-link">…</span>
+            </li>
+            {% endif %}
+            {% endfor %}
+
+            {# Next arrow #}
+            {% if current_page < total_pages %}
+            <li class="page-item">
+              <a href="{{ url_for('recherche_mot.afficher_recherche', q=query, offset=(current_page)*limit) }}"
+                 class="page-link" aria-label="Suivant"></a>
+            </li>
+            {% else %}
+            <li class="page-item disabled">
+              <span class="page-link"></span>
+            </li>
+            {% endif %}
+          </ul>
+        </nav>
+
+        <!-- PAGE-JUMP DROPDOWN -->
+        <div class="pagination-select">
+          <select id="page-select" class="page-select" data-limit="{{ limit }}">
+            {% for p in range(1, total_pages+1) %}
+            <option value="{{ p }}" {% if p == current_page %}selected{% endif %}>
+              {{ p }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      {% endif %}
+      {# END PAGINATION #}
+
+      {% else %}
+      <p>No results found for « {{ query }} ».</p>
+      {% endif %}
+      {% endif %}
+    </div>
+  </div>
+</main>
+{% endblock %}

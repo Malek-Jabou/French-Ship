@@ -1,0 +1,39 @@
+@startuml
+
+class RoutesApiListes
+class RoutesListes
+
+class RequetesListesMots {
+    + utilisateur_possede_liste(connexion, id_liste, id_utilisateur_donne)
+    + liste_contient_mots(connexion, id_liste)
+    + obtenir_listes_mot_utilisateur(connexion, id_utilisateur)
+    + obtenir_liste_complete(connexion, id_liste)
+    + creer_liste_mots(connexion, id_utilisateur, titre)
+    + supprimer_liste_mots(connexion, id_utilisateur, id_liste)
+    + copier_liste_mots(connexion, id_nouvelle_liste, mots)
+    + ajouter_mot_liste(connexion, mot, type_mot, id_liste)
+    + supprimer_mot_liste(connexion, mot, type_mot, id_liste)
+}
+
+class BaseDeDonnees {
+    + obtenir_bd()
+    + fermer_connexion_bd()
+    + obtenir_connexion_unique_bd()
+}
+
+class ExporterListes {
+    + exporter_csv(liste)
+    + exporter_json(liste)
+    + exporter_txt(liste)
+}
+
+
+RoutesApiListes --> RequetesListesMots
+RoutesApiListes --> BaseDeDonnees
+RoutesApiListes --> ExporterListes
+
+RequetesListesMots <-- RoutesListes
+BaseDeDonnees <-- RoutesListes
+
+
+@enduml

@@ -1,0 +1,41 @@
+@startuml
+
+class RoutesApiAuth
+
+class RequetesAuth {
+    + verifier_authentification(connexion, nom_utilisateur_courriel, mot_de_passe)
+}
+
+class RequetesProfil {
+    + obtenir_profil(connexion, id_utilisateur)
+    + ajouter_utilisateur(connexion, nom_utilisateur, email, mot_passe)
+    + ajouter_profil(connexion, id, profil)
+    + modifier_profil(connexion, id, profil)
+    + retirer_compte(connexion, id_utilisateur)
+    - construire_profil(donnees)
+}
+
+class BaseDeDonnees {
+    + obtenir_bd()
+    + fermer_connexion_bd()
+    + obtenir_connexion_unique_bd()
+}
+
+class CreationCompte {
+    - nom_utilisateur
+    - courriel
+    - mot_de_passe
+    - mot_de_passe_confirmation
+    - prenom_personne
+    - nom_personne
+    --
+    + verifier_champs_presents()
+    + verifier_champs_valides()
+}
+
+RoutesApiAuth --> RequetesAuth
+RoutesApiAuth --> RequetesProfil
+RoutesApiAuth --> BaseDeDonnees
+RoutesApiAuth --> CreationCompte
+
+@enduml

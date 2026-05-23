@@ -1,0 +1,72 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}{{ word }} • French Ship Dictionary{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_word.css') }}" />
+{% endblock %}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+<main class="definition-page">
+    {% if is_word_of_the_day %}
+    <div class="wotd-banner">
+        🎉 <strong>{{ word }}</strong> is the Word of the Day! 🎉
+    </div>
+    {% endif %}
+
+    <div class="definition-container">
+        {% if word %}
+        <h1 class="definition-word">{{ word }}</h1>
+        <p class="definition-type">
+            <strong>Type:</strong> {{ definition_obj.type_mot }}
+        </p>
+
+        {% if definition_obj.traductions %}
+        <p class="definition-translations">
+            <strong>Translations:</strong>
+            {{ definition_obj.traductions | join(', ') }}
+        </p>
+        {% endif %}
+
+        {% if definition_obj.synonymes %}
+        <p class="definition-synonyms">
+            <strong>Synonyms:</strong>
+            {{ definition_obj.synonymes | join(', ') }}
+        </p>
+        {% endif %}
+
+        {% if definition_obj.antonymes %}
+        <p class="definition-antonyms">
+            <strong>Antonyms:</strong>
+            {{ definition_obj.antonymes | join(', ') }}
+        </p>
+        {% endif %}
+
+        {% if definition_obj.exemples_phrase %}
+        <div class="definition-examples">
+            <strong>Example Sentences:</strong>
+            <ul>
+                {% for ex in definition_obj.exemples_phrase %}
+                <li>{{ ex }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% else %}
+        <p>
+            No word selected.
+            <a href="{{ url_for('recherche_mots.afficher_recherche') }}">Back to search</a>.
+        </p>
+        {% endif %}
+    </div>
+    <div class="btn-add-list">
+        <a href="{{ url_for('liste_mots.ajouter_mot_liste', mot=(word|urlencode), type_mot=(definition_obj.type_mot|urlencode)) }}" class="ajouter_liste"> Add to a list </a>
+    </div>
+</main>
+{% endblock %}

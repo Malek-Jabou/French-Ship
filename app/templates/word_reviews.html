@@ -1,0 +1,91 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}List Learning{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/apprendre_liste.css') }}" />
+{% endblock%}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/reviser_mots.js') }}" defer></script>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="espace-apprendre-reviser">
+
+    {% if pret_pour_revision %}
+
+    <div id="conteneur-espace-gauche">
+        <div id="conteneur-barre-progression">
+            <div id="etat-barre">0%</div>
+        </div>
+    
+        <div id="carte-memoire">
+    
+            <div id="devant-carte">
+                <h2 id="mot"></h2>
+                <span id="type-mot"></span>
+            </div>
+            
+            <div id="derriere-carte">
+                <hr>
+                <span id="traductions"></span>
+                <span id="synonymes"></span>
+                <span id="antonymes"></span>
+                <div>
+                    <span id="sentence-examples-title">Sentence examples: </span>
+                    <ul id="exemples-phrase"></ul>
+                </div>
+
+                <div class="boutons-qualite-evaluation">
+                    <button type="button" id="bouton-oublie">Forgotten</button>
+                    <button type="button" id="bouton-difficile">Hard</button>
+                    <button type="button" id="bouton-moyen">Medium</button>
+                    <button type="button" id="bouton-facile">Easy</button>
+                </div>
+                
+            </div>
+
+        </div>
+    </div>
+
+    <div id="conteneur-espace-droit">
+
+        <span>Review completed!</span>
+
+        <div class="boutons-fin-apprentissage">
+            <button type="button" id="bouton-revenir-arriere" onclick="history.back()">Go back</button>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            demarrerApprentissage();
+        });
+    </script>
+
+    {% else %}
+
+    <div class="conteneur-elem-pas-revision">
+
+        <img src="{{ url_for('static', filename='images/favicon.png') }}" alt="website logo">
+
+        <span id="msg-aucun-mots-pret">
+            No words are due for a review yet, come back later
+        </span>
+    
+        <div class="boutons-fin-apprentissage">
+            <button type="button" id="bouton-revenir-arriere" onclick="history.back()">Go back</button>
+        </div>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

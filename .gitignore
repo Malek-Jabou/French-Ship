@@ -3,4 +3,5 @@
 *.jsonl
 __pycache__
 *.sql
+*.venv
 flask_session/

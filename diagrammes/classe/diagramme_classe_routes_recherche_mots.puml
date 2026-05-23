@@ -1,0 +1,27 @@
+@startuml
+
+class RoutesApiRechercheMots
+class RoutesRechercheMots
+
+class RequetesMots {
+    + obtenir_mots(connexion)
+    + obtenir_apercu_mots(connexion)
+    + obtenir_apercu_mots_recherche(connexion,  mot)
+    + obtenir_mots_cinq_caracteres(connexion)
+    + obtenir_mot_complet(connexion, mot, type)
+    - construire_mot(donnees)
+}
+
+class BaseDeDonnees {
+    + obtenir_bd()
+    + fermer_connexion_bd()
+    + obtenir_connexion_unique_bd()
+}
+
+RoutesApiRechercheMots --> RequetesMots
+RoutesApiRechercheMots --> BaseDeDonnees
+
+RequetesMots <-- RoutesRechercheMots
+BaseDeDonnees <-- RoutesRechercheMots
+
+@enduml

@@ -1,0 +1,64 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}New word!{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_tableau_listes.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_ajouter_listes.css') }}" />
+
+{% endblock%}
+
+{% block script %}
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/ajouter_mot_liste.js') }}"></script>
+
+{% endblock %}
+{% block content %}
+<main class="lists-page">
+
+   <!-- HEADER -->
+   <div class="lists-header" id="title_add_word_header">
+      <h1 class="lists-title">Add {{ mot }} to a list</h1>
+      <h2>Check the boxes of the lists you want to add the word to</h2>
+   </div>
+
+   <hr class="section-separator"/>
+
+   <!-- PROJECT LIST -->
+   <div class="project-list">
+      {% if lists %}
+      <form id="form-ajout-mot" action="{{ url_for('api_liste_mots.traiter_ajout_mot', mot=(mot|urlencode), type_mot=(type_mot|urlencode)) }}" onsubmit="return validerChoixListe()" method="post">
+      {% for lst in lists %}
+      <div class="project-item">
+         <span class="folder-icon">{{ lst.title[0] | upper }}</span>
+         <div class="project-info">
+            <span class="project-title">{{ lst.title }}</span>
+         </div>
+         <!-- 5) menu -->
+         <div class="project-actions">
+            <input type="checkbox" id="{{ lst.id }}" name="id_listes" value="{{ lst.id }}">
+         </div>
+      </div>
+      {% if not loop.last %}
+      <hr class="item-separator"/>
+      {% endif %}
+      {% endfor %}
+      </form>
+      {% else %}
+      <div class="empty-state lists-actions">
+         <p>You have no lists added yet...</p>
+         <a href="{{ url_for('liste_mots.creer_liste') }}" class="btn btn-primary">
+            Create a list
+         </a>
+      </div>
+      {% endif %}
+   </div>
+   {% if lists %}
+   <div class="div-btn-ajouter-listes">
+      <button form="form-ajout-mot" type="submit" class="btn btn-primary">Add to selected lists</button>
+   </div>
+   <div id="erreur-checkbox"> </div>
+   {% endif %}
+</main>
+{% endblock %}

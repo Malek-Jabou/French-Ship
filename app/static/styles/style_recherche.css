@@ -1,0 +1,324 @@
+/* ─── PAGE‐LEVEL SEARCH STYLES ─── */
+
+.page-search-page {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1rem;
+    background-image: url("/static/images/background_france.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center top;
+    background-color: #faf9f7;
+    box-sizing: border-box;
+    min-height: calc(100vh - 160px);
+    overflow-y: auto;
+}
+
+.page-search-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+    padding: 3rem 0;
+    box-sizing: border-box;
+    gap: 3rem;
+}
+
+/* ─── SEARCH FORM ─── */
+.page-search-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+
+.page-search-form .page-search-input {
+    flex: 1;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 9999px;
+    background-color: #f0f0f0;
+    min-width: 600px;
+    max-width: 90vw;
+    transition: background-color 0.2s ease;
+}
+
+.page-search-form .page-search-input:focus {
+    outline: 2px solid #0055a4;
+    outline-offset: 2px;
+    background-color: #e8f0fe;
+}
+
+.page-search-form .page-search-button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: #4A00FF;
+    border: none;
+    border-radius: 9999px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition:
+            background-color 0.2s ease,
+            transform 0.1s ease,
+            box-shadow 0.2s ease;
+}
+
+.page-search-form .page-search-button:hover,
+.page-search-form .page-search-button:focus {
+    background-color: #3e00d4;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.page-search-form .page-search-button:active {
+    background-color: #3500b8;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+    transform: translateY(0);
+}
+
+/* ─── SUGGESTIONS DROPDOWN ─── */
+.page-search-form .suggestions {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0.5rem 0;
+    list-style: none;
+    z-index: 1000;
+
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.page-search-form .suggestions:empty {
+    display: none;
+}
+
+.page-search-form .suggestions li {
+    position: relative;
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    overflow: hidden;
+}
+.page-search-form .suggestions li:last-child {
+    border-bottom: none;
+}
+
+.page-search-form .suggestions li * {
+    position: relative;
+    z-index: 1;
+}
+
+.page-search-form .suggestions li::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 0;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.04);
+    transition: width 0.3s ease;
+    z-index: 0;
+}
+.page-search-form .suggestions li:hover::before {
+    width: 100%;
+}
+
+.page-search-form .suggestion-word {
+    color: #333;
+}
+.page-search-form .suggestion-type {
+    color: #e57373;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+/* ─── SEPARATOR ─── */
+.page-search-separator {
+    width: 100%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    height: 4px;
+    background: linear-gradient(
+            to right,
+            #0055a4 0%,
+            #0055a4 33%,
+            transparent 33%, transparent 66%,
+            #ef4135 66%,
+            #ef4135 100%
+    );
+    border-radius: 2px;
+}
+
+/* ─── RESULTS ─── */
+.page-search-results {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 2rem;
+}
+
+.page-search-result-item {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e4dfd7;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+
+.page-search-result-word a {
+    font-size: 1.5rem;
+    color: #26059a;
+    text-decoration: none;
+}
+.page-search-result-word a:hover {
+    text-decoration: underline;
+}
+
+.page-search-result-type {
+    font-size: 1rem;
+    color: #555;
+    margin-top: 0.5rem;
+}
+
+/* ─── SHOW MORE BUTTON ─── */
+.show-more-form {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.show-more-button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: #4A00FF;
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 9999px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition:
+            transform 0.1s ease,
+            box-shadow 0.2s ease;
+}
+
+.show-more-button:hover {
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    transform: translateY(-2px);
+}
+
+.show-more-button:active {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transform: translateY(0);
+}
+
+.show-more-button:focus {
+    outline: 2px solid #BBB;
+    outline-offset: 2px;
+}
+
+/*──────────────────────────────────────────────────
+  PAGINATION
+──────────────────────────────────────────────────*/
+
+.pagination-container {
+    display: flex;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.pagination-list {
+    display: inline-flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 0.25rem;
+}
+
+.page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid #dfe2e5;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #24292f;
+    text-decoration: none;
+    font-size: 0.875rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.page-item:not(.active) .page-link:hover {
+    background-color: #f6f8fa;
+    border-color: #0366d6;
+}
+
+.page-item.active .page-link,
+.page-item.active .page-link:hover {
+    background-color: #C04E2D;
+    border-color:     #C04E2D;
+    color: #fff;
+    cursor: default;
+}
+
+.page-item.disabled .page-link {
+    background-color: #fafbfc;
+    border-color: #e1e4e8;
+    color: #959da5;
+    cursor: default;
+}
+
+.page-item.ellipsis .page-link {
+    background: none;
+    border: none;
+    color: #57606a;
+    cursor: default;
+}
+
+.pagination-select {
+    margin-left: auto;
+    position: relative;
+}
+
+.page-select {
+    margin-left: 1rem;
+    width: 3.5rem;
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    border: 1px solid #dfe2e5;
+    border-radius: 4px;
+    background-color: #fff;
+    font-size: 0.875rem;
+    color: #24292f;
+    cursor: pointer;
+}
+
+.pagination-select::after {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #57606a;
+    font-size: 0.75rem;
+}
+

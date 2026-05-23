@@ -1,0 +1,32 @@
+{% extends "game_layout.html" %}
+
+{% block page_title %}Five Letter Rush{% endblock %}
+
+{% block style %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/style_5_letter_rush.css') }}" />
+{% endblock %}
+
+{% block script %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/script_5_letter_rush.js') }}" defer></script>
+{% endblock %}
+
+{% block game_title %}5 Letter Rush{% endblock %}
+
+{% block game_description %}
+5-Letter Rush is a frantic, five-minute vocabulary sprint: you’re given exactly
+five random letters and in 300 seconds must form as many valid French words (minimum 3 letters)
+by rearranging those letters. Longer words and rarer letters earn bonus points, and a ticking
+clock keeps the pace urgent—once time hits zero, the round ends and your final score appears.
+{% endblock %}
+
+{% block game_content %} 
+<h1>Word Typing Game</h1>
+<div id="lettres-imposees"></div>
+<p id="timer">300</p>
+<input type="text" id="mots" disabled />
+<br><br>
+<button id="demarrer">Start Game</button>
+<p id="resultat"></p>
+{% endblock %}               

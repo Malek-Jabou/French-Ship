@@ -1,0 +1,33 @@
+{% extends "page_layout.html" %}
+
+{% block page_title %}Exercises!{% endblock %}
+    {% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/phrases.css') }}" />
+    {% endblock%}
+
+    {% block script %}
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/phrases.js') }}" defer></script>
+    {% endblock %}
+
+{% block content %}
+<!-- Main Content -->
+<main class="quiz-page">
+<section class="quiz-section">
+    <div class="quiz-card">
+        <h1>French exercises</h1>
+
+        <h2 class="instruction">
+            Complete the sentences with the correct words :
+        </h2>
+
+        <div id="questions"></div>
+        <div id="affichage_score" class="resultat"></div>
+
+        <button id="verifyBtn" onclick="checkAnswers()">Check</button>
+        <button id="restartBtn" onclick="location.reload()">Try again?</button>
+    </div>
+</section>
+</main>
+{% endblock %}
